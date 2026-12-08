@@ -42,7 +42,7 @@ export function LoginPage() {
             <Lock size={22} />
           </span>
           <h1 className="mt-4 text-xl font-semibold tracking-tight text-app-text">
-            Entrar no FinFlow
+            Entrar no Nummo
           </h1>
           <p className="mt-1 text-sm text-app-muted">
             Digite sua senha de acesso para abrir o painel financeiro.

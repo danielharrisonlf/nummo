@@ -7,7 +7,7 @@ import (
 	"errors"
 	"strings"
 
-	"finflow/internal/client"
+	"nummo/internal/client"
 )
 
 // ───────────────────────── Streamable HTTP e uso em processo ─────────────────────────

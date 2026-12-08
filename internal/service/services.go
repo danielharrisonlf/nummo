@@ -9,8 +9,8 @@ import (
 	"sort"
 	"strings"
 
-	"finflow/internal/domain"
-	"finflow/internal/store"
+	"nummo/internal/domain"
+	"nummo/internal/store"
 )
 
 type Services struct {
@@ -980,16 +980,16 @@ func (s *Services) ExportTransactions(ctx context.Context, format string, q doma
 	}
 	stamp := domain.TodayString()
 	if format == "ofx" {
-		return domain.BuildOFX(items), "application/x-ofx", fmt.Sprintf("finflow-extrato-%s.ofx", stamp), nil
+		return domain.BuildOFX(items), "application/x-ofx", fmt.Sprintf("nummo-extrato-%s.ofx", stamp), nil
 	}
 	if format == "xlsx" {
 		data, err := exportTransactionsXLSX(items)
 		if err != nil {
 			return "", "", "", err
 		}
-		return string(data), XLSXContentType, fmt.Sprintf("finflow-extrato-%s.xlsx", stamp), nil
+		return string(data), XLSXContentType, fmt.Sprintf("nummo-extrato-%s.xlsx", stamp), nil
 	}
-	return domain.BuildCSV(items), "text/csv; charset=utf-8", fmt.Sprintf("finflow-extrato-%s.csv", stamp), nil
+	return domain.BuildCSV(items), "text/csv; charset=utf-8", fmt.Sprintf("nummo-extrato-%s.csv", stamp), nil
 }
 
 func (s *Services) requireActiveAccount(ctx context.Context, accountID string) error {

@@ -1,6 +1,6 @@
-// Service worker do FinFlow (PWA, contrato v3 §14).
+// Service worker do Nummo (PWA, contrato v3 §14).
 // Guarda só o shell estático para o app abrir instalado; dados (/api/*) sempre vão à rede.
-const CACHE = "finflow-shell-v1";
+const CACHE = "nummo-shell-v1";
 const SHELL = [
   "/",
   "/index.html",

@@ -1,8 +1,8 @@
-# FinFlow v2 — contrato de produto e API
+# Nummo v2 — contrato de produto e API
 
 Fonte de verdade para a rodada "local-first + planilhas + planejamento". Backend (Go), frontend (React) e
 landing seguem este documento. Dinheiro sempre em **centavos inteiros** (`int64` / `number`), datas
-`YYYY-MM-DD`, "hoje" segue `FINFLOW_TZ`. Respostas JSON em camelCase. Erros seguem o padrão já existente
+`YYYY-MM-DD`, "hoje" segue `NUMMO_TZ`. Respostas JSON em camelCase. Erros seguem o padrão já existente
 em `internal/httpapi` / `internal/service/errors.go`.
 
 ## Inspirações (o que portamos e por quê)
@@ -281,8 +281,8 @@ POST /api/import/commit    { accountId: string; skipDuplicates?: boolean = true;
 
 ## 5. CLI e MCP
 
-CLI: `finflow importar <arquivo> --conta <nome> [--simular]`, `finflow exportar --formato xlsx [--ano 2026]`,
-`finflow projecao [--dias 30]`, `finflow fixas` (lista recorrências), `finflow insights [--mes --ano]`.
+CLI: `nummo importar <arquivo> --conta <nome> [--simular]`, `nummo exportar --formato xlsx [--ano 2026]`,
+`nummo projecao [--dias 30]`, `nummo fixas` (lista recorrências), `nummo insights [--mes --ano]`.
 MCP: `get_insights`, `get_projection`, `get_year_overview`, `list_recurring`, `create_recurring`.
 
 ## 6. Frontend (rotas)

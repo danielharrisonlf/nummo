@@ -1,14 +1,15 @@
-# FinFlow em contêiner (docs/local-agent-contract.md §4) — sem Go nem Node na máquina.
+# Nummo em contêiner (docs/local-agent-contract.md §4) — sem Go nem Node na máquina.
 #
-#   docker compose up -d                   # FinFlow em http://localhost:3333, banco no volume finflow_data
+#   docker compose up -d                   # Nummo em http://localhost:3333, banco no volume finflow_data
 #   docker compose down                    # para; os dados ficam no volume (down -v apaga)
 #
 # Variáveis (no ambiente ou num .env ao lado deste arquivo):
-#   FINFLOW_PORT=3333          porta publicada        FINFLOW_BIND=127.0.0.1   0.0.0.0 expõe na rede
-#   FINFLOW_PASSWORD (vazia por padrão): defina uma antes de expor na rede (FINFLOW_BIND=0.0.0.0);
-#   com ela, o FinFlow passa a exigir login
+#   NUMMO_PORT=3333          porta publicada        NUMMO_BIND=127.0.0.1   0.0.0.0 expõe na rede
+#   NUMMO_PASSWORD (vazia por padrão): defina uma antes de expor na rede (NUMMO_BIND=0.0.0.0);
+#   com ela, o Nummo passa a exigir login
 #   ANTHROPIC_API_KEY (opcional): chave da API do Claude para o assistente; sem ela (nem chave salva em
 #   Configurações → Assistente (IA)), o recurso fica desativado e todo o resto funciona
+#   Os nomes legados FINFLOW_* (antes FinFlow) continuam valendo quando os NUMMO_* não estão definidos.
 #
 # O PostgreSQL continua opcional: docker compose --profile postgres up -d db
 services:
@@ -16,21 +17,22 @@ services:
     build:
       context: .
       args:
-        FINFLOW_VERSION: ${FINFLOW_VERSION:-docker}
-    image: ${FINFLOW_IMAGE:-finflow:local}
-    container_name: finflow
+        NUMMO_VERSION: ${NUMMO_VERSION:-${FINFLOW_VERSION:-docker}}
+    image: ${NUMMO_IMAGE:-${FINFLOW_IMAGE:-nummo:local}}
+    container_name: nummo
     restart: unless-stopped
     environment:
-      FINFLOW_DB_PATH: /data/finflow.db
+      # Nome legado do arquivo (antes FinFlow): é o banco que já existe no volume finflow_data.
+      NUMMO_DB_PATH: /data/finflow.db
       # 0.0.0.0 só dentro do contêiner; o que fica exposto é decidido em `ports` (só esta máquina).
       API_HOST: 0.0.0.0
       API_PORT: "3333"
-      FINFLOW_TZ: ${FINFLOW_TZ:-America/Sao_Paulo}
-      FINFLOW_PASSWORD: ${FINFLOW_PASSWORD:-}
+      NUMMO_TZ: ${NUMMO_TZ:-${FINFLOW_TZ:-America/Sao_Paulo}}
+      NUMMO_PASSWORD: ${NUMMO_PASSWORD:-${FINFLOW_PASSWORD:-}}
       # Assistente opcional: vazia = desativado (a chave também pode ser salva em Configurações).
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     ports:
-      - "${FINFLOW_BIND:-127.0.0.1}:${FINFLOW_PORT:-3333}:3333"
+      - "${NUMMO_BIND:-${FINFLOW_BIND:-127.0.0.1}}:${NUMMO_PORT:-${FINFLOW_PORT:-3333}}:3333"
     volumes:
       - finflow_data:/data
     # O Dockerfile já define o healthcheck (wget em /api/health); repetido aqui para ficar visível.
@@ -43,9 +45,11 @@ services:
 
   db:
     image: postgres:16-alpine
-    container_name: finflow-db
+    container_name: nummo-db
     profiles: ["postgres"]
     restart: unless-stopped
+    # Usuário, senha e banco com o nome legado (antes FinFlow): o volume finflow_pgdata já foi
+    # inicializado com eles e o DATABASE_URL de quem usa este serviço aponta para eles.
     environment:
       POSTGRES_USER: finflow
       POSTGRES_PASSWORD: finflow
@@ -62,20 +66,22 @@ services:
 
   db_test:
     image: postgres:16-alpine
-    container_name: finflow-db-test
+    container_name: nummo-db-test
     profiles: ["test"]
     environment:
-      POSTGRES_USER: finflow
-      POSTGRES_PASSWORD: finflow
-      POSTGRES_DB: finflow_test
+      POSTGRES_USER: nummo
+      POSTGRES_PASSWORD: nummo
+      POSTGRES_DB: nummo_test
     ports:
       - "5434:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U finflow -d finflow_test"]
+      test: ["CMD-SHELL", "pg_isready -U nummo -d nummo_test"]
       interval: 5s
       timeout: 3s
       retries: 10
 
+# Chaves dos volumes com o nome legado (antes FinFlow), de propósito: o Compose cria o volume como
+# <projeto>_<chave>, e renomear a chave apontaria quem atualiza para um volume novo e vazio.
 volumes:
   finflow_data:
   finflow_pgdata:

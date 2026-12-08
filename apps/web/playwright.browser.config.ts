@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// FinFlow no navegador (docs/browser-runtime-contract.md §6): o build `dist-browser` servido
+// Nummo no navegador (docs/browser-runtime-contract.md §6): o build `dist-browser` servido
 // localmente em /app/, com o runtime de verdade (Go wasm + SQLite no OPFS). Rode antes
 // `pnpm build:browser`. Os cenários dividem o mesmo navegador e banco, então rodam em série.
 export default defineConfig({

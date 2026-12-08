@@ -26,7 +26,7 @@ import {
 } from "../../runtime/client";
 import { Button } from "../ui/button";
 
-// Abertura do FinFlow no navegador (docs/browser-runtime-contract.md §3–4): carrega o runtime,
+// Abertura do Nummo no navegador (docs/browser-runtime-contract.md §3–4): carrega o runtime,
 // trata "aberto em outra aba" e, num banco vazio, oferece começar do zero, o exemplo ou um backup.
 
 type GateState =
@@ -43,7 +43,13 @@ function BrandMark({ size = 44 }: { size?: number }) {
       style={{ width: size, height: size }}
     >
       <svg width={size / 2} height={size / 2} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M9 22V10h12M9 16h9" stroke="#34d399" strokeWidth="3.5" strokeLinecap="round" />
+        <path
+          d="M10 22V10l12 12V10"
+          stroke="#34d399"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     </span>
   );
@@ -65,15 +71,15 @@ function Splash() {
     <Screen testId="runtime-splash">
       <BrandMark />
       <div>
-        <p className="text-lg font-semibold tracking-tight">FinFlow</p>
+        <p className="text-lg font-semibold tracking-tight">Nummo</p>
         <p className="mt-1 text-sm text-app-muted" role="status">
-          Carregando o FinFlow…
+          Carregando o Nummo…
         </p>
       </div>
       <div
         className="h-1 w-48 overflow-hidden rounded-full bg-app-soft"
         role="progressbar"
-        aria-label="Carregando o FinFlow"
+        aria-label="Carregando o Nummo"
       >
         <div className="h-full w-1/3 animate-pulse rounded-full bg-emerald-500" />
       </div>
@@ -88,15 +94,15 @@ function ErrorScreen({ message }: { message: string }) {
         <AlertTriangle size={22} aria-hidden />
       </span>
       <div>
-        <h1 className="text-lg font-semibold tracking-tight">Não foi possível abrir o FinFlow</h1>
+        <h1 className="text-lg font-semibold tracking-tight">Não foi possível abrir o Nummo</h1>
         <p className="mt-2 text-sm text-app-muted">{message}</p>
       </div>
       <Button className="px-6" onClick={() => window.location.reload()}>
         Tentar de novo
       </Button>
       <p className="text-xs text-app-muted">
-        O FinFlow guarda os dados no próprio navegador. Em janela anônima ou privada isso costuma
-        ser bloqueado: abra numa janela normal. Use também um navegador atualizado (Chrome, Edge,
+        O Nummo guarda os dados no próprio navegador. Em janela anônima ou privada isso costuma ser
+        bloqueado: abra numa janela normal. Use também um navegador atualizado (Chrome, Edge,
         Firefox ou Safari recentes) com os dados de sites permitidos.
       </p>
     </Screen>
@@ -110,10 +116,10 @@ function BlockedScreen({ onUseHere }: { onUseHere: () => void }) {
         <MonitorSmartphone size={22} aria-hidden />
       </span>
       <div>
-        <h1 className="text-lg font-semibold tracking-tight">O FinFlow está aberto em outra aba</h1>
+        <h1 className="text-lg font-semibold tracking-tight">O Nummo está aberto em outra aba</h1>
         <p className="mt-2 text-sm text-app-muted">
-          Para proteger seus dados, o FinFlow funciona em uma aba por vez. Use a outra aba ou traga
-          o FinFlow para esta.
+          Para proteger seus dados, o Nummo funciona em uma aba por vez. Use a outra aba ou traga o
+          Nummo para esta.
         </p>
       </div>
       <Button className="px-6" onClick={onUseHere}>
@@ -203,7 +209,7 @@ function FirstRun({ onDone }: { onDone: () => void }) {
     <Screen testId="first-run">
       <BrandMark />
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">Bem-vindo ao FinFlow</h1>
+        <h1 className="text-xl font-semibold tracking-tight">Bem-vindo ao Nummo</h1>
         <p className="mt-2 text-sm text-app-muted">
           Seus dados ficam guardados neste navegador, neste aparelho. Nada vai para um servidor.
         </p>
@@ -234,7 +240,7 @@ function FirstRun({ onDone }: { onDone: () => void }) {
           text={
             busy === "restore"
               ? "Restaurando o backup…"
-              : "Um backup do FinFlow no navegador ou o finflow.db do app instalado."
+              : "Um backup do Nummo no navegador ou o nummo.db do app instalado."
           }
           onClick={() => fileInput.current?.click()}
           disabled={busy !== null}
@@ -294,7 +300,7 @@ export function RuntimeGate({ children }: { children: ReactNode }) {
           showToast({
             tone: "error",
             message:
-              "Este navegador não permite guardar os dados do FinFlow: o que você fizer agora some ao fechar a aba. Abra numa janela normal de um navegador atualizado.",
+              "Este navegador não permite guardar os dados do Nummo: o que você fizer agora some ao fechar a aba. Abra numa janela normal de um navegador atualizado.",
           });
         }
         const firstRun = await needsFirstRun();
@@ -307,7 +313,7 @@ export function RuntimeGate({ children }: { children: ReactNode }) {
           message:
             error instanceof Error && error.message
               ? error.message
-              : "O navegador não conseguiu iniciar o FinFlow.",
+              : "O navegador não conseguiu iniciar o Nummo.",
         });
       });
   }, []);

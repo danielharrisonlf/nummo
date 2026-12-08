@@ -1,7 +1,7 @@
-# FinFlow no navegador — contrato do runtime
+# Nummo no navegador — contrato do runtime
 
-Objetivo: o usuário abre `https://finflow-landing-umber.vercel.app/app/`, instala como PWA (computador ou celular)
-e usa o FinFlow completo **sem baixar nada**, com os dados guardados **no próprio navegador**. Nada vai para um
+Objetivo: o usuário abre `https://nummo-app.vercel.app/app/`, instala como PWA (computador ou celular)
+e usa o Nummo completo **sem baixar nada**, com os dados guardados **no próprio navegador**. Nada vai para um
 servidor. O binário desktop continua existindo e usa o mesmo formato de banco (arquivo SQLite), então um backup
 `.db` do navegador abre no desktop e vice-versa.
 
@@ -11,7 +11,7 @@ servidor. O binário desktop continua existindo e usa o mesmo formato de banco (
 página (React)                         Dedicated Worker
   api.ts / ai.ts / downloads  ──msg──▶  runtime worker
         ▲  Response (stream)            ├─ @sqlite.org/sqlite-wasm (oo1, síncrono) + VFS "opfs-sahpool"
-        └──────────────────────────────  └─ finflow.wasm (Go, GOOS=js GOARCH=wasm)
+        └──────────────────────────────  └─ nummo.wasm (Go, GOOS=js GOARCH=wasm)
                                              internal/httpapi Server.ServeHTTP em processo
 ```
 
@@ -31,17 +31,17 @@ página (React)                         Dedicated Worker
   para sqlitejs) para o wasm não compilar modernc nem pgx. Idem para qualquer pacote que use `os` arquivos,
   `net.Dialer` ou sinais: catálogo de espaços, prévia de link (no navegador devolve `{title:null,...}` porque o
   CORS bloqueia sites de terceiros), modo LAN, Telegram (desativado), `time/tzdata` embutido.
-- **Espaços**: cada espaço é um arquivo no sahpool (`/finflow/<slug>.db`; o padrão `pessoal`). O catálogo, que no
+- **Espaços**: cada espaço é um arquivo no sahpool (`/finflow/<slug>.db`, nome interno mantido por compatibilidade, de antes do Nummo; o padrão `pessoal`). O catálogo, que no
   desktop é `spaces.json`, passa a ter uma interface (`spaces.Catalog`) com implementação em arquivo (desktop) e em
   SQLite (navegador: tabela `spaces` num banco `/finflow/_catalog.db`).
 - **Assistente**: o SDK do Claude roda dentro do wasm usando o `fetch` do navegador (transporte padrão do Go em
   `js/wasm`), com o cabeçalho `anthropic-dangerous-direct-browser-access: true` só nesse build. A chave fica na
   tabela `settings` do banco local, como no desktop. Streaming SSE preservado.
-- **Fuso**: o JS passa `Intl.DateTimeFormat().resolvedOptions().timeZone` como `FINFLOW_TZ`.
+- **Fuso**: o JS passa `Intl.DateTimeFormat().resolvedOptions().timeZone` como `NUMMO_TZ`.
 
 ## 2. Ponte JS ↔ Go
 
-O Go exporta, ao iniciar, `globalThis.__finflow = { handle, exportDb, importDb, reset, info }`:
+O Go exporta, ao iniciar, `globalThis.__nummo = { handle, exportDb, importDb, reset, info }`:
 
 ```ts
 handle(req: { method: string; url: string /* "/api/..." com query */; headers: [string, string][];
@@ -63,7 +63,7 @@ goroutine e devolvem uma Promise.
 `apps/web/src/runtime/client.ts` (único ponto que o resto do app importa):
 
 ```ts
-export const isBrowserRuntime: boolean            // import.meta.env.VITE_FINFLOW_RUNTIME === "browser"
+export const isBrowserRuntime: boolean            // import.meta.env.VITE_NUMMO_RUNTIME === "browser"
 export function startRuntime(): Promise<RuntimeInfo>   // cria o worker, espera o Go ficar pronto
 export function runtimeFetch(input: string, init?: RequestInit): Promise<Response>
   // aceita qualquer init (JSON, FormData, signal p/ abortar); devolve um Response real com corpo em stream,
@@ -77,27 +77,28 @@ export type RuntimeInfo = { version: string; persistent: boolean; spaces: string
 
 Protocolo página ↔ worker (interno ao `runtime/`): mensagens com `id`; `fetch` → `head` (status/headers) +
 `chunk`* + `end` | `error`; `abort` cancela (o Go recebe `ctx` cancelado). Arquivos servidos pelo app em
-`/app/runtime/`: `finflow.wasm` (nome com hash ou query de versão), `wasm_exec.js` da mesma versão do Go
+`/app/runtime/`: `nummo.wasm` (nome com hash ou query de versão), `wasm_exec.js` da mesma versão do Go
 (`$(go env GOROOT)/lib/wasm/wasm_exec.js`), e os arquivos do sqlite-wasm.
 
 **Uma aba por vez**: o sahpool permite uma conexão. O worker só abre o banco depois de obter um Web Lock
-(`navigator.locks.request("finflow-db", ...)`). Outra aba mostra "O FinFlow está aberto em outra aba" com
+(`navigator.locks.request("finflow-db", ...)`; o nome do lock, do canal entre abas `finflow-runtime` e das chaves
+`finflow_*` do `localStorage` são internos e mantidos por compatibilidade, de antes do Nummo). Outra aba mostra "O Nummo está aberto em outra aba" com
 "Usar aqui", que pede (BroadcastChannel) à outra aba para liberar.
 
 ## 4. Frontend no modo navegador
 
-- Build `pnpm build:browser` (`VITE_FINFLOW_RUNTIME=browser`, `base: "/app/"`), saída em `apps/web/dist-browser/`.
+- Build `pnpm build:browser` (`VITE_NUMMO_RUNTIME=browser`, `base: "/app/"`), saída em `apps/web/dist-browser/`.
   O build embutido no binário (`pnpm build:web`) não muda.
 - `api.ts`, `ai.ts` e uploads usam `runtimeFetch` no modo navegador; downloads (`downloadUrl`/exportações) viram
   `downloadFile(path, filename)` que baixa via runtime e salva um Blob (no modo servidor continua link).
-- Tela de abertura (só modo navegador, enquanto o runtime carrega): marca + "Carregando o FinFlow…". Primeira vez
+- Tela de abertura (só modo navegador, enquanto o runtime carrega): marca + "Carregando o Nummo…". Primeira vez
   (banco vazio): "Começar do zero" | "Explorar com dados de exemplo" (`POST /api/system/seed`, que só aceita banco
   vazio — rota nova no Go, disponível nos dois modos) | "Restaurar um backup (.db)".
 - Configurações → **Dados neste navegador**: armazenamento persistente (status + pedir), **Fazer backup**
   (um `.db` por espaço, ou `.zip` com todos), **Restaurar backup**, **Trazer dados do app instalado** (o
-  `finflow.db` do computador: caminho `%AppData%\finflow\finflow.db` no Windows, `~/.config/finflow/finflow.db`
-  no Linux, `~/Library/Application Support/finflow/finflow.db` no macOS), **Apagar todos os dados** (confirmação
-  digitando "apagar"). Aviso: limpar os dados do site no navegador apaga o FinFlow.
+  `nummo.db` do computador: caminho `%AppData%\nummo\nummo.db` no Windows, `~/.config/nummo/nummo.db`
+  no Linux, `~/Library/Application Support/nummo/nummo.db` no macOS), **Apagar todos os dados** (confirmação
+  digitando "apagar"). Aviso: limpar os dados do site no navegador apaga o Nummo.
 - Esconder no modo navegador: modo rede local/QR, MCP stdio/HTTP, Telegram, "dados num arquivo no computador".
   Prévia de link de desejo mostra "indisponível na versão web".
 - PWA do modo navegador: `manifest` com `start_url`/`scope` `/app/`, service worker que guarda o shell e os
@@ -109,12 +110,12 @@ Protocolo página ↔ worker (interno ao `runtime/`): mensagens com `id`; `fetch
 O pacote público (Vercel) passa a ter a landing em `/` e o app em `/app/` (fallback de SPA para `/app/*`,
 `application/wasm`, cache imutável para arquivos com hash, `no-cache` para `sw.js` e `index.html`). Landing: botão
 principal **Usar no navegador** (→ `/app/`), secundário **Baixar para o computador**. A verificação pública cobre
-os dois. O FinFlow no navegador não faz nenhuma requisição de rede além dos próprios arquivos — exceto as perguntas
+os dois. O Nummo no navegador não faz nenhuma requisição de rede além dos próprios arquivos — exceto as perguntas
 ao assistente, que vão direto do navegador para a API do Claude.
 
 ## 6. Verificação
 
-- `GOOS=js GOARCH=wasm go build ./cmd/finflow-wasm` e `go vet` com essas variáveis no CI; os testes Go normais
+- `GOOS=js GOARCH=wasm go build ./cmd/nummo-wasm` e `go vet` com essas variáveis no CI; os testes Go normais
   continuam passando.
 - Playwright contra o build do navegador servido localmente (Chromium; Firefox se OPFS sahpool funcionar):
   carregar, começar com dados de exemplo, criar lançamento, recarregar e ver que persistiu, exportar xlsx,

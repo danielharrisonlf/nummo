@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // ───────────────────────── Casa: membros e divisão de despesas (v3 fase 2 §4) ─────────────────────────

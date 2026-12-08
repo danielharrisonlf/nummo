@@ -17,19 +17,20 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: finflow
-          POSTGRES_PASSWORD: finflow
-          POSTGRES_DB: finflow_test
+          POSTGRES_USER: nummo
+          POSTGRES_DB: nummo_test
+          # Banco descartável do CI, só acessível dentro do job: sem senha.
+          POSTGRES_HOST_AUTH_METHOD: trust
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U finflow -d finflow_test"
+          --health-cmd "pg_isready -U nummo -d nummo_test"
           --health-interval 5s
           --health-timeout 3s
           --health-retries 10
     env:
       # Roda a mesma suíte em SQLite (sempre) e em PostgreSQL (schema descartável por teste).
-      FINFLOW_TEST_DATABASE_URL: postgres://finflow:finflow@localhost:5432/finflow_test?sslmode=disable
+      NUMMO_TEST_DATABASE_URL: postgres://nummo@localhost:5432/nummo_test?sslmode=disable
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -47,16 +48,16 @@ jobs:
       - name: tests (race + cobertura, SQLite e PostgreSQL)
         run: go test -race -count=1 -coverpkg=./internal/... -coverprofile=coverage.out ./...
       - run: go tool cover -func=coverage.out | tail -1
-      - run: go build -trimpath -ldflags="-s -w" -o finflow ./cmd/finflow
+      - run: go build -trimpath -ldflags="-s -w" -o nummo ./cmd/nummo
       # Runtime do navegador (docs/browser-runtime-contract.md §6): a API compilada para WebAssembly.
       - name: wasm (GOOS=js GOARCH=wasm) vet & build
         env:
           GOOS: js
           GOARCH: wasm
         run: |
-          go vet ./cmd/finflow-wasm/ ./internal/...
-          go build -trimpath -ldflags="-s -w" -o finflow.wasm ./cmd/finflow-wasm
-          ls -l finflow.wasm
+          go vet ./cmd/nummo-wasm/ ./internal/...
+          go build -trimpath -ldflags="-s -w" -o nummo.wasm ./cmd/nummo-wasm
+          ls -l nummo.wasm
 
   web-checks:
     name: Web lint, typecheck & build
@@ -86,8 +87,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @finflow/contracts build
-      - run: pnpm --filter @finflow/web test:e2e
+      - run: pnpm --filter @nummo/contracts build
+      - run: pnpm --filter @nummo/web test:e2e
         env:
           CI: "true"
           HOME: /root
@@ -104,20 +105,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: build
-        run: docker build --build-arg FINFLOW_VERSION=ci-${{ github.sha }} -t finflow:ci .
+        run: docker build --build-arg NUMMO_VERSION=ci-${{ github.sha }} -t nummo:ci .
       - name: smoke (healthcheck e /api/system/info)
         run: |
-          docker run -d --name finflow-ci -p 127.0.0.1:3333:3333 finflow:ci
+          docker run -d --name nummo-ci -p 127.0.0.1:3333:3333 nummo:ci
           for i in $(seq 1 30); do
-            status="$(docker inspect -f '{{.State.Health.Status}}' finflow-ci)"
+            status="$(docker inspect -f '{{.State.Health.Status}}' nummo-ci)"
             [ "$status" = "healthy" ] && break
             sleep 2
           done
-          docker inspect -f '{{.State.Health.Status}}' finflow-ci | grep -qx healthy
+          docker inspect -f '{{.State.Health.Status}}' nummo-ci | grep -qx healthy
           curl -fsS http://127.0.0.1:3333/api/system/info
           curl -fsS http://127.0.0.1:3333/ | grep -q '<div id="root">'
-          docker image ls finflow:ci
+          docker image ls nummo:ci
       - name: logs
         if: always()
-        run: docker logs finflow-ci || true
+        run: docker logs nummo-ci || true
       - run: docker compose --profile postgres --profile test config -q

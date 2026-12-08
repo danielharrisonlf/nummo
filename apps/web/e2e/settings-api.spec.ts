@@ -33,7 +33,7 @@ test("sem rede local explica como ativar e sem endpoint não quebra", async ({ p
   );
   await page.goto("/configuracoes");
   const lan = page.getByTestId("lan-status");
-  await expect(lan).toContainText("finflow serve --lan");
+  await expect(lan).toContainText("nummo serve --lan");
   await expect(lan.getByTestId("qr-code")).toHaveCount(0);
 
   await page.unroute("**/api/system/info");

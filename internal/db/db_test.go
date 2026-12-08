@@ -12,8 +12,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"finflow/internal/db"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/testutil"
 )
 
 func TestFoldFunctionSQLite(t *testing.T) {
@@ -112,7 +112,7 @@ func TestPostgresPrismaSchemaParam(t *testing.T) {
 }
 
 func TestOpenRejectsUnrecognizedDatabaseURL(t *testing.T) {
-	for _, dsn := range []string{"host=localhost dbname=finflow", "mysql://u:p@localhost/db"} {
+	for _, dsn := range []string{"host=localhost dbname=nummo", "mysql://u:p@localhost/db"} {
 		database, err := db.Open(context.Background(), dsn, filepath.Join(t.TempDir(), "nao-deve-criar.db"))
 		if err == nil {
 			_ = database.Close()

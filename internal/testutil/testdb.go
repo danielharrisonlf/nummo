@@ -1,6 +1,6 @@
 // Package testutil oferece bancos isolados para testes de integração.
 //
-// Por padrão todo teste roda em SQLite em memória. Quando FINFLOW_TEST_DATABASE_URL
+// Por padrão todo teste roda em SQLite em memória. Quando NUMMO_TEST_DATABASE_URL
 // aponta para um PostgreSQL, os mesmos testes também rodam nele, cada um em um
 // schema descartável — assim o dialeto Postgres é exercitado com a mesma suíte.
 package testutil
@@ -10,23 +10,24 @@ import (
 	"database/sql"
 	"fmt"
 	"net/url"
-	"os"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/google/uuid"
 
-	"finflow/internal/db"
+	"nummo/internal/config"
+	"nummo/internal/db"
 )
 
-// EnvPostgresURL é a variável que habilita a execução dos testes também em PostgreSQL.
-const EnvPostgresURL = "FINFLOW_TEST_DATABASE_URL"
+// EnvPostgresURL é a variável que habilita a execução dos testes também em PostgreSQL (a legada
+// FINFLOW_TEST_DATABASE_URL, de antes do Nummo, também vale).
+const EnvPostgresURL = "NUMMO_TEST_DATABASE_URL"
 
 // Dialects devolve os dialetos disponíveis para este processo de teste.
 func Dialects() []db.Dialect {
 	out := []db.Dialect{db.DialectSQLite}
-	if strings.TrimSpace(os.Getenv(EnvPostgresURL)) != "" {
+	if config.Getenv("TEST_DATABASE_URL") != "" {
 		out = append(out, db.DialectPostgres)
 	}
 	return out
@@ -59,7 +60,7 @@ func Open(t testing.TB, dialect db.Dialect) *db.DB {
 		return database
 
 	case db.DialectPostgres:
-		base := strings.TrimSpace(os.Getenv(EnvPostgresURL))
+		base := config.Getenv("TEST_DATABASE_URL")
 		if base == "" {
 			t.Skipf("%s não definido", EnvPostgresURL)
 		}

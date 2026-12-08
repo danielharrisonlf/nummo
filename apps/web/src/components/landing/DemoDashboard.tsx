@@ -69,7 +69,7 @@ export function DemoDashboard() {
     const url = URL.createObjectURL(new Blob([content], { type: "text/csv;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `finflow-exemplo-${period.toLowerCase()}.csv`;
+    anchor.download = `nummo-exemplo-${period.toLowerCase()}.csv`;
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }

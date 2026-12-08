@@ -8,6 +8,30 @@ import (
 	"strings"
 )
 
+// Variáveis de ambiente do Nummo: NUMMO_<nome> é o nome atual; FINFLOW_<nome> é o nome legado
+// (antes FinFlow), lido quando a nova está vazia ou ausente, para não quebrar .env e scripts antigos.
+const (
+	EnvPrefix       = "NUMMO_"
+	LegacyEnvPrefix = "FINFLOW_" // legado (antes FinFlow)
+)
+
+// Getenv devolve NUMMO_<name> (sem espaços nas pontas) ou, se vazia, a legada FINFLOW_<name>.
+// Ex.: Getenv("DB_PATH") lê NUMMO_DB_PATH e depois FINFLOW_DB_PATH.
+func Getenv(name string) string {
+	v, _ := lookup(name)
+	return v
+}
+
+// lookup é o Getenv que também informa qual variável forneceu o valor ("" se nenhuma).
+func lookup(name string) (value, key string) {
+	for _, k := range []string{EnvPrefix + name, LegacyEnvPrefix + name} {
+		if v := strings.TrimSpace(os.Getenv(k)); v != "" {
+			return v, k
+		}
+	}
+	return "", ""
+}
+
 // dotEnv lembra qual .env foi carregado e quais chaves vieram dele, para que caminhos
 // relativos definidos no arquivo sejam resolvidos a partir do diretório do próprio .env.
 var dotEnv struct {
@@ -19,7 +43,7 @@ var dotEnv struct {
 func LoadDotEnv() {
 	candidates := []string{".env"}
 	// Aberto pelo Explorer (dois cliques), o diretório atual não é o do executável: um .env deixado
-	// ao lado do finflow(.exe) também vale, para instalações "portáteis" numa pasta só.
+	// ao lado do nummo(.exe) também vale, para instalações "portáteis" numa pasta só.
 	if exe, err := os.Executable(); err == nil {
 		candidates = append(candidates, filepath.Join(filepath.Dir(exe), ".env"))
 	}
@@ -105,17 +129,19 @@ func Load() Config {
 			port = parsed
 		}
 	}
-	dbPath := resolveDBPath(strings.TrimSpace(os.Getenv("FINFLOW_DB_PATH")))
+	databaseURL := resolveDatabaseURL(strings.TrimSpace(os.Getenv("DATABASE_URL")))
+	dbPath, dbKey := lookup("DB_PATH")
 	return Config{
-		Port:                  port,
-		Host:                  strings.TrimSpace(os.Getenv("API_HOST")),
-		DatabaseURL:           resolveDatabaseURL(strings.TrimSpace(os.Getenv("DATABASE_URL"))),
-		DBPath:                dbPath,
+		Port:        port,
+		Host:        strings.TrimSpace(os.Getenv("API_HOST")),
+		DatabaseURL: databaseURL,
+		// Com DATABASE_URL o banco já foi escolhido: a pasta antiga não é migrada.
+		DBPath:                resolveDBPath(dbPath, dbKey, databaseURL == ""),
 		WebOrigin:             strings.TrimSpace(os.Getenv("WEB_ORIGIN")),
-		WebDir:                strings.TrimSpace(os.Getenv("FINFLOW_WEB_DIR")),
-		Password:              strings.TrimSpace(os.Getenv("FINFLOW_PASSWORD")),
-		AuthSecret:            strings.TrimSpace(os.Getenv("FINFLOW_AUTH_SECRET")),
-		APIToken:              strings.TrimSpace(os.Getenv("FINFLOW_API_TOKEN")),
+		WebDir:                Getenv("WEB_DIR"),
+		Password:              Getenv("PASSWORD"),
+		AuthSecret:            Getenv("AUTH_SECRET"),
+		APIToken:              Getenv("API_TOKEN"),
 		TelegramBotToken:      strings.TrimSpace(os.Getenv("TELEGRAM_BOT_TOKEN")),
 		TelegramChatID:        strings.TrimSpace(os.Getenv("TELEGRAM_CHAT_ID")),
 		TelegramWebhookSecret: strings.TrimSpace(os.Getenv("TELEGRAM_WEBHOOK_SECRET")),
@@ -125,22 +151,25 @@ func Load() Config {
 }
 
 // resolveDBPath define onde fica o SQLite local, sem depender do diretório de onde o binário
-// foi chamado (um host MCP pode iniciar `finflow mcp` de qualquer lugar):
+// foi chamado (um host MCP pode iniciar `nummo mcp` de qualquer lugar):
 //   - caminho absoluto: usado como está;
 //   - relativo vindo do .env: relativo ao diretório do .env;
 //   - relativo vindo do ambiente real: relativo ao diretório atual (escolha explícita);
-//   - vazio: <diretório de configuração do usuário>/finflow/finflow.db.
-func resolveDBPath(raw string) string {
+//   - vazio: <diretório de configuração do usuário>/nummo/nummo.db, migrando antes a pasta legada
+//     (ver DefaultDBPath) quando migrate é true.
+//
+// key é a variável que forneceu raw (NUMMO_DB_PATH ou a legada FINFLOW_DB_PATH).
+func resolveDBPath(raw, key string, migrate bool) string {
 	if raw == "" {
-		if base, err := os.UserConfigDir(); err == nil {
-			return filepath.Join(base, "finflow", "finflow.db")
+		if p := defaultDBPath(migrate); p != "" {
+			return p
 		}
-		raw = "finflow.db"
+		raw = cwdDBFile()
 	}
 	if strings.HasPrefix(raw, ":memory:") || strings.HasPrefix(raw, "file:") || filepath.IsAbs(raw) {
 		return raw
 	}
-	if dotEnv.keys["FINFLOW_DB_PATH"] && dotEnv.dir != "" {
+	if dotEnv.keys[key] && dotEnv.dir != "" {
 		return filepath.Join(dotEnv.dir, raw)
 	}
 	if abs, err := filepath.Abs(raw); err == nil {
@@ -150,7 +179,7 @@ func resolveDBPath(raw string) string {
 }
 
 // resolveDatabaseURL aplica ao SQLite em DATABASE_URL (sqlite:// ou file:) a mesma regra do
-// FINFLOW_DB_PATH: caminho relativo vindo do .env é resolvido a partir da pasta do .env.
+// NUMMO_DB_PATH: caminho relativo vindo do .env é resolvido a partir da pasta do .env.
 func resolveDatabaseURL(raw string) string {
 	if !dotEnv.keys["DATABASE_URL"] || dotEnv.dir == "" {
 		return raw

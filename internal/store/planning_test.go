@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/testutil"
 )
 
 func TestRecurringCRUDAndRealizedMonths(t *testing.T) {

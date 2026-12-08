@@ -11,13 +11,13 @@ import (
 	"strings"
 	"testing"
 
-	"finflow/internal/client"
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/client"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 type roundTripFunc func(*http.Request) (*http.Response, error)
@@ -53,12 +53,12 @@ func decodeBody[T any](t *testing.T, rr *httptest.ResponseRecorder) T {
 	return out
 }
 
-func TestFinFlowAPIIntegration(t *testing.T) {
+func TestNummoAPIIntegration(t *testing.T) {
 	testutil.ForEachDialect(t, runAPIIntegration)
 }
 
 func runAPIIntegration(t *testing.T, database *db.DB) {
-	t.Setenv("FINFLOW_PASSWORD", "")
+	t.Setenv("NUMMO_PASSWORD", "")
 	t.Setenv("TELEGRAM_BOT_TOKEN", "test-token")
 	t.Setenv("TELEGRAM_CHAT_ID", "4242")
 	t.Setenv("TELEGRAM_WEBHOOK_SECRET", "test-secret")
@@ -284,8 +284,8 @@ func runAPIIntegration(t *testing.T, database *db.DB) {
 		t.Fatalf("edited tx wrong: %+v", editedTx)
 	}
 
-	// 11. Autenticação (FINFLOW_PASSWORD)
-	t.Setenv("FINFLOW_PASSWORD", "senha-integracao-123")
+	// 11. Autenticação (NUMMO_PASSWORD)
+	t.Setenv("NUMMO_PASSWORD", "senha-integracao-123")
 	stAnon := decodeBody[domain.AuthStatus](t, doReq(t, srv, "GET", "/api/auth/status", nil, nil))
 	if !stAnon.Required || stAnon.Authenticated {
 		t.Fatalf("anon auth status: %+v", stAnon)

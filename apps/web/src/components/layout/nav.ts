@@ -1,4 +1,4 @@
-import type { SpaceKind } from "@finflow/contracts";
+import type { SpaceKind } from "@nummo/contracts";
 import {
   ArrowDownUp,
   Briefcase,

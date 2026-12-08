@@ -1,4 +1,4 @@
-module finflow
+module nummo
 
 go 1.26.1
 

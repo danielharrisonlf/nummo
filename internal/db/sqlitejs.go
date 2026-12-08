@@ -4,7 +4,7 @@ package db
 
 // Driver database/sql "sqlitejs": SQLite do navegador (@sqlite.org/sqlite-wasm, API oo1/capi) chamado
 // de forma síncrona via syscall/js. O worker do runtime (apps/web/src/runtime/worker.ts) publica
-// globalThis.__finflowHost com o módulo sqlite3 e as operações de arquivo (VFS opfs-sahpool ou memória);
+// globalThis.__nummoHost com o módulo sqlite3 e as operações de arquivo (VFS opfs-sahpool ou memória);
 // aqui só se preparam, ligam, executam e leem comandos.
 //
 // Tipos: INTEGER volta como int64 lido em texto (sem passar por float, então inteiros grandes não
@@ -40,11 +40,11 @@ func init() {
 	sql.Register(DriverSQLiteJS, &jsDriver{})
 }
 
-// host devolve globalThis.__finflowHost (erro se o runtime JS não o publicou).
+// host devolve globalThis.__nummoHost (erro se o runtime JS não o publicou).
 func host() (js.Value, error) {
-	h := js.Global().Get("__finflowHost")
+	h := js.Global().Get("__nummoHost")
 	if h.IsUndefined() || h.IsNull() {
-		return js.Value{}, errors.New("sqlitejs: globalThis.__finflowHost ausente (runtime do navegador não iniciado)")
+		return js.Value{}, errors.New("sqlitejs: globalThis.__nummoHost ausente (runtime do navegador não iniciado)")
 	}
 	return h, nil
 }
@@ -122,7 +122,7 @@ func openJSConn(name string, init []byte) (*jsConn, error) {
 	}
 	if err := jsCall(func() {
 		c.db.Call("exec", "PRAGMA foreign_keys = ON; PRAGMA temp_store = MEMORY;")
-		// finflow_fold: minúsculas com Unicode (mesma função que o driver nativo registra).
+		// nummo_fold: minúsculas com Unicode (mesma função que o driver nativo registra).
 		c.db.Call("createFunction", FoldFunc, foldFunc(), map[string]any{"arity": 1, "deterministic": true})
 	}); err != nil {
 		_ = c.Close()
@@ -141,7 +141,7 @@ var (
 	foldJS   js.Value
 )
 
-// foldFunc é a implementação JS de finflow_fold, fornecida pelo host (o worker) para não depender
+// foldFunc é a implementação JS de nummo_fold, fornecida pelo host (o worker) para não depender
 // de eval/new Function (CSP).
 func foldFunc() js.Value {
 	foldOnce.Do(func() {

@@ -1,19 +1,19 @@
-# Como contribuir com o FinFlow
+# Como contribuir com o Nummo
 
-Obrigado pelo interesse! O FinFlow é gratuito, de código aberto ([MIT](LICENSE)) e local: os dados de quem usa ficam num arquivo SQLite no próprio computador (ou no navegador, em `/app/`). Toda contribuição precisa manter isso: nada de telemetria, contas ou serviços de terceiros obrigatórios.
+Obrigado pelo interesse! O Nummo é gratuito, de código aberto ([MIT](LICENSE)) e local: os dados de quem usa ficam num arquivo SQLite no próprio computador (ou no navegador, em `/app/`). Toda contribuição precisa manter isso: nada de telemetria, contas ou serviços de terceiros obrigatórios.
 
 ## Preparar o ambiente
 
 Requisitos: [Go 1.26+](https://go.dev/dl/), [Node 22.12+](https://nodejs.org/pt/download) e pnpm pelo Corepack (`corepack enable`). Docker é opcional (PostgreSQL de teste e imagem do app).
 
 ```bash
-git clone https://github.com/danielharrisonlf/finflow
-cd finflow
+git clone https://github.com/danielharrisonlf/nummo
+cd nummo
 pnpm install
-pnpm start -- --seed      # compila o que mudou, cria dados de exemplo e abre o FinFlow
+pnpm start -- --seed      # compila o que mudou, cria dados de exemplo e abre o Nummo
 ```
 
-Para não misturar com os seus dados reais, use um banco separado: `FINFLOW_DB_PATH=./dev.db pnpm start -- --seed` (ou `cp .env.example .env`, que já aponta para `finflow.db` na raiz do projeto).
+Para não misturar com os seus dados reais, use um banco separado: `NUMMO_DB_PATH=./dev.db pnpm start -- --seed` (ou `cp .env.example .env`, que já aponta para `nummo.db` na raiz do projeto).
 
 ### Desenvolvimento com hot-reload
 
@@ -23,7 +23,7 @@ pnpm dev:web              # Vite em http://localhost:5273 (chama a API em :3333)
 ```
 
 - Landing pública: `http://localhost:5273/inicio` (fonte em `apps/web/src/components/landing/`).
-- App no navegador (WebAssembly): `pnpm build:browser` e `pnpm --filter @finflow/web preview:browser` (http://localhost:5274/app/).
+- App no navegador (WebAssembly): `pnpm build:browser` e `pnpm --filter @nummo/web preview:browser` (http://localhost:5274/app/).
 - Assistente (opcional): defina `ANTHROPIC_API_KEY` ou salve a chave da API do Claude em **Configurações → Assistente (IA)**. Sem chave, o recurso fica desativado e some da navegação. Os testes nunca chamam a API real (servidores falsos em `internal/ai`, `internal/httpapi` e `internal/cli`).
 
 ## Testes e verificações
@@ -35,16 +35,16 @@ Rode o que corresponde ao que você mudou antes de abrir o PR. O CI ([`.github/w
 | Go (`cmd/`, `internal/`) | `gofmt -l cmd internal` (vazio), `go vet ./...`, `go test ./...` |
 | Web, contratos ou scripts | `pnpm lint`, `pnpm typecheck`, `pnpm build:web` |
 | Telas do app | `pnpm test:e2e` (Playwright, desktop + Pixel 7) |
-| Landing | `pnpm --filter @finflow/web exec playwright test e2e/landing-themes.spec.ts` e o mesmo com `--config=playwright.landing.config.ts` (Android + iOS) |
+| Landing | `pnpm --filter @nummo/web exec playwright test e2e/landing-themes.spec.ts` e o mesmo com `--config=playwright.landing.config.ts` (Android + iOS) |
 | App no navegador | `pnpm build:browser && pnpm test:e2e:browser` |
-| Dockerfile ou compose | `docker build -t finflow:local .` e `docker compose config -q` |
+| Dockerfile ou compose | `docker build -t nummo:local .` e `docker compose config -q` |
 
-Testes em PostgreSQL (opcional): `docker compose --profile test up -d db_test` e `FINFLOW_TEST_DATABASE_URL="postgres://finflow:finflow@localhost:5434/finflow_test?sslmode=disable" go test ./...`.
+Testes em PostgreSQL (opcional): `docker compose --profile test up -d db_test` e `NUMMO_TEST_DATABASE_URL="postgres://nummo:nummo@localhost:5434/nummo_test?sslmode=disable" go test ./...`.
 
 ## Convenções
 
 - **Idioma**: interface, mensagens de erro, CLI, documentação e comentários em português do Brasil. Identificadores de código em inglês. Termos de produto seguem o que já existe (lançamento, compromisso, fatura, espaço).
-- **Go**: `gofmt`, sem dependências novas sem necessidade (o binário é único, pure Go, `CGO_ENABLED=0`). Regras de negócio em `internal/service`, SQL em `internal/store`, HTTP em `internal/httpapi`; dinheiro sempre em centavos (`int64`), datas `YYYY-MM-DD` no fuso `FINFLOW_TZ`.
+- **Go**: `gofmt`, sem dependências novas sem necessidade (o binário é único, pure Go, `CGO_ENABLED=0`). Regras de negócio em `internal/service`, SQL em `internal/store`, HTTP em `internal/httpapi`; dinheiro sempre em centavos (`int64`), datas `YYYY-MM-DD` no fuso `NUMMO_TZ`.
 - **Web**: React + TypeScript estrito, Biome (`pnpm lint:fix` formata), Tailwind v4 e componentes Radix já usados no projeto. Acessibilidade AA nos dois temas, alvos de toque de 44px e nada de rolagem horizontal em 320px.
 - **API**: mudou um contrato? Atualize `packages/contracts`, o README (seção API) e, se houver, o documento em `docs/`.
 - **Escritas do assistente** são sempre propostas confirmadas pelo usuário; não crie ferramentas que gravem direto.

@@ -10,11 +10,11 @@ import (
 
 	"github.com/xuri/excelize/v2"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/spreadsheet"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/spreadsheet"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 type importFixture struct {
@@ -91,7 +91,7 @@ func TestExportYearWorkbookService(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if filename != "finflow-planilha-2026.xlsx" {
+		if filename != "nummo-planilha-2026.xlsx" {
 			t.Errorf("filename = %q", filename)
 		}
 		f, err := excelize.OpenReader(bytes.NewReader(data))

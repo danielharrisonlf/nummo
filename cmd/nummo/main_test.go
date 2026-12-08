@@ -21,7 +21,7 @@ func portOf(t *testing.T, srv *httptest.Server) int {
 }
 
 func TestChoosePortSkipsOtherPrograms(t *testing.T) {
-	// Outro servidor local (como um app Node) com /api/health respondendo 200: não é o FinFlow.
+	// Outro servidor local (como um app Node) com /api/health respondendo 200: não é o Nummo.
 	other := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/health" {
 			_, _ = w.Write([]byte(`{"ok":true}`))
@@ -44,7 +44,7 @@ func TestChoosePortSkipsOtherPrograms(t *testing.T) {
 	}
 }
 
-func TestChoosePortReusesRunningFinFlow(t *testing.T) {
+func TestChoosePortReusesRunningNummo(t *testing.T) {
 	ff := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/system/info" {
 			w.Header().Set("Content-Type", "application/json")
@@ -58,17 +58,17 @@ func TestChoosePortReusesRunningFinFlow(t *testing.T) {
 
 	port, running, err := choosePort(base)
 	if err != nil || !running || port != base {
-		t.Fatalf("choosePort(%d) = %d, running=%v, err=%v; esperava reaproveitar o FinFlow", base, port, running, err)
+		t.Fatalf("choosePort(%d) = %d, running=%v, err=%v; esperava reaproveitar o Nummo", base, port, running, err)
 	}
 }
 
-func TestIsFinFlowRejectsUnrelatedJSON(t *testing.T) {
+func TestIsNummoRejectsUnrelatedJSON(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		_, _ = w.Write([]byte(`{"name":"outro app"}`))
 	}))
 	defer srv.Close()
-	if isFinFlow(srv.URL) {
-		t.Fatal("um JSON qualquer não identifica o FinFlow")
+	if isNummo(srv.URL) {
+		t.Fatal("um JSON qualquer não identifica o Nummo")
 	}
 }
 

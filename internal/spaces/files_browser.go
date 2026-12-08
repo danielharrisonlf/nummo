@@ -5,7 +5,7 @@ package spaces
 import (
 	"context"
 
-	"finflow/internal/db"
+	"nummo/internal/db"
 )
 
 // BrowserFiles guarda os espaços como arquivos do VFS do runtime do navegador (<Prefix><slug>.db,

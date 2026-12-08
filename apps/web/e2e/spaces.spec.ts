@@ -44,7 +44,7 @@ test("trocar de espaço envia o cabeçalho e recarrega os dados", async ({ page 
   await expect(hero).toContainText("12.345,67");
 
   const reload = page.waitForRequest(
-    (r) => r.url().includes("/api/dashboard/summary") && r.headers()["x-finflow-space"] === "casa",
+    (r) => r.url().includes("/api/dashboard/summary") && r.headers()["x-nummo-space"] === "casa",
   );
   await openSwitcher(page);
   await page.getByTestId("space-option-casa").click();

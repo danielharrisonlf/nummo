@@ -1,5 +1,5 @@
-import type { Account, DebtPlan, DebtStrategy, Loan, LoanKind } from "@finflow/contracts";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { Account, DebtPlan, DebtStrategy, Loan, LoanKind } from "@nummo/contracts";
 import { Calculator, HandCoins, Landmark, Pencil, Plus, Trash2, Trophy } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";

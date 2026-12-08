@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 func strPtr(s string) *string { return &s }

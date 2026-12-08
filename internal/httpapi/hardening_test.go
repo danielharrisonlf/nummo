@@ -14,11 +14,11 @@ import (
 	"testing/fstest"
 	"time"
 
-	"finflow/internal/db"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 func newTestServer(t *testing.T, database *db.DB, opts httpapi.ServerOptions) *httpapi.Server {
@@ -39,7 +39,7 @@ func rawReq(t *testing.T, srv http.Handler, method, target string, body []byte, 
 
 func TestBodyTooLargeReturns413(t *testing.T) {
 	testutil.ForEachDialect(t, func(t *testing.T, database *db.DB) {
-		t.Setenv("FINFLOW_PASSWORD", "")
+		t.Setenv("NUMMO_PASSWORD", "")
 		srv := newTestServer(t, database, httpapi.ServerOptions{})
 
 		big := []byte(`{"name":"` + strings.Repeat("a", int(httpapi.MaxBodyBytes)+1) + `","type":"CHECKING"}`)
@@ -62,7 +62,7 @@ func TestBodyTooLargeReturns413(t *testing.T) {
 
 func TestInternalErrorDoesNotLeak(t *testing.T) {
 	testutil.ForEachDialect(t, func(t *testing.T, database *db.DB) {
-		t.Setenv("FINFLOW_PASSWORD", "")
+		t.Setenv("NUMMO_PASSWORD", "")
 		var logs bytes.Buffer
 		prev := slog.Default()
 		slog.SetDefault(slog.New(slog.NewTextHandler(&logs, nil)))
@@ -88,10 +88,10 @@ func TestInternalErrorDoesNotLeak(t *testing.T) {
 
 func spaFS() fs.FS {
 	return fstest.MapFS{
-		"index.html":           {Data: []byte("<!doctype html><title>FinFlow</title>")},
+		"index.html":           {Data: []byte("<!doctype html><title>Nummo</title>")},
 		"assets/app-abc.js":    {Data: []byte("console.log('ok')")},
 		"assets/app-abc.css":   {Data: []byte("body{}")},
-		"manifest.webmanifest": {Data: []byte(`{"name":"FinFlow"}`)},
+		"manifest.webmanifest": {Data: []byte(`{"name":"Nummo"}`)},
 		"sw.js":                {Data: []byte("self.addEventListener('fetch',()=>{})")},
 	}
 }
@@ -105,9 +105,9 @@ func TestSPAFallbackAndMissingAssets(t *testing.T) {
 		wantCT     string
 		wantBody   string
 	}{
-		{"/", 200, "text/html", "FinFlow"},
-		{"/transacoes", 200, "text/html", "FinFlow"},
-		{"/cartoes/123/faturas", 200, "text/html", "FinFlow"},
+		{"/", 200, "text/html", "Nummo"},
+		{"/transacoes", 200, "text/html", "Nummo"},
+		{"/cartoes/123/faturas", 200, "text/html", "Nummo"},
 		{"/assets/app-abc.js", 200, "javascript", "console.log"},
 		{"/assets/app-abc.css", 200, "text/css", "body{}"},
 		{"/assets/app-OLD.js", 404, "", ""},
@@ -116,7 +116,7 @@ func TestSPAFallbackAndMissingAssets(t *testing.T) {
 		{"/favicon.ico", 404, "", ""},
 		{"/rota/arquivo.png", 404, "", ""},
 		{"/api/nao-existe", 404, "application/json", "rota não encontrada"},
-		{"/manifest.webmanifest", 200, "application/manifest+json", "FinFlow"},
+		{"/manifest.webmanifest", 200, "application/manifest+json", "Nummo"},
 		{"/sw.js", 200, "javascript", "addEventListener"},
 	}
 	for _, tc := range cases {
@@ -125,7 +125,7 @@ func TestSPAFallbackAndMissingAssets(t *testing.T) {
 			if res.Code != tc.wantStatus {
 				t.Fatalf("status = %d, want %d (%s)", res.Code, tc.wantStatus, res.Body.String())
 			}
-			if tc.wantStatus == 404 && strings.Contains(res.Body.String(), "<title>FinFlow") {
+			if tc.wantStatus == 404 && strings.Contains(res.Body.String(), "<title>Nummo") {
 				t.Fatal("asset inexistente não pode devolver index.html")
 			}
 			if tc.wantCT != "" && !strings.Contains(res.Header().Get("Content-Type"), tc.wantCT) {
@@ -206,7 +206,7 @@ func TestTelegramWebhookSecret(t *testing.T) {
 
 func TestCORSPreflight(t *testing.T) {
 	database := testutil.Open(t, db.DialectSQLite)
-	t.Setenv("FINFLOW_PASSWORD", "senha-cors")
+	t.Setenv("NUMMO_PASSWORD", "senha-cors")
 
 	t.Run("origem permitida", func(t *testing.T) {
 		srv := newTestServer(t, database, httpapi.ServerOptions{WebOrigin: "http://app.local, http://outro.local"})

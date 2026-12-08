@@ -6,7 +6,7 @@ import (
 	"io"
 	"net/http"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // decodeOptionalJSON aceita corpo vazio (todos os campos opcionais); senão age como decodeJSON.

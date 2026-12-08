@@ -1,4 +1,4 @@
-import type { CanAffordResult, CanAffordVerdict } from "@finflow/contracts";
+import type { CanAffordResult, CanAffordVerdict } from "@nummo/contracts";
 import { CircleCheck, CircleX, type LucideIcon, ShoppingBag, TriangleAlert } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";

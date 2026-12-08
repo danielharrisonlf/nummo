@@ -1,24 +1,30 @@
 #!/bin/sh
-# Instala a última versão do FinFlow (Linux e macOS) em ~/.local/bin.
+# Instala a última versão do Nummo (Linux e macOS) em ~/.local/bin.
 #
-#   curl -fsSL https://raw.githubusercontent.com/danielharrisonlf/finflow/main/scripts/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/danielharrisonlf/nummo/main/scripts/install.sh | sh
 #
-# Variáveis opcionais: FINFLOW_INSTALL_DIR (destino do binário), FINFLOW_VERSION (ex.: v0.2.0; padrão: última),
-# FINFLOW_DOWNLOAD_URL (base alternativa dos arquivos: espelho ou teste local).
+# Variáveis opcionais: NUMMO_INSTALL_DIR (destino do binário), NUMMO_VERSION (ex.: v0.2.0; padrão: última),
+# NUMMO_DOWNLOAD_URL (base alternativa dos arquivos: espelho ou teste local). Os nomes legados
+# FINFLOW_INSTALL_DIR, FINFLOW_VERSION e FINFLOW_DOWNLOAD_URL (antes FinFlow) valem quando os novos
+# não estão definidos.
 set -eu
 
-REPO="danielharrisonlf/finflow"
-INSTALL_DIR="${FINFLOW_INSTALL_DIR:-$HOME/.local/bin}"
-if [ -n "${FINFLOW_DOWNLOAD_URL:-}" ]; then
-  BASE_URL="${FINFLOW_DOWNLOAD_URL%/}"
-elif [ -n "${FINFLOW_VERSION:-}" ]; then
-  BASE_URL="https://github.com/$REPO/releases/download/$FINFLOW_VERSION"
+NUMMO_INSTALL_DIR="${NUMMO_INSTALL_DIR:-${FINFLOW_INSTALL_DIR:-}}"
+NUMMO_VERSION="${NUMMO_VERSION:-${FINFLOW_VERSION:-}}"
+NUMMO_DOWNLOAD_URL="${NUMMO_DOWNLOAD_URL:-${FINFLOW_DOWNLOAD_URL:-}}"
+
+REPO="danielharrisonlf/nummo"
+INSTALL_DIR="${NUMMO_INSTALL_DIR:-$HOME/.local/bin}"
+if [ -n "${NUMMO_DOWNLOAD_URL:-}" ]; then
+  BASE_URL="${NUMMO_DOWNLOAD_URL%/}"
+elif [ -n "${NUMMO_VERSION:-}" ]; then
+  BASE_URL="https://github.com/$REPO/releases/download/$NUMMO_VERSION"
 else
   BASE_URL="https://github.com/$REPO/releases/latest/download"
 fi
 
 fail() {
-  echo "finflow: $*" >&2
+  echo "nummo: $*" >&2
   exit 1
 }
 
@@ -39,7 +45,7 @@ if [ "$os" = "darwin" ] && [ "$arch" = "amd64" ] &&
   arch="arm64"
 fi
 
-asset="finflow-$os-$arch.tar.gz"
+asset="nummo-$os-$arch.tar.gz"
 
 download() {
   if command -v curl >/dev/null 2>&1; then
@@ -73,13 +79,20 @@ fi
 
 tar -xzf "$tmp/$asset" -C "$tmp"
 mkdir -p "$INSTALL_DIR"
-mv "$tmp/finflow" "$INSTALL_DIR/finflow"
-chmod +x "$INSTALL_DIR/finflow"
+mv "$tmp/nummo" "$INSTALL_DIR/nummo"
+chmod +x "$INSTALL_DIR/nummo"
 if [ "$os" = "darwin" ]; then
-  xattr -d com.apple.quarantine "$INSTALL_DIR/finflow" 2>/dev/null || true
+  xattr -d com.apple.quarantine "$INSTALL_DIR/nummo" 2>/dev/null || true
 fi
 
-echo "FinFlow instalado em $INSTALL_DIR/finflow ($("$INSTALL_DIR/finflow" version 2>/dev/null || echo 'versão desconhecida'))"
+echo "Nummo instalado em $INSTALL_DIR/nummo ($("$INSTALL_DIR/nummo" version 2>/dev/null || echo 'versão desconhecida'))"
+
+# Instalação anterior com o nome legado (antes FinFlow): o comando finflow passa a abrir o Nummo, para
+# atalhos e configurações de MCP que apontam para ele continuarem funcionando com os mesmos dados.
+if [ -e "$INSTALL_DIR/finflow" ] || [ -L "$INSTALL_DIR/finflow" ]; then
+  ln -sf nummo "$INSTALL_DIR/finflow"
+  echo "O comando finflow (nome antigo) agora abre o Nummo."
+fi
 case ":$PATH:" in
   *":$INSTALL_DIR:"*) ;;
   *)
@@ -89,5 +102,5 @@ case ":$PATH:" in
     ;;
 esac
 echo ""
-echo "Para começar: finflow   (abre http://localhost:3333)"
-echo "Com dados de exemplo: finflow serve --seed"
+echo "Para começar: nummo   (abre http://localhost:3333)"
+echo "Com dados de exemplo: nummo serve --seed"

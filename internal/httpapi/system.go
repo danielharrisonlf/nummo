@@ -10,10 +10,10 @@ import (
 	"sort"
 	"strings"
 
-	"finflow/internal/client"
-	"finflow/internal/db"
-	"finflow/internal/mcp"
-	"finflow/internal/service"
+	"nummo/internal/client"
+	"nummo/internal/db"
+	"nummo/internal/mcp"
+	"nummo/internal/service"
 )
 
 // MCPHTTPPath é a rota do MCP via Streamable HTTP.
@@ -23,7 +23,7 @@ const MCPHTTPPath = "/api/mcp"
 
 // handleMCP é o transporte Streamable HTTP do MCP (sem sessão e sem SSE): cada POST traz uma
 // mensagem JSON-RPC (ou um lote) e recebe a resposta em application/json; só notificações → 202.
-// O dispatcher é o mesmo do `finflow mcp`, rodando sobre os serviços deste servidor.
+// O dispatcher é o mesmo do `nummo mcp`, rodando sobre os serviços deste servidor.
 func (s *Server) handleMCP(w http.ResponseWriter, r *http.Request) {
 	if !s.mcpOriginAllowed(r) {
 		writeError(w, r, service.Forbidden("origem não permitida para o MCP"))

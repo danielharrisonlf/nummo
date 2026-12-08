@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"testing"
 
-	"finflow/internal/client"
-	"finflow/internal/domain"
+	"nummo/internal/client"
+	"nummo/internal/domain"
 )
 
 func TestHTTPClientInsightsV3Routes(t *testing.T) {

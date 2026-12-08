@@ -7,17 +7,17 @@ import (
 	"path/filepath"
 	"testing"
 
-	"finflow/internal/db"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/spaces"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/spaces"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 func TestLocalSpacesCommands(t *testing.T) {
 	path := setupLocal(t)
-	t.Setenv("FINFLOW_SPACE", "")
+	t.Setenv("NUMMO_SPACE", "")
 	dir := filepath.Dir(path)
 
 	assertContains(t, "espacos", mustRun(t, "espacos"), "pessoal", "Pessoal")
@@ -38,11 +38,11 @@ func TestLocalSpacesCommands(t *testing.T) {
 	assertContains(t, "acertar", mustRun(t, "--espaco", "casa", "divisao", "acertar", "Caio", "Ana", "10,00"), "acerto registrado: Caio → Ana R$ 10,00")
 	mustFail(t, "membro", "--espaco", "casa", "divisao", "acertar", "Zé", "Ana", "10")
 
-	// FINFLOW_SPACE escolhe o espaço sem a flag.
-	t.Setenv("FINFLOW_SPACE", "casa")
-	assertContains(t, "FINFLOW_SPACE", mustRun(t, "saldo"), "Conta da casa")
+	// NUMMO_SPACE escolhe o espaço sem a flag.
+	t.Setenv("NUMMO_SPACE", "casa")
+	assertContains(t, "NUMMO_SPACE", mustRun(t, "saldo"), "Conta da casa")
 	assertContains(t, "espacos com ativo", mustRun(t, "espacos"), "casa", "Casa da Praia")
-	t.Setenv("FINFLOW_SPACE", "")
+	t.Setenv("NUMMO_SPACE", "")
 
 	// Demo da empresa: métricas e DRE.
 	assertContains(t, "seed empresa", mustRun(t, "seed", "--espaco", "empresa"), `Seed concluído no espaço "empresa"`)
@@ -57,13 +57,13 @@ func TestLocalSpacesCommands(t *testing.T) {
 
 func TestRemoteSpacesCommands(t *testing.T) {
 	isolateEnv(t)
-	t.Setenv("FINFLOW_SPACE", "")
+	t.Setenv("NUMMO_SPACE", "")
 	base := service.New(store.New(testutil.Open(t, db.DialectSQLite)), nil)
 	reg := spaces.New(base, spaces.Options{DataDir: t.TempDir()})
 	t.Cleanup(func() { _ = reg.Close() })
 	srv := httptest.NewServer(httpapi.NewServer(base, httpapi.ServerOptions{Spaces: reg}))
 	t.Cleanup(srv.Close)
-	t.Setenv("FINFLOW_API_URL", srv.URL)
+	t.Setenv("NUMMO_API_URL", srv.URL)
 
 	assertContains(t, "criar remoto", mustRun(t, "espacos", "criar", "Empresa", "--tipo", "empresa"), `espaço "Empresa" criado (empresa)`)
 	assertContains(t, "espacos remoto", mustRun(t, "espacos"), "pessoal", "empresa")

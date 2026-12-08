@@ -1,5 +1,5 @@
-import type { Goal, WishItem, WishStatus } from "@finflow/contracts";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { Goal, WishItem, WishStatus } from "@nummo/contracts";
 import * as Tabs from "@radix-ui/react-tabs";
 import {
   Archive,
@@ -405,7 +405,7 @@ function WishlistPanel({
             <Empty
               icon={Gift}
               title="Sua lista de desejos está vazia"
-              hint="Anote o que quer comprar, em ordem de prioridade. O FinFlow mostra quando cada item cabe no seu saldo sem te deixar no vermelho."
+              hint="Anote o que quer comprar, em ordem de prioridade. O Nummo mostra quando cada item cabe no seu saldo sem te deixar no vermelho."
               action={<Button onClick={onCreate}>Adicionar desejo</Button>}
             />
           ) : (
@@ -706,7 +706,7 @@ function WishSheet({
                   ? preview.data.title || preview.data.priceCents
                     ? "Preenchemos o que encontramos na página. Confira antes de salvar."
                     : "A página não informou nome nem preço."
-                  : "O FinFlow lê só o título, o preço e a imagem da página."}
+                  : "O Nummo lê só o título, o preço e a imagem da página."}
         </p>
         <div className="flex items-start gap-3">
           {imageUrl ? <WishThumb src={imageUrl} className="mt-6 h-16 w-16" /> : null}

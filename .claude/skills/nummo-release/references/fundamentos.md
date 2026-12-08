@@ -1,6 +1,14 @@
 # Fundamentos da política de versões
 
-Mesmas fontes da skill `pc-remote-release` (pesquisadas em 16/10/2026), aplicadas ao FinFlow.
+Mesmas fontes da skill `pc-remote-release` (pesquisadas em 16/10/2026), aplicadas ao Nummo (antes FinFlow).
+
+## Regra do usuário (08/12/2026)
+
+"O correto é 0.6.1, 0.6.2 e assim por diante, igual é feito no remote app." Toda release sobe o PATCH; MINOR e MAJOR
+só a pedido explícito. As regras abaixo continuam valendo para o formato dos números, a imutabilidade das versões,
+as mensagens de commit e as notas; a convenção pré-1.0 de Cargo/release-please explica os números já publicados
+(0.2.0 a 0.6.0), mas não decide mais o próximo número. Uma mudança que ela chamaria de incompatível é tornada
+compatível (migração, alias, fallback) e sai como PATCH.
 
 ## Semantic Versioning 2.0.0 — <https://semver.org/>
 
@@ -36,7 +44,7 @@ versão, a mais recente primeiro, com data, dizendo que segue SemVer.
 
 Uma tag publicada não se move: lança-se a próxima.
 
-## Aplicado ao histórico do FinFlow
+## Aplicado ao histórico do Nummo
 
 | Release | Conteúdo | Número publicado | Pela convenção pré-1.0 |
 |---|---|---|---|
@@ -47,5 +55,5 @@ Uma tag publicada não se move: lança-se a próxima.
 | 0.6.0 | remove os provedores locais do assistente, `/api/ai/config`, `/api/ai/models`, variáveis `FINFLOW_AI_*` e o profile `ai` do Docker | 0.6.0 | 0.6.0 (remoção de funcionalidade e de API: quebra) |
 
 Até a 0.5.0 os números seguiram o FAQ do SemVer (MINOR a cada release em 0.y.z). Os números publicados **não são
-renumerados**: quem tem a 0.5.0 só aceita versões maiores. A política vale a partir da 0.6.0: a próxima release
-compatível é a 0.6.1, e só uma nova quebra leva à 0.7.0.
+renumerados**: quem tem a 0.5.0 só aceita versões maiores. Depois da 0.6.1, toda release é a próxima PATCH (0.6.2,
+com a troca do nome FinFlow → Nummo feita de forma compatível, depois 0.6.3…), pela regra do usuário acima.

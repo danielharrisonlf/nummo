@@ -9,8 +9,8 @@ import (
 	"os"
 	"strings"
 
-	"finflow/internal/client"
-	"finflow/internal/domain"
+	"nummo/internal/client"
+	"nummo/internal/domain"
 )
 
 type Server struct {
@@ -80,7 +80,7 @@ func errResult(msg string) toolResult {
 }
 
 func (s *Server) Run(ctx context.Context, modeLabel string) error {
-	fmt.Fprintf(s.errOut, "finflow-mcp conectado (%s)\n", modeLabel)
+	fmt.Fprintf(s.errOut, "nummo-mcp conectado (%s)\n", modeLabel)
 	scanner := bufio.NewScanner(s.in)
 	scanner.Buffer(make([]byte, 0, 64*1024), 4*1024*1024)
 	enc := json.NewEncoder(s.out)
@@ -142,7 +142,7 @@ func (s *Server) handle(ctx context.Context, req rpcRequest) rpcResponse {
 			Result: map[string]any{
 				"protocolVersion": proto,
 				"capabilities":    map[string]any{"tools": map[string]any{}},
-				"serverInfo":      map[string]any{"name": "finflow", "version": "0.1.0"},
+				"serverInfo":      map[string]any{"name": "nummo", "version": "0.1.0"},
 			},
 		}
 	case "ping":

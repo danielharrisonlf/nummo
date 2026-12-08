@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/testutil"
 )
 
 func TestWealthTools(t *testing.T) {

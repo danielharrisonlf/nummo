@@ -1,24 +1,24 @@
-// Roda o FinFlow a partir do código-fonte (docs/local-agent-contract.md §4).
+// Roda o Nummo a partir do código-fonte (docs/local-agent-contract.md §4).
 //
-//   pnpm install && pnpm start                → compila o que mudou e abre o FinFlow (modo duplo clique)
+//   pnpm install && pnpm start                → compila o que mudou e abre o Nummo (modo duplo clique)
 //   pnpm start -- --seed                      → cria dados de exemplo (se o banco estiver vazio) e abre
-//   pnpm start -- --port 4000 --lan           → outras flags vão para `finflow serve` (sem abrir o navegador)
-//   pnpm start -- resumo                      → um comando vira `finflow <comando>` (CLI)
+//   pnpm start -- --port 4000 --lan           → outras flags vão para `nummo serve` (sem abrir o navegador)
+//   pnpm start -- resumo                      → um comando vira `nummo <comando>` (CLI)
 //
 // - confere Go, Node e pnpm com mensagens em português e links de instalação;
 // - roda `pnpm install` se faltar node_modules;
 // - recompila o web (pnpm build:web) e o binário (go build) só quando os fontes forem mais novos;
-// - o binário fica na raiz (./finflow ou finflow.exe), igual ao `pnpm build`.
+// - o binário fica na raiz (./nummo ou nummo.exe), igual ao `pnpm build`.
 //
-// Variáveis úteis: FINFLOW_DB_PATH (arquivo do banco), API_PORT (porta inicial), FINFLOW_NO_BROWSER=1,
-// ANTHROPIC_API_KEY (assistente opcional). Força recompilar tudo com FINFLOW_REBUILD=1.
+// Variáveis úteis: NUMMO_DB_PATH (arquivo do banco), API_PORT (porta inicial), NUMMO_NO_BROWSER=1,
+// ANTHROPIC_API_KEY (assistente opcional). Força recompilar tudo com NUMMO_REBUILD=1.
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
 const isWindows = process.platform === "win32";
-const binary = path.join(root, isWindows ? "finflow.exe" : "finflow");
+const binary = path.join(root, isWindows ? "nummo.exe" : "nummo");
 const MIN_NODE = [22, 12];
 
 // ───────────────────────── pré-requisitos ─────────────────────────
@@ -161,7 +161,8 @@ function mtime(p) {
   }
 }
 
-const force = Boolean(process.env.FINFLOW_REBUILD);
+// FINFLOW_REBUILD: nome legado (antes FinFlow), aceito quando NUMMO_REBUILD não está definida.
+const force = Boolean(process.env.NUMMO_REBUILD || process.env.FINFLOW_REBUILD);
 
 function webIsStale() {
   const built = mtime("internal/webui/dist/index.html");

@@ -6,7 +6,7 @@ const dest = path.resolve("internal/webui/dist");
 
 if (!existsSync(path.join(src, "index.html"))) {
   console.error(
-    "apps/web/dist/index.html não encontrado — rode `pnpm --filter @finflow/web build` primeiro.",
+    "apps/web/dist/index.html não encontrado — rode `pnpm --filter @nummo/web build` primeiro.",
   );
   process.exit(1);
 }

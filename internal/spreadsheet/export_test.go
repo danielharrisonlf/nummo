@@ -8,7 +8,7 @@ import (
 
 	"github.com/xuri/excelize/v2"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 func mustDate(s string) time.Time {
@@ -238,7 +238,7 @@ func TestYearWorkbookRoundTripAsDailySheet(t *testing.T) {
 		t.Fatal(err)
 	}
 	_, totals := aggregateDaily(in)
-	res := mustParse(t, data, Options{Filename: "finflow-2026.xlsx"})
+	res := mustParse(t, data, Options{Filename: "nummo-2026.xlsx"})
 	if res.Format != FormatDailySheet {
 		t.Fatalf("format = %s", res.Format)
 	}

@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"finflow/internal/cli"
-	"finflow/internal/config"
+	"nummo/internal/cli"
+	"nummo/internal/config"
 
 	"github.com/spf13/cobra"
 )
@@ -30,7 +30,7 @@ func main() {
 	args := os.Args[1:]
 
 	if len(args) == 1 && (args[0] == "version" || args[0] == "--version" || args[0] == "-v") {
-		fmt.Printf("finflow %s (%s/%s)\n", version, runtime.GOOS, runtime.GOARCH)
+		fmt.Printf("nummo %s (%s/%s)\n", version, runtime.GOOS, runtime.GOARCH)
 		return
 	}
 	if len(args) == 0 {
@@ -44,11 +44,14 @@ func main() {
 const portFallbacks = 20
 
 // runDesktop é o modo "duplo clique": sem argumentos, sobe o `serve` e abre o navegador.
-// Se já houver um FinFlow respondendo, só abre o navegador. Se a porta estiver ocupada por
+// Se já houver um Nummo respondendo, só abre o navegador. Se a porta estiver ocupada por
 // outro programa, usa a próxima livre. Erros vão para um log e, no Windows, para uma caixa
 // de diálogo — a janela do console pode fechar ou nem estar visível.
 func runDesktop() int {
 	allowExplorerLaunch()
+	// config.Load antes do log: sem caminho explícito do banco, ela migra a pasta de dados antiga
+	// (finflow → nummo), e o log não pode criar a pasta nova antes disso.
+	base := config.Load().Port
 	logw, logPath := openDesktopLog()
 	if logw != nil {
 		defer logw.Close()
@@ -57,8 +60,7 @@ func runDesktop() int {
 	stdout := io.MultiWriter(os.Stdout, nonNil(logw))
 	stderr := io.MultiWriter(os.Stderr, nonNil(logw), &errBuf)
 
-	openBrowser := strings.TrimSpace(os.Getenv("FINFLOW_NO_BROWSER")) == ""
-	base := config.Load().Port
+	openBrowser := config.Getenv("NO_BROWSER") == ""
 
 	port, running, err := choosePort(base)
 	if err != nil {
@@ -66,7 +68,7 @@ func runDesktop() int {
 	}
 	url := fmt.Sprintf("http://localhost:%d", port)
 	if running {
-		fmt.Fprintf(stdout, "FinFlow já está rodando em %s\n", url)
+		fmt.Fprintf(stdout, "Nummo já está rodando em %s\n", url)
 		if openBrowser {
 			openURL(url, stderr)
 		}
@@ -76,12 +78,12 @@ func runDesktop() int {
 		fmt.Fprintf(stdout, "A porta %d está em uso por outro programa; usando a %d.\n", base, port)
 	}
 
-	fmt.Fprintln(stdout, "Iniciando o FinFlow... Para encerrar, feche esta janela ou pressione Ctrl+C.")
+	fmt.Fprintln(stdout, "Iniciando o Nummo... Para encerrar, feche esta janela ou pressione Ctrl+C.")
 	if openBrowser {
 		go func() {
 			for range 120 {
 				time.Sleep(250 * time.Millisecond)
-				if isFinFlow(url) {
+				if isNummo(url) {
 					openURL(url, stderr)
 					return
 				}
@@ -103,13 +105,13 @@ func allowExplorerLaunch() {
 	cobra.MousetrapHelpText = ""
 }
 
-// choosePort devolve a porta a usar e se já existe um FinFlow nela. Uma porta conta como
+// choosePort devolve a porta a usar e se já existe um Nummo nela. Uma porta conta como
 // ocupada se algo aceita conexão em 127.0.0.1 (mesmo que seja um programa escutando em
 // 0.0.0.0, que no Windows não impediria o bind e deixaria a URL ambígua) ou se o bind falha.
 func choosePort(base int) (port int, running bool, err error) {
 	for p := base; p <= base+portFallbacks && p <= 65535; p++ {
 		url := fmt.Sprintf("http://localhost:%d", p)
-		if isFinFlow(url) {
+		if isNummo(url) {
 			return p, true, nil
 		}
 		if portInUse(p) {
@@ -134,9 +136,9 @@ func portInUse(port int) bool {
 	return false
 }
 
-// isFinFlow confere se quem responde na URL é mesmo o FinFlow (e não outro servidor local
+// isNummo confere se quem responde na URL é mesmo o Nummo (e não outro servidor local
 // que por acaso tenha um /api/health): /api/system/info devolve a versão e o dialeto do banco.
-func isFinFlow(base string) bool {
+func isNummo(base string) bool {
 	client := http.Client{Timeout: 700 * time.Millisecond}
 	resp, err := client.Get(base + "/api/system/info")
 	if err != nil {
@@ -165,33 +167,33 @@ func desktopFail(stderr io.Writer, errBuf *bytes.Buffer, logPath, msg string) in
 	if len(detail) > 1500 {
 		detail = "…" + detail[len(detail)-1500:]
 	}
-	text := "O FinFlow não conseguiu iniciar.\n\n" + detail
+	text := "O Nummo não conseguiu iniciar.\n\n" + detail
 	if logPath != "" {
 		text += "\n\nDetalhes em: " + logPath
 	}
-	if !showErrorDialog("FinFlow", text) && runtime.GOOS == "windows" {
+	if !showErrorDialog("Nummo", text) && runtime.GOOS == "windows" {
 		fmt.Print("\nPressione Enter para fechar...")
 		_, _ = fmt.Fscanln(os.Stdin)
 	}
 	return 1
 }
 
-// openDesktopLog abre (sobrescrevendo) o log do modo duplo clique na pasta de configuração.
+// openDesktopLog abre (sobrescrevendo) o log do modo duplo clique na pasta de dados
+// (<UserConfigDir>/nummo, ou a antiga finflow enquanto a migração não acontecer).
 func openDesktopLog() (*os.File, string) {
-	dir, err := os.UserConfigDir()
-	if err != nil {
+	dir := config.DataDir()
+	if dir == "" {
 		return nil, ""
 	}
-	dir = filepath.Join(dir, "finflow")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return nil, ""
 	}
-	path := filepath.Join(dir, "finflow-desktop.log")
+	path := filepath.Join(dir, "nummo-desktop.log")
 	f, err := os.Create(path)
 	if err != nil {
 		return nil, ""
 	}
-	fmt.Fprintf(f, "FinFlow %s (%s/%s) — %s\n", version, runtime.GOOS, runtime.GOARCH, time.Now().Format(time.RFC3339))
+	fmt.Fprintf(f, "Nummo %s (%s/%s) — %s\n", version, runtime.GOOS, runtime.GOARCH, time.Now().Format(time.RFC3339))
 	return f, path
 }
 

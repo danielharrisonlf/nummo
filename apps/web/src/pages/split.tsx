@@ -1,5 +1,5 @@
-import type { Account, Member, SuggestedSettlement } from "@finflow/contracts";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { Account, Member, SuggestedSettlement } from "@nummo/contracts";
 import { ArrowRight, Handshake, House, Pencil, Plus, Trash2, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";

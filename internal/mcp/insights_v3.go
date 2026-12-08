@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // ───────────────────────── Tools: tags, assinaturas, alertas, "posso comprar?" e fluxo de caixa (v3 §13) ─────────────────────────

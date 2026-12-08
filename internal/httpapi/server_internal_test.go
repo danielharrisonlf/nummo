@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"finflow/internal/service"
+	"nummo/internal/service"
 )
 
 // captureLogs redireciona o slog padrão para um buffer durante o teste.

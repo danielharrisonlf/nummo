@@ -7,12 +7,12 @@ import (
 	"crypto/subtle"
 	"encoding/base64"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 	"time"
 
-	"finflow/internal/domain"
+	"nummo/internal/config"
+	"nummo/internal/domain"
 )
 
 const sessionTTL = 30 * 24 * time.Hour
@@ -27,7 +27,7 @@ func NewAuthService() *AuthService {
 }
 
 func (a *AuthService) expectedPassword() string {
-	return strings.TrimSpace(os.Getenv("FINFLOW_PASSWORD"))
+	return config.Getenv("PASSWORD")
 }
 
 func (a *AuthService) IsRequired() bool {
@@ -35,12 +35,13 @@ func (a *AuthService) IsRequired() bool {
 }
 
 func (a *AuthService) signingSecret() string {
-	if custom := strings.TrimSpace(os.Getenv("FINFLOW_AUTH_SECRET")); custom != "" {
+	if custom := config.Getenv("AUTH_SECRET"); custom != "" {
 		return custom
 	}
 	if pw := a.expectedPassword(); pw != "" {
 		return pw
 	}
+	// Nome interno mantido por compatibilidade (antes FinFlow): trocar invalidaria os tokens já emitidos.
 	return "finflow-local-dev-secret"
 }
 
@@ -89,7 +90,7 @@ func (a *AuthService) VerifyToken(token string) bool {
 	if safeEqual(raw, a.expectedPassword()) {
 		return true
 	}
-	if staticToken := strings.TrimSpace(os.Getenv("FINFLOW_API_TOKEN")); staticToken != "" && safeEqual(raw, staticToken) {
+	if staticToken := config.Getenv("API_TOKEN"); staticToken != "" && safeEqual(raw, staticToken) {
 		return true
 	}
 

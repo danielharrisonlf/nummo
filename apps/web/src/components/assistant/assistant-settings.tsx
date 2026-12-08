@@ -100,7 +100,7 @@ export function AssistantSettingsSection() {
         <p className="mt-1 text-sm text-app-muted">
           Opcional. O Assistente usa a API do Claude com a sua chave: as perguntas e os dados
           consultados para respondê-las vão para a API da Anthropic, e o uso é cobrado pela
-          Anthropic na sua conta. Todo o resto do FinFlow funciona sem ele.
+          Anthropic na sua conta. Todo o resto do Nummo funciona sem ele.
         </p>
       </div>
 
@@ -117,7 +117,7 @@ export function AssistantSettingsSection() {
           {fromEnv ? (
             <span className="text-app-muted">chave da variável de ambiente</span>
           ) : savedKey ? (
-            <span className="text-app-muted">chave salva neste FinFlow</span>
+            <span className="text-app-muted">chave salva neste Nummo</span>
           ) : null}
         </p>
 
@@ -137,7 +137,7 @@ export function AssistantSettingsSection() {
               ANTHROPIC_API_KEY
             </code>{" "}
             e não pode ser removida por aqui. Para desativar o Assistente, remova a variável e
-            reinicie o FinFlow.
+            reinicie o Nummo.
           </p>
         ) : (
           <form onSubmit={(e) => void save(e)} className="flex flex-col gap-3" noValidate>

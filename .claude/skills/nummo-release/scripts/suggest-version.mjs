@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-// Sugere a próxima versão do FinFlow a partir dos Conventional Commits desde a última tag estável,
-// seguindo a política de ../SKILL.md (SemVer com a convenção pré-1.0 de Cargo/release-please).
-// Uso (na raiz do repositório): node .claude/skills/finflow-release/scripts/suggest-version.mjs [--fetch] [--from X.Y.Z] [--to <ref>]
+// Sugere a próxima versão do Nummo a partir dos Conventional Commits desde a última tag estável,
+// seguindo a política de ../SKILL.md: toda release sobe o PATCH (0.6.1 → 0.6.2 → 0.6.3…), como no PC
+// Remote; MINOR/MAJOR só a pedido explícito do usuário. Commits incompatíveis também viram PATCH, com um
+// aviso para confirmar o plano de compatibilidade (migração, alias, fallback).
+// Uso (na raiz do repositório): node .claude/skills/nummo-release/scripts/suggest-version.mjs [--fetch] [--from X.Y.Z] [--to <ref>]
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -15,7 +17,7 @@ const option = (name) => {
 const root = resolve(option("--root") ?? process.cwd());
 const to = option("--to") ?? "HEAD";
 
-// Arquivos cuja mudança pode quebrar compatibilidade (SKILL.md §2) ou o contrato de distribuição (§5).
+// Arquivos cuja mudança exige plano de compatibilidade (SKILL.md §2) ou toca o contrato de distribuição (§5).
 const SENSITIVE = [
   {
     pattern: /^internal\/db\/(schema|db|browser|sqlitejs)\.go$|^internal\/store\/defaults\.go$/,
@@ -58,11 +60,9 @@ function classify(subject, body) {
   return "none";
 }
 
+// Qualquer efeito de release (feat, fix ou incompatível) sobe só o PATCH.
 function next([major, minor, patch], effect) {
-  if (effect === "breaking") return major === 0 ? [0, minor + 1, 0] : [major + 1, 0, 0];
-  if (effect === "feat") return major === 0 ? [0, minor, patch + 1] : [major, minor + 1, 0];
-  if (effect === "fix") return [major, minor, patch + 1];
-  return null;
+  return effect ? [major, minor, patch + 1] : null;
 }
 
 if (flag("--fetch")) git("fetch", "-q", "--tags", "origin");
@@ -124,7 +124,7 @@ for (const file of changed)
   for (const s of SENSITIVE)
     if (s.pattern.test(file) && !/_test\.go$/.test(file)) warnings.set(file, s.reason);
 if (warnings.size) {
-  console.log("Revise o §2 da skill: arquivos sensíveis mudaram");
+  console.log("Revise o §2 da skill (plano de compatibilidade): arquivos sensíveis mudaram");
   for (const [file, reason] of warnings) console.log(`  ${file}  (${reason})`);
 }
 
@@ -142,17 +142,19 @@ if (!target) {
   );
   process.exit(0);
 }
-const pre = last.version[0] === 0;
 const kind =
   effect === "breaking"
-    ? pre
-      ? "MINOR (incompatível, pré-1.0)"
-      : "MAJOR (incompatível)"
+    ? "PATCH (com mudança incompatível: exige plano de compatibilidade)"
     : effect === "feat"
-      ? pre
-        ? "PATCH (funcionalidade compatível, pré-1.0)"
-        : "MINOR (funcionalidade compatível)"
+      ? "PATCH (funcionalidade)"
       : "PATCH (correção)";
 console.log(
   `Sugestão: ${last.version.join(".")} → ${target.join(".")}  [${kind}]   tag v${target.join(".")}`,
 );
+if (effect === "breaking") {
+  console.log(
+    "ATENÇÃO: há commits incompatíveis. Confirme o plano de compatibilidade de cada um (migração automática, " +
+      "alias do nome antigo, fallback de variável/cabeçalho, assets legados) antes de lançar como PATCH. " +
+      "Sem plano, pergunte ao usuário; MINOR/MAJOR só a pedido explícito dele (SKILL.md §1).",
+  );
+}

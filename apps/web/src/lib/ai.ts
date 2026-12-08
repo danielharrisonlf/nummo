@@ -1,4 +1,4 @@
-import type { AiStatus } from "@finflow/contracts";
+import type { AiStatus } from "@nummo/contracts";
 import { ApiError, api, apiFetch, clearAuthToken, getAuthToken, handleUnknownSpace } from "./api";
 import { getActiveSpace, spaceHeaders } from "./space";
 
@@ -60,7 +60,7 @@ function authHeaders(): Record<string, string> {
 async function toApiError(response: Response, path: string): Promise<ApiError> {
   if (response.status === 401) {
     clearAuthToken();
-    window.dispatchEvent(new Event("finflow:unauthorized"));
+    window.dispatchEvent(new Event("nummo:unauthorized"));
   }
   let message = `Erro ${response.status}`;
   let issues: { path: string; message: string }[] | undefined;
@@ -202,6 +202,7 @@ const HISTORY_LIMIT = 80;
 function historyKey(): string {
   const space = getActiveSpace();
   // O espaço pessoal mantém a chave antiga para não perder conversas de versões anteriores.
+  // "finflow_assistant_history": nome interno mantido por compatibilidade (antes FinFlow).
   return space === "pessoal" ? "finflow_assistant_history" : `finflow_assistant_history:${space}`;
 }
 

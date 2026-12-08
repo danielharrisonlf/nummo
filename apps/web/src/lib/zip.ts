@@ -1,4 +1,4 @@
-// Zip mínimo, só "store" (sem compressão), para o backup de todos os espaços do FinFlow no
+// Zip mínimo, só "store" (sem compressão), para o backup de todos os espaços do Nummo no
 // navegador num arquivo só. Bancos SQLite já são o conteúdo; compressão não vale uma dependência.
 // Formato: APPNOTE.TXT (PKWARE) — cabeçalho local + dados por arquivo, diretório central e o
 // registro final. Nomes em UTF-8 (bit 11). Sem ZIP64: cada arquivo e o total ficam abaixo de 4 GB.
@@ -93,7 +93,7 @@ export function createZip(entries: ZipEntry[], now = new Date()): Blob {
 
 /**
  * Lê um zip "store" (o que `createZip` gera). Arquivos comprimidos são recusados com erro claro:
- * para restaurar, use o zip de backup do próprio FinFlow ou um `.db` solto.
+ * para restaurar, use o zip de backup do próprio Nummo ou um `.db` solto.
  */
 export function readZip(bytes: Uint8Array): ZipEntry[] {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -118,8 +118,7 @@ export function readZip(bytes: Uint8Array): ZipEntry[] {
     const commentLength = view.getUint16(pos + 32, true);
     const localOffset = view.getUint32(pos + 42, true);
     const name = decoder.decode(bytes.subarray(pos + 46, pos + 46 + nameLength));
-    if (method !== 0)
-      throw new Error(`"${name}" está comprimido; use o backup gerado pelo FinFlow`);
+    if (method !== 0) throw new Error(`"${name}" está comprimido; use o backup gerado pelo Nummo`);
     const localName = view.getUint16(localOffset + 26, true);
     const localExtra = view.getUint16(localOffset + 28, true);
     const start = localOffset + 30 + localName + localExtra;

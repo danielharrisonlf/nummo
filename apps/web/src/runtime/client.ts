@@ -13,7 +13,7 @@ import { type FromWorker, TAB_CHANNEL, type ToWorker, type WireRequest } from ".
 
 export type RuntimeInfo = { version: string; persistent: boolean; spaces: string[] };
 
-export const isBrowserRuntime: boolean = import.meta.env.VITE_FINFLOW_RUNTIME === "browser";
+export const isBrowserRuntime: boolean = import.meta.env.VITE_NUMMO_RUNTIME === "browser";
 
 type FetchPending = {
   kind: "fetch";
@@ -39,7 +39,7 @@ const blockedListeners = new Set<() => void>();
 const lostListeners = new Set<() => void>();
 let channel: BroadcastChannel | null = null;
 
-/** URL absoluta de /app/runtime/ (finflow.wasm, wasm_exec.js, runtime.json). */
+/** URL absoluta de /app/runtime/ (nummo.wasm, wasm_exec.js, runtime.json). */
 function runtimeBase(): string {
   return new URL(`${import.meta.env.BASE_URL}runtime/`, self.location.href).href;
 }
@@ -81,7 +81,7 @@ function setupChannel() {
 }
 
 function loseRuntime() {
-  stopWorker("O FinFlow foi aberto em outra aba.");
+  stopWorker("O Nummo foi aberto em outra aba.");
   for (const cb of lostListeners) cb();
 }
 
@@ -174,7 +174,7 @@ export function startRuntime(): Promise<RuntimeInfo> {
   starting = new Promise<RuntimeInfo>((resolve, reject) => {
     const w = new Worker(new URL("./worker.ts", import.meta.url), {
       type: "module",
-      name: "finflow-runtime",
+      name: "nummo-runtime",
     });
     worker = w;
     w.addEventListener("message", (event: MessageEvent<FromWorker>) => {
@@ -182,7 +182,7 @@ export function startRuntime(): Promise<RuntimeInfo> {
     });
     w.addEventListener("error", (event) => {
       if (worker !== w) return;
-      const msg = event.message || "O navegador não conseguiu iniciar o FinFlow.";
+      const msg = event.message || "O navegador não conseguiu iniciar o Nummo.";
       const wasReady = ready;
       stopWorker(msg);
       if (!wasReady) reject(new Error(msg));
@@ -190,7 +190,7 @@ export function startRuntime(): Promise<RuntimeInfo> {
     send({
       type: "init",
       runtimeBase: runtimeBase(),
-      env: { FINFLOW_TZ: Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Sao_Paulo" },
+      env: { NUMMO_TZ: Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Sao_Paulo" },
     });
   });
   return starting;
@@ -274,7 +274,7 @@ async function call<T>(msg: ToWorker & { id: number }, transfer: Transferable[] 
   });
 }
 
-/** Backup do espaço: o arquivo SQLite (abre no FinFlow do computador). */
+/** Backup do espaço: o arquivo SQLite (abre no Nummo do computador). */
 export async function exportDatabase(space: string): Promise<Blob> {
   const bytes = await call<Uint8Array>({ type: "export", id: nextId++, space });
   return new Blob([bytes as BlobPart], { type: "application/vnd.sqlite3" });

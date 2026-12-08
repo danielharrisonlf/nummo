@@ -2,7 +2,7 @@ import type {
   CreateRecurringInput,
   CreateTransactionInput,
   CreateWishItemInput,
-} from "@finflow/contracts";
+} from "@nummo/contracts";
 import { CalendarClock, Check, Gift, PiggyBank, Receipt, X } from "lucide-react";
 import { useState } from "react";
 import type { AiProposalKind, StoredProposal } from "../../lib/ai";

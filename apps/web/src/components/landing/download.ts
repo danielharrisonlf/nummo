@@ -1,7 +1,7 @@
 // Release assets keep stable names, so /releases/latest/download/<asset> always serves the newest build.
-export const repoUrl = "https://github.com/danielharrisonlf/finflow";
+export const repoUrl = "https://github.com/danielharrisonlf/nummo";
 const latest = `${repoUrl}/releases/latest/download`;
-const rawScripts = "https://raw.githubusercontent.com/danielharrisonlf/finflow/main/scripts";
+const rawScripts = "https://raw.githubusercontent.com/danielharrisonlf/nummo/main/scripts";
 
 export type PlatformId =
   | "windows-amd64"
@@ -20,7 +20,7 @@ export interface Platform {
 }
 
 const asset = (id: PlatformId) =>
-  `${latest}/finflow-${id}.${id.startsWith("windows") ? "zip" : "tar.gz"}`;
+  `${latest}/nummo-${id}.${id.startsWith("windows") ? "zip" : "tar.gz"}`;
 
 export const platforms: Platform[] = [
   {
@@ -74,9 +74,9 @@ export const installCommands = {
 
 // Rodar a partir do código (docs/local-agent-contract.md §4): `pnpm start` ou Docker Compose.
 export const sourceCommands = {
-  clone: `git clone ${repoUrl} && cd finflow && pnpm install && pnpm start`,
+  clone: `git clone ${repoUrl} && cd nummo && pnpm install && pnpm start`,
   seed: "pnpm start -- --seed",
-  docker: `git clone ${repoUrl} && cd finflow && docker compose up -d`,
+  docker: `git clone ${repoUrl} && cd nummo && docker compose up -d`,
   // Assistente opcional: a chave da API do Claude passa pelo ambiente (sem chave, fica desligado).
   dockerAssistant: "ANTHROPIC_API_KEY=sk-ant-... docker compose up -d",
 };

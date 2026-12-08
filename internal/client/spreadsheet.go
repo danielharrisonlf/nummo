@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"finflow/internal/service"
-	"finflow/internal/spreadsheet"
+	"nummo/internal/service"
+	"nummo/internal/spreadsheet"
 )
 
 // SpreadsheetBackend reúne exportação da planilha anual e importação de planilhas/extratos.

@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 var (

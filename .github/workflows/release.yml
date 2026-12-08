@@ -2,8 +2,10 @@ name: Release
 
 # Publica os binários (6 plataformas) como assets da GitHub Release ao enviar uma tag v*.
 #   git tag v0.2.0 && git push origin v0.2.0
-# Os nomes dos assets não levam versão: .../releases/latest/download/finflow-windows-amd64.zip
+# Os nomes dos assets não levam versão: .../releases/latest/download/nummo-windows-amd64.zip
 # sempre aponta para a última release estável (tags com "-", como v0.3.0-rc.1, viram pre-release).
+# Cada pacote também sai com o nome legado finflow-<os>-<arch>.* (antes FinFlow, mesmos bytes).
+# Política de versões: .claude/skills/nummo-release (toda release sobe o PATCH).
 
 on:
   push:
@@ -31,7 +33,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - name: Check version policy (.claude/skills/finflow-release)
+      - name: Check version policy (.claude/skills/nummo-release)
         env:
           TAG: ${{ github.ref_name }}
         run: |
@@ -58,7 +60,7 @@ jobs:
             echo "::error::a release $TAG já existe; lance a próxima versão em vez de trocar os arquivos"; exit 1
           fi
           version="${TAG#v}"
-          flags=(--verify-tag --title "FinFlow $TAG")
+          flags=(--verify-tag --title "Nummo $TAG")
           if [[ -f "docs/releases/$version.md" ]]; then flags+=(--notes-file "docs/releases/$version.md"); else flags+=(--generate-notes); fi
           if [[ "$TAG" == *-* ]]; then flags+=(--prerelease); else flags+=(--latest); fi
           gh release create "$TAG" dist/release/* "${flags[@]}"

@@ -11,12 +11,12 @@ import (
 
 	"github.com/xuri/excelize/v2"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/spreadsheet"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/spreadsheet"
+	"nummo/internal/testutil"
 )
 
 func multipartReq(t *testing.T, srv http.Handler, target string, fields map[string]string, filename string, file []byte) *httptest.ResponseRecorder {
@@ -71,7 +71,7 @@ func TestSpreadsheetImportFlow(t *testing.T) {
 }
 
 func runSpreadsheetImportFlow(t *testing.T, database *db.DB) {
-	t.Setenv("FINFLOW_PASSWORD", "")
+	t.Setenv("NUMMO_PASSWORD", "")
 	srv := newTestServer(t, database, httpapi.ServerOptions{})
 	res := doReq(t, srv, "POST", "/api/accounts", map[string]any{"name": "Conta Import HTTP", "type": "CHECKING", "initialBalanceCents": 0}, nil)
 	if res.Code != 201 {
@@ -142,7 +142,7 @@ func runSpreadsheetImportFlow(t *testing.T, database *db.DB) {
 }
 
 func TestImportPreviewBodyLimits(t *testing.T) {
-	t.Setenv("FINFLOW_PASSWORD", "")
+	t.Setenv("NUMMO_PASSWORD", "")
 	srv := newTestServer(t, testutil.Open(t, db.DialectSQLite), httpapi.ServerOptions{})
 
 	// ~2 MiB: acima do limite global (1 MiB), abaixo do limite de importação (10 MiB).
@@ -174,8 +174,8 @@ func TestImportPreviewBodyLimits(t *testing.T) {
 }
 
 func TestSpreadsheetExports(t *testing.T) {
-	t.Setenv("FINFLOW_PASSWORD", "segredo")
-	t.Setenv("FINFLOW_API_TOKEN", "tok-planilha")
+	t.Setenv("NUMMO_PASSWORD", "segredo")
+	t.Setenv("NUMMO_API_TOKEN", "tok-planilha")
 	srv := newTestServer(t, testutil.Open(t, db.DialectSQLite), httpapi.ServerOptions{})
 
 	if rr := doReq(t, srv, "GET", "/api/spreadsheet/export.xlsx?year=2026", nil, nil); rr.Code != http.StatusUnauthorized {

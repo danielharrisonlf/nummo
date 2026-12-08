@@ -1,4 +1,4 @@
-import type { Space, SpaceOverviewItem, SpaceTotals } from "@finflow/contracts";
+import type { Space, SpaceOverviewItem, SpaceTotals } from "@nummo/contracts";
 import { LayoutGrid, Plus } from "lucide-react";
 import { useState } from "react";
 import { SpaceBadge, SpaceSheet, useSwitchSpace } from "../components/space-switcher";

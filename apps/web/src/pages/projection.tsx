@@ -1,4 +1,4 @@
-import type { Projection, ProjectionDay } from "@finflow/contracts";
+import type { Projection, ProjectionDay } from "@nummo/contracts";
 import {
   AlertTriangle,
   CalendarClock,

@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"testing"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 func TestInvestmentsServiceFlow(t *testing.T) {

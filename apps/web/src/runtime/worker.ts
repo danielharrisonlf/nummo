@@ -2,8 +2,8 @@
 // Worker do runtime do navegador (docs/browser-runtime-contract.md §1–§3).
 //  1. obtém o Web Lock "finflow-db" (uma aba por vez com o banco aberto; "Usar aqui" rouba o lock);
 //  2. inicia o SQLite WASM com o VFS "opfs-sahpool" (sem OPFS: bancos em memória, persistent=false);
-//  3. publica globalThis.__finflowHost (operações de arquivo usadas pelo driver Go "sqlitejs");
-//  4. carrega wasm_exec.js + finflow.wasm e atende as mensagens da página (fetch em stream, abort,
+//  3. publica globalThis.__nummoHost (operações de arquivo usadas pelo driver Go "sqlitejs");
+//  4. carrega wasm_exec.js + nummo.wasm e atende as mensagens da página (fetch em stream, abort,
 //     exportar, importar, apagar, info).
 
 import sqlite3InitModule, {
@@ -23,8 +23,8 @@ type GoInstance = {
   run(instance: WebAssembly.Instance): Promise<void>;
 };
 
-/** O que o Go exporta (cmd/finflow-wasm). */
-type FinFlowExports = {
+/** O que o Go exporta (cmd/nummo-wasm). */
+type NummoExports = {
   handle(
     req: WireRequest & { signal?: AbortSignal },
     onChunk: (chunk: Uint8Array) => void,
@@ -58,8 +58,8 @@ type Host = {
 
 const scope = self as unknown as {
   Go: new () => GoInstance;
-  __finflowHost: Host;
-  __finflow: FinFlowExports;
+  __nummoHost: Host;
+  __nummo: NummoExports;
 };
 
 function post(msg: FromWorker, transfer: Transferable[] = []) {
@@ -142,7 +142,7 @@ async function installPool(sqlite3: Sqlite3Static): Promise<SAHPoolUtil | null> 
       await sleep(Math.min(250 * (attempt + 1), 1000));
     }
   }
-  console.warn("FinFlow: OPFS indisponível, usando banco em memória:", message(lastError));
+  console.warn("Nummo: OPFS indisponível, usando banco em memória:", message(lastError));
   return null;
 }
 
@@ -255,11 +255,11 @@ async function startGo(runtimeBase: string, env: Record<string, string>) {
   if (typeof BigInt64Array === "undefined") throw new Error("Este navegador é antigo demais.");
   const pool = await installPool(sqlite3);
   const host = createHost(sqlite3, pool, env);
-  scope.__finflowHost = host;
+  scope.__nummoHost = host;
 
   // wasm_exec.js é um script clássico que define globalThis.Go; num worker de módulo, import() o executa.
   await import(/* @vite-ignore */ `${runtimeBase}wasm_exec.js`);
-  let wasmUrl = `${runtimeBase}finflow.wasm`;
+  let wasmUrl = `${runtimeBase}nummo.wasm`;
   try {
     const manifest = (await (await fetch(`${runtimeBase}runtime.json`)).json()) as {
       hash?: string;
@@ -271,14 +271,14 @@ async function startGo(runtimeBase: string, env: Record<string, string>) {
 
   const go = new scope.Go();
   go.env = { ...env };
-  go.argv = ["finflow-wasm"];
+  go.argv = ["nummo-wasm"];
   let instance: WebAssembly.Instance;
   try {
     ({ instance } = await WebAssembly.instantiateStreaming(fetch(wasmUrl), go.importObject));
   } catch {
     // servidor sem o MIME application/wasm: instancia a partir dos bytes
     const response = await fetch(wasmUrl);
-    if (!response.ok) throw new Error(`não foi possível baixar o FinFlow (${response.status})`);
+    if (!response.ok) throw new Error(`não foi possível baixar o Nummo (${response.status})`);
     ({ instance } = await WebAssembly.instantiate(await response.arrayBuffer(), go.importObject));
   }
 
@@ -287,7 +287,7 @@ async function startGo(runtimeBase: string, env: Record<string, string>) {
     host.onError = (msg) => reject(new Error(msg));
   });
   go.run(instance).then(
-    () => post({ type: "fatal", message: "O runtime do FinFlow encerrou." }),
+    () => post({ type: "fatal", message: "O runtime do Nummo encerrou." }),
     (error: unknown) => post({ type: "fatal", message: message(error) }),
   );
   await ready;
@@ -301,7 +301,7 @@ let started: Promise<void> | null = null;
 function handleFetch(id: number, req: WireRequest) {
   const controller = new AbortController();
   inflight.set(id, controller);
-  scope.__finflow
+  scope.__nummo
     .handle(
       { ...req, signal: controller.signal },
       (chunk) => post({ type: "chunk", id, chunk }, [chunk.buffer]),
@@ -317,21 +317,21 @@ function handleFetch(id: number, req: WireRequest) {
 async function handleCall(
   msg: Exclude<ToWorker, { type: "init" | "fetch" | "abort" | "takeover" }>,
 ) {
-  const finflow = scope.__finflow;
+  const nummo = scope.__nummo;
   switch (msg.type) {
     case "export": {
-      const out = finflow.exportDb(msg.space);
+      const out = nummo.exportDb(msg.space);
       if (out instanceof Error) throw out;
       return out;
     }
     case "import":
-      await finflow.importDb(msg.space, msg.bytes);
-      return finflow.info();
+      await nummo.importDb(msg.space, msg.bytes);
+      return nummo.info();
     case "reset":
-      await finflow.reset();
-      return finflow.info();
+      await nummo.reset();
+      return nummo.info();
     case "info":
-      return finflow.info();
+      return nummo.info();
   }
 }
 
@@ -342,7 +342,7 @@ self.addEventListener("message", (event: MessageEvent<ToWorker>) => {
       if (started) return;
       acquireLock();
       started = startGo(msg.runtimeBase, msg.env).then(
-        () => post({ type: "ready", info: scope.__finflow.info() }),
+        () => post({ type: "ready", info: scope.__nummo.info() }),
         (error: unknown) => post({ type: "fatal", message: message(error) }),
       );
       return;

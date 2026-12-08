@@ -3,7 +3,7 @@ package httpapi
 import (
 	"net/http"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // registerInsightsV3Routes registra as rotas do v3 §1–§9 (tags, assinaturas, alertas, fluxo de

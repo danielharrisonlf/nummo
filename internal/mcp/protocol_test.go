@@ -7,12 +7,12 @@ import (
 	"strings"
 	"testing"
 
-	"finflow/internal/client"
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/client"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 type rawResponse struct {
@@ -36,7 +36,7 @@ func runLines(t *testing.T, backend client.Backend, lines ...string) []rawRespon
 	if err := srv.Run(context.Background(), "test"); err != nil {
 		t.Fatalf("Run: %v", err)
 	}
-	if !strings.Contains(errOut.String(), "finflow-mcp conectado") {
+	if !strings.Contains(errOut.String(), "nummo-mcp conectado") {
 		t.Fatalf("banner deveria ir para stderr, veio %q", errOut.String())
 	}
 	var resps []rawResponse
@@ -81,7 +81,7 @@ func TestInitializeProtocolNegotiation(t *testing.T) {
 		if res.ProtocolVersion != tc.want {
 			t.Fatalf("%s: protocolVersion = %q, want %q", tc.params, res.ProtocolVersion, tc.want)
 		}
-		if res.Capabilities["tools"] == nil || res.ServerInfo["name"] != "finflow" {
+		if res.Capabilities["tools"] == nil || res.ServerInfo["name"] != "nummo" {
 			t.Fatalf("initialize incompleto: %s", resps[0].Result)
 		}
 	}

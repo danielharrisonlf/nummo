@@ -1,5 +1,5 @@
-import type { Space, SpaceKind } from "@finflow/contracts";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { Space, SpaceKind } from "@nummo/contracts";
 import {
   ArrowLeft,
   Briefcase,

@@ -7,17 +7,17 @@ import (
 	"strings"
 	"testing"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 func TestWealthAPI(t *testing.T) {
 	testutil.ForEachDialect(t, func(t *testing.T, database *db.DB) {
-		t.Setenv("FINFLOW_PASSWORD", "")
+		t.Setenv("NUMMO_PASSWORD", "")
 		srv := httpapi.NewServer(service.New(store.New(database), nil), httpapi.ServerOptions{})
 		missing := "/11111111-1111-4111-8111-111111111111"
 		today := domain.TodayString()
@@ -122,7 +122,7 @@ func TestMCPOverHTTP(t *testing.T) {
 		if _, err := store.Seed(context.Background(), st); err != nil {
 			t.Fatal(err)
 		}
-		t.Setenv("FINFLOW_PASSWORD", "segredo")
+		t.Setenv("NUMMO_PASSWORD", "segredo")
 		srv := httpapi.NewServer(service.New(st, nil), httpapi.ServerOptions{})
 
 		call := json.RawMessage(`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_loans","arguments":{}}}`)
@@ -190,7 +190,7 @@ func TestMCPOverHTTP(t *testing.T) {
 }
 
 func TestSystemInfo(t *testing.T) {
-	t.Setenv("FINFLOW_PASSWORD", "")
+	t.Setenv("NUMMO_PASSWORD", "")
 	database := testutil.Open(t, db.DialectSQLite)
 	srv := httpapi.NewServer(service.New(store.New(database), nil), httpapi.ServerOptions{Version: "v9.9.9", LAN: true, Port: 4321})
 	res := doReq(t, srv, "GET", "/api/system/info", nil, nil)

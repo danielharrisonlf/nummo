@@ -6,8 +6,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
+	"nummo/internal/db"
+	"nummo/internal/domain"
 )
 
 // ───────────────────────── Planilhas (import/export) ─────────────────────────

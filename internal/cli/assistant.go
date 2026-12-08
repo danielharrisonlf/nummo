@@ -12,9 +12,10 @@ import (
 	"strings"
 	"sync"
 
-	"finflow/internal/ai"
-	"finflow/internal/client"
-	"finflow/internal/domain"
+	"nummo/internal/ai"
+	"nummo/internal/client"
+	"nummo/internal/config"
+	"nummo/internal/domain"
 
 	"github.com/spf13/cobra"
 )
@@ -111,13 +112,13 @@ func cmdPerguntar(opts *rootOpts) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "perguntar <pergunta...>",
 		Short: "Pergunta ao Assistente (API do Claude com a sua chave); propostas só são gravadas com --confirmar ou s/N",
-		Example: `  finflow perguntar "Posso comprar um celular de R$ 2.000 em 10x?"
-  finflow perguntar "Lança 45,90 de mercado hoje no Nubank" --confirmar`,
+		Example: `  nummo perguntar "Posso comprar um celular de R$ 2.000 em 10x?"
+  nummo perguntar "Lança 45,90 de mercado hoje no Nubank" --confirmar`,
 		Args: cobra.MinimumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			question := strings.TrimSpace(strings.Join(args, " "))
 			if question == "" {
-				return errors.New("escreva a pergunta, ex.: finflow perguntar \"Onde estou gastando mais?\"")
+				return errors.New("escreva a pergunta, ex.: nummo perguntar \"Onde estou gastando mais?\"")
 			}
 			ctx := cmd.Context()
 			out := cmd.OutOrStdout()
@@ -143,12 +144,12 @@ func cmdPerguntar(opts *rootOpts) *cobra.Command {
 }
 
 // askAssistant roda a pergunta no modo local (mesmo agente do servidor, banco local e chave do Claude em
-// ANTHROPIC_API_KEY ou em settings) ou, com --api/FINFLOW_API_URL, pelo SSE da API remota. Sem chave →
+// ANTHROPIC_API_KEY ou em settings) ou, com --api/NUMMO_API_URL, pelo SSE da API remota. Sem chave →
 // errAssistantDisabled.
 func askAssistant(ctx context.Context, opts *rootOpts, question string, printer *askPrinter) (applier proposalApplier, cleanup func(), err error) {
 	remote := strings.TrimSpace(opts.apiURL)
 	if remote == "" {
-		remote = strings.TrimSpace(os.Getenv("FINFLOW_API_URL"))
+		remote = config.Getenv("API_URL")
 	}
 	slug := opts.spaceSlug()
 	if remote != "" {

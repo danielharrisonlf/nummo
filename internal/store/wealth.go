@@ -5,8 +5,8 @@ import (
 	"database/sql"
 	"errors"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
+	"nummo/internal/db"
+	"nummo/internal/domain"
 
 	"github.com/google/uuid"
 )
@@ -230,7 +230,7 @@ func (s *Store) InvestmentSnapshots(ctx context.Context) (map[string][]domain.In
 // ───────────────────────── Empréstimos ─────────────────────────
 
 // LoanRow espelha a tabela loans. BasePaid é a coluna paid_installments: parcelas pagas fora
-// do FinFlow (informadas no cadastro/edição). As parcelas pagas pelo app são as transações com
+// do Nummo (informadas no cadastro/edição). As parcelas pagas pelo app são as transações com
 // loan_id, então "pagas" = BasePaid + pagamentos lançados (excluir um pagamento devolve a parcela).
 type LoanRow struct {
 	ID                string

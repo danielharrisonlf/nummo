@@ -306,7 +306,7 @@ export function AssistantPage() {
             <h2 className="text-base font-semibold text-app-text">O Assistente está desativado</h2>
             <p className="mt-1 text-sm text-app-muted">
               Ele usa a API do Claude com a sua chave. Para ativar, coloque a chave em Configurações
-              → Assistente (IA). Todo o resto do FinFlow funciona sem ele.
+              → Assistente (IA). Todo o resto do Nummo funciona sem ele.
             </p>
             <Link
               to={`/configuracoes#${ASSISTANT_SETTINGS_ANCHOR}`}

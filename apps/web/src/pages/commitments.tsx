@@ -1,11 +1,11 @@
+import { zodResolver } from "@hookform/resolvers/zod";
 import type {
   CommitmentItem,
   CommitmentMonth,
   DetectedSubscription,
   Recurring,
   SubscriptionCadence,
-} from "@finflow/contracts";
-import { zodResolver } from "@hookform/resolvers/zod";
+} from "@nummo/contracts";
 import {
   CalendarClock,
   Check,
@@ -245,7 +245,7 @@ export function CommitmentsPage() {
           <Empty
             icon={Repeat}
             title="Nenhuma recorrência cadastrada"
-            hint="Aluguel, internet, salário: cadastre uma vez e o FinFlow projeta todos os meses."
+            hint="Aluguel, internet, salário: cadastre uma vez e o Nummo projeta todos os meses."
             action={<Button onClick={openCreate}>Cadastrar primeira</Button>}
           />
         ) : (
@@ -482,8 +482,8 @@ function SubscriptionsCard() {
         <LoadingRows rows={2} />
       ) : items.length === 0 ? (
         <p className="px-5 pb-5 text-sm text-app-muted">
-          Nenhuma cobrança repetida encontrada no seu histórico. O FinFlow procura gastos com a
-          mesma descrição e valor parecido toda semana, mês ou ano.
+          Nenhuma cobrança repetida encontrada no seu histórico. O Nummo procura gastos com a mesma
+          descrição e valor parecido toda semana, mês ou ano.
         </p>
       ) : (
         <>

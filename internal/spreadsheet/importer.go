@@ -9,7 +9,7 @@ import (
 
 	"github.com/xuri/excelize/v2"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // ErrUnsupported indica arquivo de formato desconhecido ou ilegível.

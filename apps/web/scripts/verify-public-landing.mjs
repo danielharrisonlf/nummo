@@ -7,7 +7,7 @@ import { chromium, webkit } from "@playwright/test";
 
 const url = process.argv[2];
 if (!url) throw new Error("Pass the local or production landing URL");
-// FinFlow in the browser is published with the landing (docs/browser-runtime-contract.md §5).
+// Nummo in the browser is published with the landing (docs/browser-runtime-contract.md §5).
 const appUrl = new URL("/app/", url).href;
 const artifacts = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -81,7 +81,7 @@ for (const [engine, browserType] of [
         }
       }
     }
-    // The public page has no accounts: the header action opens FinFlow in the browser, never a
+    // The public page has no accounts: the header action opens Nummo in the browser, never a
     // login. The hero offers the download first, the source code second and the browser app as a
     // third, text-only option (docs/local-agent-contract.md §4).
     assert.equal(await page.getByText("Acessar minha conta").count(), 0);
@@ -99,14 +99,14 @@ for (const [engine, browserType] of [
     );
     assert.equal(
       await hero.getByRole("link", { name: "Código no GitHub" }).getAttribute("href"),
-      "https://github.com/danielharrisonlf/finflow",
+      "https://github.com/danielharrisonlf/nummo",
     );
     await hero.getByRole("link", { name: "Baixar grátis" }).click();
     await page.waitForURL(/#baixar$/);
     const primary = page.locator("#baixar .ff-download-primary");
     assert.match(
       await primary.getAttribute("href"),
-      /^https:\/\/github\.com\/danielharrisonlf\/finflow\/releases\/latest\/download\/finflow-(windows|darwin|linux)-(amd64|arm64)\.(zip|tar\.gz)$/,
+      /^https:\/\/github\.com\/danielharrisonlf\/nummo\/releases\/latest\/download\/nummo-(windows|darwin|linux)-(amd64|arm64)\.(zip|tar\.gz)$/,
     );
     assert.equal(await page.locator("#baixar .ff-download-others a").count(), 5);
     const tabs = page.locator("#baixar").getByRole("tab");
@@ -114,7 +114,7 @@ for (const [engine, browserType] of [
     await tabs.nth(1).click();
     assert.equal(
       (await page.locator("#baixar .ff-install-command code").first().innerText()).trim(),
-      "git clone https://github.com/danielharrisonlf/finflow && cd finflow && pnpm install && pnpm start",
+      "git clone https://github.com/danielharrisonlf/nummo && cd nummo && pnpm install && pnpm start",
     );
     await tabs.nth(2).click();
     assert.match(
@@ -131,7 +131,7 @@ for (const [engine, browserType] of [
     const downloadPromise = page.waitForEvent("download");
     await dashboard.getByRole("button", { name: "Baixar exemplo CSV", exact: true }).click();
     const download = await downloadPromise;
-    assert.equal(download.suggestedFilename(), "finflow-exemplo-novembro.csv");
+    assert.equal(download.suggestedFilename(), "nummo-exemplo-novembro.csv");
     await dashboard.getByRole("combobox", { name: "Período do dashboard" }).selectOption("Outubro");
     assert.equal(await dashboard.locator(".balance strong").innerText(), "R$ 21.803,00");
     await page.getByLabel("Em quanto tempo?", { exact: true }).selectOption("18");
@@ -141,7 +141,7 @@ for (const [engine, browserType] of [
     const ai = page.locator("#assistente");
     assert.equal(
       (await ai.getByRole("heading", { level: 2 }).innerText()).trim(),
-      "Pergunte ao FinFlow.",
+      "Pergunte ao Nummo.",
     );
     assert.match(await ai.innerText(), /coloque a sua chave da API do Claude/);
     assert.match(
@@ -174,7 +174,7 @@ for (const [engine, browserType] of [
       await wealth.getByRole("list", { name: "Calculadoras incluídas" }).locator("li").count(),
       11,
     );
-    assert.match(await page.locator("#mobile .ff-mobile-lan").innerText(), /finflow serve --lan/);
+    assert.match(await page.locator("#mobile .ff-mobile-lan").innerText(), /nummo serve --lan/);
     for (const question of [
       "Preciso pagar pela IA?",
       "Funciona no celular?",
@@ -214,7 +214,7 @@ for (const [engine, browserType] of [
   }
 }
 
-// FinFlow in the browser at /app/: the runtime starts, demo data can be created, and the only
+// Nummo in the browser at /app/: the runtime starts, demo data can be created, and the only
 // requests are the site's own files (the assistant is never contacted here). Chromium is the
 // reference engine; WebKit is reported but may lack the OPFS sync access the runtime needs.
 for (const [engine, browserType] of [

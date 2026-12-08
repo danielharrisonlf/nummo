@@ -22,7 +22,13 @@ function Brand({ compact = false }: { compact?: boolean }) {
     <div className={cn("flex shrink-0 items-center gap-2.5 px-3", compact && "max-[379px]:px-1")}>
       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15">
         <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <path d="M9 22V10h12M9 16h9" stroke="#34d399" strokeWidth="3.5" strokeLinecap="round" />
+          <path
+            d="M10 22V10l12 12V10"
+            stroke="#34d399"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       </span>
       <span
@@ -31,7 +37,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
           compact && "max-[379px]:sr-only",
         )}
       >
-        FinFlow
+        Nummo
       </span>
     </div>
   );
@@ -71,8 +77,8 @@ function AppShellView() {
     const onUnauthorized = () => {
       void queryClient.invalidateQueries({ queryKey: ["auth", "status"] });
     };
-    window.addEventListener("finflow:unauthorized", onUnauthorized);
-    return () => window.removeEventListener("finflow:unauthorized", onUnauthorized);
+    window.addEventListener("nummo:unauthorized", onUnauthorized);
+    return () => window.removeEventListener("nummo:unauthorized", onUnauthorized);
   }, [queryClient]);
 
   // paleta de comandos: ⌘K / Ctrl+K em qualquer página

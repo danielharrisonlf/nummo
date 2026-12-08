@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"finflow/internal/db"
+	"nummo/internal/db"
 )
 
 // SpaceFiles abre e descarta os bancos dos espaços adicionais (o slug já chega validado): pasta

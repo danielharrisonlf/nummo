@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"finflow/internal/ai"
-	"finflow/internal/service"
+	"nummo/internal/ai"
+	"nummo/internal/service"
 )
 
 // MaxReceiptBodyBytes é o limite de corpo de POST /api/ai/receipt: o arquivo (até 10 MiB) mais a

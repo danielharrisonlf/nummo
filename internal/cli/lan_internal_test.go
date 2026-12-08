@@ -30,9 +30,9 @@ func TestResolveBindHost(t *testing.T) {
 
 func TestLANFromEnv(t *testing.T) {
 	for v, want := range map[string]bool{"1": true, "true": true, "SIM": true, "0": false, "": false, "no": false} {
-		t.Setenv("FINFLOW_LAN", v)
+		t.Setenv("NUMMO_LAN", v)
 		if got := lanFromEnv(); got != want {
-			t.Errorf("FINFLOW_LAN=%q → %v", v, got)
+			t.Errorf("NUMMO_LAN=%q → %v", v, got)
 		}
 	}
 }

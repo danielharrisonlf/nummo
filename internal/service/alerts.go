@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // ───────────────────────── Alertas e dicas (§3) ─────────────────────────

@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
+	"nummo/internal/db"
+	"nummo/internal/domain"
 )
 
 // SQLCatalog é o catálogo numa tabela SQLite (runtime do navegador: /finflow/_catalog.db). A ordem

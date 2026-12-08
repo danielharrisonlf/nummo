@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"finflow/internal/domain"
-	"finflow/internal/service"
+	"nummo/internal/domain"
+	"nummo/internal/service"
 )
 
 // registerWealthRoutes registra investimentos, empréstimos, evolução do patrimônio, MCP via HTTP

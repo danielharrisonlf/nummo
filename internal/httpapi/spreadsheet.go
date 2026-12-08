@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"finflow/internal/service"
-	"finflow/internal/spreadsheet"
+	"nummo/internal/service"
+	"nummo/internal/spreadsheet"
 )
 
 // MaxImportBodyBytes é o limite de corpo das rotas de importação (10 MiB).

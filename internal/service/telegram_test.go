@@ -8,7 +8,7 @@ func TestParseTelegramMessage(t *testing.T) {
 	if got := ParseTelegramMessage("/saldo"); got.Kind != "balance" {
 		t.Fatalf("/saldo -> %+v", got)
 	}
-	if got := ParseTelegramMessage("/resumo@finflow_bot"); got.Kind != "summary" {
+	if got := ParseTelegramMessage("/resumo@nummo_bot"); got.Kind != "summary" {
 		t.Fatalf("/resumo@bot -> %+v", got)
 	}
 	if got := ParseTelegramMessage("/extrato"); got.Kind != "statement" {
@@ -27,20 +27,20 @@ func TestParseTelegramMessage(t *testing.T) {
 }
 
 func TestAuthService(t *testing.T) {
-	t.Setenv("FINFLOW_PASSWORD", "")
-	t.Setenv("FINFLOW_AUTH_SECRET", "")
-	t.Setenv("FINFLOW_API_TOKEN", "")
+	t.Setenv("NUMMO_PASSWORD", "")
+	t.Setenv("NUMMO_AUTH_SECRET", "")
+	t.Setenv("NUMMO_API_TOKEN", "")
 
 	auth := NewAuthService()
 	if auth.IsRequired() {
-		t.Fatal("expected auth disabled without FINFLOW_PASSWORD")
+		t.Fatal("expected auth disabled without NUMMO_PASSWORD")
 	}
 	if !auth.VerifyToken("") {
 		t.Fatal("expected open mode to accept empty token")
 	}
 
-	t.Setenv("FINFLOW_PASSWORD", "segredo-forte")
-	t.Setenv("FINFLOW_API_TOKEN", "api-tok-123")
+	t.Setenv("NUMMO_PASSWORD", "segredo-forte")
+	t.Setenv("NUMMO_API_TOKEN", "api-tok-123")
 	if !auth.IsRequired() {
 		t.Fatal("expected auth enabled")
 	}

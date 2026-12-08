@@ -11,8 +11,8 @@ import (
 
 	"github.com/anthropics/anthropic-sdk-go/v2"
 
-	"finflow/internal/domain"
-	"finflow/internal/service"
+	"nummo/internal/domain"
+	"nummo/internal/service"
 )
 
 // MaxReceiptBytes é o tamanho máximo do arquivo de comprovante (10 MiB).

@@ -1,11 +1,11 @@
-# FinFlow v3 — contrato (recursos restantes do Visor, sem WhatsApp e Open Finance)
+# Nummo v3 — contrato (recursos restantes do Visor, sem WhatsApp e Open Finance)
 
-Continua o `docs/product-v2-contract.md` (mesmas convenções: centavos `int64`, datas `YYYY-MM-DD`, `FINFLOW_TZ`,
+Continua o `docs/product-v2-contract.md` (mesmas convenções: centavos `int64`, datas `YYYY-MM-DD`, `NUMMO_TZ`,
 camelCase, erros de `internal/service/errors.go`, migrações aditivas idempotentes nos dois dialetos, testes em
 cada camada). Nada de marcas de terceiros na UI. Fonte: landing, tabela de planos e calculadoras do Visor
 (27/11/2026). Fora de escopo por decisão do usuário: WhatsApp e Open Finance.
 
-| Recurso do Visor | No FinFlow | Seção |
+| Recurso do Visor | No Nummo | Seção |
 |---|---|---|
 | Tags e gastos por tag | tags em transações, filtro e relatório | 1 |
 | Detecção de assinaturas | heurística local sobre o histórico | 2 |
@@ -205,7 +205,7 @@ nos compromissos (`items.kind` "LOAN", `months[].loansCents`) e no patrimônio c
 ## 13. MCP via HTTP e API pessoal
 
 - `POST /api/mcp`: transporte Streamable HTTP (JSON-RPC 2.0; respostas `application/json`; `GET` → 405), mesmas
-  tools do `finflow mcp`, protegido por `requireAuth` (Bearer). Reutiliza o dispatcher de `internal/mcp`.
+  tools do `nummo mcp`, protegido por `requireAuth` (Bearer). Reutiliza o dispatcher de `internal/mcp`.
 - Novas tools MCP: `list_tags`, `get_subscriptions`, `get_alerts`, `can_afford`, `get_cashflow_basis`,
   `list_investments`, `get_investment_summary`, `list_loans`, `get_debt_strategy`, `get_net_worth_history`.
 - `GET /api/system/info` → `{ version; dbDialect: "sqlite" | "postgres"; dataPath: string | null; authRequired;
@@ -213,13 +213,13 @@ nos compromissos (`items.kind` "LOAN", `months[].loansCents`) e no patrimônio c
 
 ## 14. Celular: rede local + PWA
 
-- `finflow serve --lan` (ou `FINFLOW_LAN=1`) escuta em `0.0.0.0`; sem `--lan` continua só em `127.0.0.1`.
-  Com `--lan` e sem `FINFLOW_PASSWORD`, recusa iniciar com mensagem explicando. `lanUrls` lista
+- `nummo serve --lan` (ou `NUMMO_LAN=1`) escuta em `0.0.0.0`; sem `--lan` continua só em `127.0.0.1`.
+  Com `--lan` e sem `NUMMO_PASSWORD`, recusa iniciar com mensagem explicando. `lanUrls` lista
   `http://<ip-privado>:<porta>` das interfaces ativas. Configurações mostram QR code para abrir no celular.
 - PWA: `manifest.webmanifest` (nome, ícones 192/512 maskable, `display: standalone`, tema dos dois modos),
   service worker que guarda só o shell estático (nunca `/api/*`), registro só em produção.
 
-## 15. Assistente (Pergunte ao FinFlow)
+## 15. Assistente (Pergunte ao Nummo)
 
 Usa a API do Claude com a chave do próprio usuário (SDK oficial em Go, Messages API; o loop de ferramentas roda
 no binário). Modelo `claude-opus-5-5`, pensamento adaptativo (omitir `thinking`), `output_config.effort` explícito,
@@ -264,7 +264,7 @@ regressivo 22,5/20/17,5/15%; poupança 0,5% a.m. + TR com Selic > 8,5%, senão 7
 ## 17. Fase 2 — Espaços e empresa (entregue depois da fase 1)
 
 Espaços = bancos SQLite separados (`<dataDir>/spaces/<slug>.db`; o atual vira "Pessoal"). Cabeçalho
-`X-FinFlow-Space` escolhe o espaço por requisição; tipos `PERSONAL | HOME | BUSINESS`. Visão unificada soma
+`X-Nummo-Space` escolhe o espaço por requisição; tipos `PERSONAL | HOME | BUSINESS`. Visão unificada soma
 saldos, patrimônio e resultado de todos os espaços. Espaço Casa: membros (nomes) e divisão de despesas
 (quem pagou, % de cada) com saldo "quem deve a quem" e acerto por transferência. Espaço Empresa: DRE mensal,
 runway (saldo ÷ queima média de 3 meses), MRR = receitas recorrentes ativas, ARR = 12 × MRR, churn = receitas

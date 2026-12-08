@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"finflow/internal/domain"
-	"finflow/internal/service"
+	"nummo/internal/domain"
+	"nummo/internal/service"
 )
 
 // pngHeader é o início de um PNG válido (suficiente para http.DetectContentType).

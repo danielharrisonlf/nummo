@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"testing"
 
-	"finflow/internal/client"
+	"nummo/internal/client"
 )
 
 func TestHTTPClientWealthRoutes(t *testing.T) {

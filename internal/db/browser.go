@@ -28,7 +28,7 @@ func Open(ctx context.Context, databaseURL, dbPath string) (*DB, error) {
 		return nil, errors.New("no navegador só há SQLite local (DATABASE_URL não é suportada)")
 	}
 	if dbPath == "" {
-		dbPath = "finflow.db"
+		dbPath = "nummo.db"
 	}
 	return OpenBrowser(ctx, dbPath)
 }
@@ -46,7 +46,7 @@ func OpenBrowser(ctx context.Context, name string) (*DB, error) {
 	return d, nil
 }
 
-// OpenBrowserRaw abre o arquivo sem aplicar o schema do FinFlow (ex.: o catálogo de espaços).
+// OpenBrowserRaw abre o arquivo sem aplicar o schema do Nummo (ex.: o catálogo de espaços).
 func OpenBrowserRaw(ctx context.Context, name string) (*DB, error) {
 	if !isMemoryName(name) {
 		if err := BrowserEnsureCapacity(); err != nil {
@@ -86,7 +86,7 @@ func BrowserPersistent() bool {
 	return err == nil && h.Get("persistent").Truthy()
 }
 
-// BrowserEnv devolve a configuração passada pelo JS (FINFLOW_TZ etc.).
+// BrowserEnv devolve a configuração passada pelo JS (NUMMO_TZ etc.).
 func BrowserEnv() map[string]string {
 	out := map[string]string{}
 	h, err := host()

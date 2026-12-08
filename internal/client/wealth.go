@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // WealthBackend reúne investimentos, empréstimos e a evolução do patrimônio (v3 §10–§12).

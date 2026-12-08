@@ -9,14 +9,14 @@ import (
 	"strings"
 	"testing"
 
-	"finflow/internal/cli"
-	"finflow/internal/client"
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/cli"
+	"nummo/internal/client"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 // isolateEnv deixa o processo de teste sem configuração herdada e sem cores ANSI.
@@ -24,14 +24,24 @@ func isolateEnv(t *testing.T) {
 	t.Helper()
 	t.Setenv("NO_COLOR", "1")
 	for _, k := range []string{
-		"FINFLOW_API_URL", "DATABASE_URL", "FINFLOW_DB_PATH",
-		"FINFLOW_TOKEN", "FINFLOW_API_TOKEN", "FINFLOW_PASSWORD", "FINFLOW_AUTH_SECRET",
+		"DATABASE_URL",
 		"TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "TELEGRAM_WEBHOOK_SECRET",
 		"ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE", "ANTHROPIC_FEDERATION_RULE_ID", "ANTHROPIC_BASE_URL",
 	} {
 		t.Setenv(k, "")
 		_ = os.Unsetenv(k)
 	}
+	// Nomes atuais e os legados (antes FinFlow), que valem quando os atuais estão vazios.
+	for _, name := range []string{"API_URL", "DB_PATH", "TOKEN", "API_TOKEN", "PASSWORD", "AUTH_SECRET", "SPACE", "LAN"} {
+		for _, k := range []string{"NUMMO_" + name, "FINFLOW_" + name} {
+			t.Setenv(k, "")
+			_ = os.Unsetenv(k)
+		}
+	}
+	// Diretório de configuração falso: nenhum teste pode tocar (nem migrar) a pasta de dados real.
+	cfgHome := t.TempDir()
+	t.Setenv("APPDATA", cfgHome)
+	t.Setenv("XDG_CONFIG_HOME", cfgHome)
 	// Sem o perfil do `ant auth login` desta máquina: o Assistente só vê a chave que o teste definir.
 	t.Setenv("ANTHROPIC_CONFIG_DIR", t.TempDir())
 }
@@ -40,8 +50,8 @@ func isolateEnv(t *testing.T) {
 func setupLocal(t *testing.T) string {
 	t.Helper()
 	isolateEnv(t)
-	path := filepath.Join(t.TempDir(), "finflow.db")
-	t.Setenv("FINFLOW_DB_PATH", path)
+	path := filepath.Join(t.TempDir(), "nummo.db")
+	t.Setenv("NUMMO_DB_PATH", path)
 	return path
 }
 
@@ -62,7 +72,7 @@ func mustRun(t *testing.T, args ...string) string {
 	t.Helper()
 	r := run(t, args...)
 	if r.code != 0 {
-		t.Fatalf("finflow %s: código %d\nstdout:\n%s\nstderr:\n%s", strings.Join(args, " "), r.code, r.stdout, r.stderr)
+		t.Fatalf("nummo %s: código %d\nstdout:\n%s\nstderr:\n%s", strings.Join(args, " "), r.code, r.stdout, r.stderr)
 	}
 	return r.stdout
 }
@@ -72,10 +82,10 @@ func mustFail(t *testing.T, wantErr string, args ...string) {
 	t.Helper()
 	r := run(t, args...)
 	if r.code == 0 {
-		t.Fatalf("finflow %s: esperava falha, saiu com 0\nstdout:\n%s", strings.Join(args, " "), r.stdout)
+		t.Fatalf("nummo %s: esperava falha, saiu com 0\nstdout:\n%s", strings.Join(args, " "), r.stdout)
 	}
 	if !strings.Contains(r.stderr, wantErr) {
-		t.Fatalf("finflow %s: stderr não contém %q:\n%s", strings.Join(args, " "), wantErr, r.stderr)
+		t.Fatalf("nummo %s: stderr não contém %q:\n%s", strings.Join(args, " "), wantErr, r.stderr)
 	}
 }
 
@@ -148,7 +158,22 @@ func TestLocalQueriesAfterSeed(t *testing.T) {
 	assertContains(t, "metas", mustRun(t, "metas"),
 		"Reserva de emergência", "R$ 30.000,00", "Eurotrip 2027", "MacBook Pro")
 	assertContains(t, "status", mustRun(t, "status"),
-		"FinFlow pronto (local sqlite", "Saldo consolidado", "modo aberto", "bot não configurado")
+		"Nummo pronto (local sqlite", "Saldo consolidado", "modo aberto", "bot não configurado")
+}
+
+// Variáveis legadas (antes FinFlow) continuam valendo quando as NUMMO_* não estão definidas.
+func TestLegacyEnvVariables(t *testing.T) {
+	isolateEnv(t)
+	path := filepath.Join(t.TempDir(), "finflow.db")
+	t.Setenv("FINFLOW_DB_PATH", path)
+	assertContains(t, "seed", mustRun(t, "seed"), "Seed concluído")
+	if _, err := os.Stat(path); err != nil {
+		t.Fatalf("FINFLOW_DB_PATH não foi usado: %v", err)
+	}
+	assertContains(t, "saldo", mustRun(t, "saldo"), "Nubank")
+	mustFail(t, "NUMMO_PASSWORD", "serve", "--lan")
+	t.Setenv("FINFLOW_LAN", "1")
+	mustFail(t, "NUMMO_PASSWORD", "serve")
 }
 
 func TestLocalLancamentos(t *testing.T) {
@@ -293,7 +318,7 @@ func TestLocalSemContas(t *testing.T) {
 func TestRemoteMode(t *testing.T) {
 	isolateEnv(t)
 	localPath := filepath.Join(t.TempDir(), "nao-usar.db")
-	t.Setenv("FINFLOW_DB_PATH", localPath)
+	t.Setenv("NUMMO_DB_PATH", localPath)
 
 	database := testutil.Open(t, db.DialectSQLite)
 	st := store.New(database)
@@ -303,7 +328,7 @@ func TestRemoteMode(t *testing.T) {
 	svcs := service.New(st, nil)
 	srv := httptest.NewServer(httpapi.NewServer(svcs, httpapi.ServerOptions{}))
 	t.Cleanup(srv.Close)
-	t.Setenv("FINFLOW_API_URL", srv.URL)
+	t.Setenv("NUMMO_API_URL", srv.URL)
 
 	b := &client.LocalBackend{Svcs: svcs}
 	before := balances(t, b)
@@ -314,7 +339,7 @@ func TestRemoteMode(t *testing.T) {
 	if got := balances(t, b)["Nubank"] - before["Nubank"]; got != -4590 {
 		t.Errorf("Nubank variou %d via API, want -4590", got)
 	}
-	assertContains(t, "status remoto", mustRun(t, "status"), "FinFlow pronto (API: "+srv.URL)
+	assertContains(t, "status remoto", mustRun(t, "status"), "Nummo pronto (API: "+srv.URL)
 
 	// --api tem precedência e erros da API chegam como mensagem legível no stderr.
 	mustFail(t, "valor inválido", "--api", srv.URL, "despesa", "abc", "x")

@@ -9,7 +9,8 @@ import (
 	"github.com/xuri/excelize/v2"
 	"golang.org/x/text/encoding/charmap"
 
-	"finflow/internal/domain"
+	"nummo/internal/config"
+	"nummo/internal/domain"
 )
 
 func mustParse(t *testing.T, data []byte, opts Options) *Result {
@@ -301,11 +302,11 @@ func TestImportTemplateParsesAsTable(t *testing.T) {
 }
 
 // TestParseRealDailyTemplate lê uma cópia em branco da planilha diária, se disponível localmente.
-// Defina FINFLOW_DAILY_TEMPLATE com o caminho do .xlsx (o arquivo não é versionado).
+// Defina NUMMO_DAILY_TEMPLATE com o caminho do .xlsx (o arquivo não é versionado).
 func TestParseRealDailyTemplate(t *testing.T) {
-	path := os.Getenv("FINFLOW_DAILY_TEMPLATE")
+	path := config.Getenv("DAILY_TEMPLATE")
 	if path == "" {
-		t.Skip("FINFLOW_DAILY_TEMPLATE não definido")
+		t.Skip("NUMMO_DAILY_TEMPLATE não definido")
 	}
 	data, err := os.ReadFile(path)
 	if err != nil {

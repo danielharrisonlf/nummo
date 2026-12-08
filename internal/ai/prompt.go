@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"time"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // chatSystemPrompt é congelado: nada de data, nome do usuário ou dados variáveis aqui (ficam depois do
 // ponto de cache, no primeiro turno do usuário), para que tools + system sejam lidos do cache.
-const chatSystemPrompt = `Você é o Assistente do FinFlow, um organizador financeiro pessoal que roda no computador do próprio usuário. Responda sempre em português do Brasil.
+const chatSystemPrompt = `Você é o Assistente do Nummo, um organizador financeiro pessoal que roda no computador do próprio usuário. Responda sempre em português do Brasil.
 
 Seu papel:
 - Ajudar a pessoa a entender e organizar o próprio dinheiro: saldos, gastos por categoria, orçamentos, metas, compromissos fixos, parcelas, projeção de saldo e reserva de emergência.
@@ -34,7 +34,7 @@ Estilo:
 - Sem jargão desnecessário; quando citar um conceito (ex.: reserva de emergência, projeção), explique em poucas palavras.`
 
 // receiptSystemPrompt orienta a leitura de comprovantes (saída restrita pelo JSON schema).
-const receiptSystemPrompt = `Você extrai dados de comprovantes, notas fiscais, recibos e faturas brasileiros para o FinFlow, um organizador financeiro pessoal.
+const receiptSystemPrompt = `Você extrai dados de comprovantes, notas fiscais, recibos e faturas brasileiros para o Nummo, um organizador financeiro pessoal.
 
 Regras:
 - amountCents é o valor total pago em centavos (inteiro). R$ 45,90 = 4590. Se houver parcelamento, use o valor total da compra e informe installments.
@@ -48,7 +48,7 @@ Regras:
 
 var weekdaysPT = [...]string{"domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"}
 
-// todayContext é o bloco variável (data de hoje no fuso FINFLOW_TZ) colocado no primeiro turno do usuário,
+// todayContext é o bloco variável (data de hoje no fuso NUMMO_TZ) colocado no primeiro turno do usuário,
 // depois do ponto de cache.
 func todayContext(now time.Time) string {
 	local := now.In(domain.Location())

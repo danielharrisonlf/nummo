@@ -3,7 +3,7 @@ package service
 import (
 	"context"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // ───────────────────────── Patrimônio ─────────────────────────

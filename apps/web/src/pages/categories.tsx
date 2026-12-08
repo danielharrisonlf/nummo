@@ -1,3 +1,4 @@
+import { zodResolver } from "@hookform/resolvers/zod";
 import type {
   Category,
   CategoryKind,
@@ -5,8 +6,7 @@ import type {
   DreGroup,
   SpendType,
   Tag,
-} from "@finflow/contracts";
-import { zodResolver } from "@hookform/resolvers/zod";
+} from "@nummo/contracts";
 import * as Tabs from "@radix-ui/react-tabs";
 import { Hash, Pencil, Plus, Tags, Trash2, Wand2 } from "lucide-react";
 import { useEffect, useState } from "react";

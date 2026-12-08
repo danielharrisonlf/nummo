@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"finflow/internal/client"
-	"finflow/internal/db"
-	"finflow/internal/service"
-	"finflow/internal/store"
+	"nummo/internal/client"
+	"nummo/internal/db"
+	"nummo/internal/service"
+	"nummo/internal/store"
 )
 
 func TestMCPStdioServer(t *testing.T) {

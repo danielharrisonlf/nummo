@@ -10,8 +10,8 @@ import (
 
 	"github.com/anthropics/anthropic-sdk-go/v2"
 
-	"finflow/internal/domain"
-	"finflow/internal/service"
+	"nummo/internal/domain"
+	"nummo/internal/service"
 )
 
 const (
@@ -26,7 +26,7 @@ const (
 
 // Mensagens de parada exibidas ao usuário.
 const (
-	refusalMessage   = "Não posso ajudar com esse pedido. Posso responder perguntas sobre seus gastos, saldos, metas e compromissos no FinFlow."
+	refusalMessage   = "Não posso ajudar com esse pedido. Posso responder perguntas sobre seus gastos, saldos, metas e compromissos no Nummo."
 	maxTokensMessage = "A resposta ficou longa demais e foi interrompida. Tente uma pergunta mais específica."
 	maxRoundsMessage = "Precisei de etapas demais para responder. Tente dividir a pergunta em partes menores."
 )

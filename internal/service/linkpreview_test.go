@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // fakeResolver resolve nomes .test sem DNS real.

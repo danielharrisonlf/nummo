@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"strings"
 
-	"finflow/internal/domain"
-	"finflow/internal/spreadsheet"
-	"finflow/internal/store"
+	"nummo/internal/domain"
+	"nummo/internal/spreadsheet"
+	"nummo/internal/store"
 )
 
 // XLSXContentType é o MIME das pastas de trabalho geradas.
@@ -73,7 +73,7 @@ func (s *Services) ExportYearWorkbook(ctx context.Context, year *int) (content [
 	if err != nil {
 		return nil, "", err
 	}
-	return content, fmt.Sprintf("finflow-planilha-%d.xlsx", y), nil
+	return content, fmt.Sprintf("nummo-planilha-%d.xlsx", y), nil
 }
 
 func toSpreadsheetTx(r store.SpreadsheetTxRow) spreadsheet.Transaction {
@@ -159,7 +159,7 @@ func (s *Services) ImportTemplate() (content []byte, filename string, err error)
 	if err != nil {
 		return nil, "", err
 	}
-	return content, "finflow-modelo-importacao.xlsx", nil
+	return content, "nummo-modelo-importacao.xlsx", nil
 }
 
 // ───────────────────────── Importação ─────────────────────────

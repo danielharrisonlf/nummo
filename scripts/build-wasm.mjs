@@ -1,22 +1,24 @@
 // Compila a API para o navegador (docs/browser-runtime-contract.md §2):
-//   GOOS=js GOARCH=wasm go build -trimpath -ldflags "-s -w -X main.version=<v>" ./cmd/finflow-wasm
-// e grava em apps/web/public/runtime/: finflow.wasm, o wasm_exec.js da mesma versão do Go e
-// runtime.json ({ version, hash }), que o worker usa para pedir finflow.wasm?v=<hash>.
-// Uso: node scripts/build-wasm.mjs [versão]   (padrão: FINFLOW_VERSION, tag do CI ou git describe)
+//   GOOS=js GOARCH=wasm go build -trimpath -ldflags "-s -w -X main.version=<v>" ./cmd/nummo-wasm
+// e grava em apps/web/public/runtime/: nummo.wasm, o wasm_exec.js da mesma versão do Go e
+// runtime.json ({ version, hash }), que o worker usa para pedir nummo.wasm?v=<hash>.
+// Uso: node scripts/build-wasm.mjs [versão]   (padrão: NUMMO_VERSION, tag do CI ou git describe)
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = path.join(root, "apps/web/public/runtime");
-const wasmPath = path.join(outDir, "finflow.wasm");
+const wasmPath = path.join(outDir, "nummo.wasm");
 
 function resolveVersion(explicit) {
   if (explicit) return explicit;
-  if (process.env.FINFLOW_VERSION) return process.env.FINFLOW_VERSION;
+  // FINFLOW_VERSION: nome legado (antes FinFlow), aceito quando NUMMO_VERSION não está definida.
+  const fromEnv = process.env.NUMMO_VERSION || process.env.FINFLOW_VERSION;
+  if (fromEnv) return fromEnv;
   if (process.env.GITHUB_REF_TYPE === "tag" && process.env.GITHUB_REF_NAME) {
     return process.env.GITHUB_REF_NAME;
   }
@@ -33,6 +35,9 @@ function resolveVersion(explicit) {
 
 const version = resolveVersion(process.argv[2]);
 mkdirSync(outDir, { recursive: true });
+// Saída com o nome legado (antes FinFlow) de builds anteriores: sem isso ela iria junto para o
+// dist-browser e para o cache do service worker.
+rmSync(path.join(outDir, "finflow.wasm"), { force: true });
 
 execFileSync(
   "go",
@@ -43,7 +48,7 @@ execFileSync(
     `-s -w -X main.version=${version}`,
     "-o",
     wasmPath,
-    "./cmd/finflow-wasm",
+    "./cmd/nummo-wasm",
   ],
   {
     cwd: root,
@@ -63,5 +68,5 @@ const mb = (n) => `${(n / 1024 / 1024).toFixed(1)} MB`;
 const raw = statSync(wasmPath).size;
 const gz = gzipSync(wasm, { level: 9 }).length;
 console.log(
-  `✔ finflow.wasm ${version} (${hash}): ${mb(raw)} (gzip ${mb(gz)}) em apps/web/public/runtime/`,
+  `✔ nummo.wasm ${version} (${hash}): ${mb(raw)} (gzip ${mb(gz)}) em apps/web/public/runtime/`,
 );

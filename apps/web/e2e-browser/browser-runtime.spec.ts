@@ -2,7 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { type BrowserContext, expect, type Page, test } from "@playwright/test";
 
-// FinFlow no navegador de ponta a ponta, contra o build `dist-browser` com o runtime real
+// Nummo no navegador de ponta a ponta, contra o build `dist-browser` com o runtime real
 // (docs/browser-runtime-contract.md §6). Um único navegador e banco percorrem o caminho
 // completo, por isso os cenários são em série e compartilham contexto e aba.
 
@@ -39,7 +39,7 @@ async function openTransactions(target: Page, search = DESCRIPTION) {
 test("abertura: splash, primeira vez e dados de exemplo", async () => {
   await page.goto("/app/", { waitUntil: "commit" });
   await expect(page.getByTestId("runtime-splash")).toBeVisible();
-  await expect(page.getByText("Carregando o FinFlow…")).toBeVisible();
+  await expect(page.getByText("Carregando o Nummo…")).toBeVisible();
 
   const firstRun = page.getByTestId("first-run");
   await expect(firstRun).toBeVisible({ timeout: 90_000 });
@@ -87,7 +87,7 @@ test("backup, apagar tudo e restaurar devolve os dados", async () => {
   const section = page.getByTestId("browser-data");
   await expect(section).toBeVisible();
   await expect(section.getByTestId("browser-storage")).toBeVisible();
-  await expect(section.getByText(/%AppData%\\finflow\\finflow\.db/)).toBeVisible();
+  await expect(section.getByText(/%AppData%\\nummo\\nummo\.db/)).toBeVisible();
   // itens do programa instalado não aparecem no navegador
   await expect(page.getByText("Celular na rede local")).toHaveCount(0);
   await expect(page.getByText("MCP no computador (stdio)")).toHaveCount(0);
@@ -96,7 +96,7 @@ test("backup, apagar tudo e restaurar devolve os dados", async () => {
   const downloadPromise = page.waitForEvent("download");
   await section.getByRole("button", { name: "Fazer backup (.db)" }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toMatch(/^finflow-pessoal-\d{4}-\d{2}-\d{2}\.db$/);
+  expect(download.suggestedFilename()).toMatch(/^nummo-pessoal-\d{4}-\d{2}-\d{2}\.db$/);
   backupPath = test.info().outputPath("backup.db");
   await download.saveAs(backupPath);
   const header = (await readFile(backupPath)).subarray(0, 15).toString("latin1");
@@ -132,7 +132,7 @@ test("backup .zip de todos os espaços recria o espaço Casa depois de apagar tu
   const downloadPromise = page.waitForEvent("download");
   await section.getByRole("button", { name: /Todos os espaços \(\.zip\)/ }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toMatch(/^finflow-backup-\d{4}-\d{2}-\d{2}\.zip$/);
+  expect(download.suggestedFilename()).toMatch(/^nummo-backup-\d{4}-\d{2}-\d{2}\.zip$/);
   const zipPath = test.info().outputPath("backup.zip");
   await download.saveAs(zipPath);
   const zipText = (await readFile(zipPath)).toString("latin1");
@@ -156,13 +156,13 @@ test("backup .zip de todos os espaços recria o espaço Casa depois de apagar tu
   await expect(list.getByText(DESCRIPTION)).toBeVisible();
 });
 
-test("segunda aba mostra que o FinFlow está aberto em outra aba", async () => {
+test("segunda aba mostra que o Nummo está aberto em outra aba", async () => {
   const second = await context.newPage();
   await second.goto("/app/");
   const blocked = second.getByTestId("runtime-blocked");
   await expect(blocked).toBeVisible({ timeout: 60_000 });
   await expect(
-    blocked.getByRole("heading", { name: "O FinFlow está aberto em outra aba" }),
+    blocked.getByRole("heading", { name: "O Nummo está aberto em outra aba" }),
   ).toBeVisible();
   await blocked.getByRole("button", { name: "Usar aqui" }).click();
   await expectDashboardNumbers(second);
@@ -204,6 +204,8 @@ test("nova versão do service worker mostra o aviso e recarrega quando pedido", 
     original.replace(/const VERSION = "[^"]+"/, 'const VERSION = "e2e-next"'),
   );
   try {
+    // cache de uma versão anterior ao Nummo (antes FinFlow): a troca de versão também o apaga
+    await page.evaluate(() => caches.open("finflow-app-v0.6.1"));
     await page.evaluate(async () => {
       const registration = await navigator.serviceWorker.getRegistration();
       await registration?.update();
@@ -213,7 +215,7 @@ test("nova versão do service worker mostra o aviso e recarrega quando pedido", 
     await toast.getByRole("button", { name: "Recarregar" }).click();
     await page.waitForEvent("load");
     await expectDashboardNumbers(page);
-    expect(await page.evaluate(() => caches.keys())).toEqual(["finflow-app-e2e-next"]);
+    expect(await page.evaluate(() => caches.keys())).toEqual(["nummo-app-e2e-next"]);
   } finally {
     await writeFile(swFile, original);
   }

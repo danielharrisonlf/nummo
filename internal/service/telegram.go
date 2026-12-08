@@ -17,8 +17,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"finflow/internal/domain"
-	"finflow/internal/store"
+	"nummo/internal/domain"
+	"nummo/internal/store"
 )
 
 // ───────────────────────── Telegram API Client ─────────────────────────
@@ -215,7 +215,7 @@ func ParseTelegramMessage(raw string) ParsedTelegramMessage {
 	}
 }
 
-const telegramHelpText = "<b>FinFlow Bot</b> — seu controle financeiro no Telegram\n\n" +
+const telegramHelpText = "<b>Nummo Bot</b> — seu controle financeiro no Telegram\n\n" +
 	"<b>Comandos</b>\n" +
 	"/saldo — saldo das contas\n" +
 	"/resumo — receitas, despesas e balanço do mês\n" +

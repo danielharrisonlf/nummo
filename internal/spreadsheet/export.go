@@ -9,7 +9,7 @@ import (
 
 	"github.com/xuri/excelize/v2"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // Transaction é um lançamento já resolvido pelo serviço (nomes, tipos de conta, vencimento da fatura).
@@ -500,7 +500,7 @@ func writeDailySheet(f *excelize.File, st *styles, sheet string, in YearInput, d
 			return err
 		}
 		text := fmt.Sprintf("Inclui o saldo de abertura (saldo total em 31/12/%d): %s", in.Year-1, domain.FormatBRL(in.OpeningBalanceCents))
-		if err := f.AddComment(sheet, excelize.Comment{Cell: ref, Author: "FinFlow", Text: text}); err != nil {
+		if err := f.AddComment(sheet, excelize.Comment{Cell: ref, Author: "Nummo", Text: text}); err != nil {
 			return err
 		}
 	}
@@ -883,11 +883,11 @@ func BuildImportTemplate(today time.Time) ([]byte, error) {
 		"1. Preencha uma linha por lançamento na aba Lançamentos (apague as 3 linhas de exemplo).",
 		"2. Data: dd/mm/aaaa. Valor: positivo, com vírgula decimal (ex.: 1.234,56).",
 		"3. Tipo: Receita ou Despesa. Sem Tipo, valor negativo vira despesa e positivo vira receita.",
-		"4. Categoria: nome igual ao cadastrado no FinFlow (maiúsculas e acentos não importam). Se ficar vazia, as regras de automação sugerem uma.",
+		"4. Categoria: nome igual ao cadastrado no Nummo (maiúsculas e acentos não importam). Se ficar vazia, as regras de automação sugerem uma.",
 		"5. Conta: opcional — a conta de destino é escolhida na hora de importar.",
-		"6. No FinFlow, abra Planilhas → Importar, envie o arquivo, revise a prévia e confirme.",
+		"6. No Nummo, abra Planilhas → Importar, envie o arquivo, revise a prévia e confirme.",
 		"",
-		"Também é possível importar CSV/OFX do banco e a planilha diária (Entrada · Saída · Diário · Saldo) exportada pelo FinFlow.",
+		"Também é possível importar CSV/OFX do banco e a planilha diária (Entrada · Saída · Diário · Saldo) exportada pelo Nummo.",
 	}
 	for i, line := range help {
 		if err := f.SetCellValue(sheetComoUsar, cell(1, 1+i), line); err != nil {

@@ -7,12 +7,12 @@ import (
 	"strings"
 	"testing"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 func TestPlanningAPI(t *testing.T) {
@@ -42,7 +42,7 @@ func expectIssue(t *testing.T, rr *httptest.ResponseRecorder, path, label string
 }
 
 func runPlanningAPI(t *testing.T, database *db.DB) {
-	t.Setenv("FINFLOW_PASSWORD", "")
+	t.Setenv("NUMMO_PASSWORD", "")
 	t.Setenv("TELEGRAM_BOT_TOKEN", "")
 	svcs := service.New(store.New(database), nil)
 	srv := httpapi.NewServer(svcs, httpapi.ServerOptions{})
@@ -223,7 +223,7 @@ func runPlanningAPI(t *testing.T, database *db.DB) {
 // TestInsightsOnSeed garante que os endpoints novos respondem com o seed completo.
 func TestInsightsOnSeed(t *testing.T) {
 	testutil.ForEachDialect(t, func(t *testing.T, database *db.DB) {
-		t.Setenv("FINFLOW_PASSWORD", "")
+		t.Setenv("NUMMO_PASSWORD", "")
 		st := store.New(database)
 		if _, err := store.Seed(context.Background(), st); err != nil {
 			t.Fatal(err)

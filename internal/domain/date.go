@@ -3,11 +3,11 @@ package domain
 import (
 	"fmt"
 	"log"
-	"os"
 	"regexp"
-	"strings"
 	"sync"
 	"time"
+
+	"nummo/internal/config"
 
 	// Embute a base de fusos para LoadLocation funcionar no Windows e em containers scratch.
 	_ "time/tzdata"
@@ -15,7 +15,7 @@ import (
 
 var dateRegex = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 
-// DefaultTimezone é o fuso usado para "hoje" e "mês corrente" quando FINFLOW_TZ não está definida.
+// DefaultTimezone é o fuso usado para "hoje" e "mês corrente" quando NUMMO_TZ não está definida.
 const DefaultTimezone = "America/Sao_Paulo"
 
 var (
@@ -25,17 +25,17 @@ var (
 	nowFunc = time.Now
 )
 
-// Location devolve o fuso de negócio (FINFLOW_TZ, padrão America/Sao_Paulo), lido uma única vez.
+// Location devolve o fuso de negócio (NUMMO_TZ, padrão America/Sao_Paulo), lido uma única vez.
 // Datas armazenadas continuam 'YYYY-MM-DD'; timestamps de auditoria seguem em UTC.
 func Location() *time.Location {
 	locOnce.Do(func() {
-		name := strings.TrimSpace(os.Getenv("FINFLOW_TZ"))
+		name := config.Getenv("TZ")
 		if name == "" {
 			name = DefaultTimezone
 		}
 		l, err := time.LoadLocation(name)
 		if err != nil {
-			log.Printf("FINFLOW_TZ inválido (%q): %v — usando %s", name, err, DefaultTimezone)
+			log.Printf("NUMMO_TZ inválido (%q): %v — usando %s", name, err, DefaultTimezone)
 			l, err = time.LoadLocation(DefaultTimezone)
 			if err != nil {
 				l = time.UTC

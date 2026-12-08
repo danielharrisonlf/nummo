@@ -89,7 +89,7 @@ import type {
   UpsertBudgetInput,
   WishItem,
   YearOverview,
-} from "@finflow/contracts";
+} from "@nummo/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { isBrowserRuntime } from "../runtime/client";
 import { api, setAuthToken } from "./api";

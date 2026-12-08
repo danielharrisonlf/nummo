@@ -18,9 +18,9 @@ Na rota integrada, **Acessar minha conta** leva a `/`. A landing pública só le
 
 ## Sistema de temas
 
-`index.html` resolve `finflow-theme` antes do React, usa a preferência do sistema quando não há escolha explícita e aplica `.light` ou `.dark`, `data-theme` e `color-scheme`. O componente `ThemeToggle` oferece alternância e retorno à preferência do sistema. Ele acompanha mudanças do sistema e de outras abas e mantém a sessão utilizável quando `localStorage` está bloqueado.
+`index.html` resolve `finflow-theme` (chave do `localStorage` mantida por compatibilidade, de antes do Nummo) antes do React, usa a preferência do sistema quando não há escolha explícita e aplica `.light` ou `.dark`, `data-theme` e `color-scheme`. O componente `ThemeToggle` oferece alternância e retorno à preferência do sistema. Ele acompanha mudanças do sistema e de outras abas e mantém a sessão utilizável quando `localStorage` está bloqueado.
 
-`src/components/landing/theme.css` define tokens `--ff-*` para superfícies, textos, bordas, entradas, saídas e alertas. `styles.css` expõe tokens Tailwind `app-*` e as cores contábeis. Os componentes do painel, formulários, login e gráficos usam esses tokens em ambos os temas. As regras visuais da landing são limitadas a `.finflow-landing`.
+`src/components/landing/theme.css` define tokens `--ff-*` para superfícies, textos, bordas, entradas, saídas e alertas. `styles.css` expõe tokens Tailwind `app-*` e as cores contábeis. Os componentes do painel, formulários, login e gráficos usam esses tokens em ambos os temas. As regras visuais da landing são limitadas a `.nummo-landing`.
 
 ## Fonte canônica
 
@@ -41,7 +41,7 @@ Escopo implementado: landing integrada em `apps/web`, acessível em `/inicio`. O
 ### Diagnóstico e decisões
 
 - O painel anterior reduzia textos a 7–9px no mobile, escondia os orçamentos e usava curvas sem escala monetária. A nova composição reorganiza os blocos e mantém limites disponíveis por expansão.
-- O hero apresenta “Seu dinheiro mais organizado. Sua vida mais tranquila.” e “FinFlow · disponível em breve”. As chamadas de demonstração gratuita foram substituídas por navegação para seções reais. Não há cadastro ou lista de espera sem implementação.
+- O hero apresenta “Seu dinheiro mais organizado. Sua vida mais tranquila.” e “Nummo · disponível em breve”. As chamadas de demonstração gratuita foram substituídas por navegação para seções reais. Não há cadastro ou lista de espera sem implementação.
 - A hierarquia segue perguntas práticas: entender gastos, escolher limites, antecipar parcelas e planejar objetivos. Como funciona, celular, calculadora, conversa ilustrativa e dúvidas complementam a apresentação. Recursos de integração não têm disponibilidade prometida no lançamento.
 - A direção preserva verde, tipografia Geist local e temas claro/escuro. O CSS da landing foi reorganizado com estilos mobile-first e ampliações em breakpoints, sem esconder overflow para disfarçar problemas.
 - Referências consultadas no UItopic: [dashboard financeiro editorial](https://uitopic.com/design/editorial-finance-dashboard-with-card-system), [indicadores financeiros em painéis](https://uitopic.com/design/portfolio-dashboard-with-card-based-kpi-panels) e [hero com painel financeiro](https://uitopic.com/design/wealth-management-landing-hero-with-embedded-dashboard-card). Foram usadas como inspiração de hierarquia e apresentação de dados.
@@ -60,10 +60,10 @@ O menu mantém Escape, restauração de rolagem e percurso de foco. A rodada Web
 
 ```powershell
 pnpm lint
-pnpm --filter @finflow/web typecheck
-pnpm --filter @finflow/web build
-pnpm --filter @finflow/web test:e2e
-pnpm --filter @finflow/web exec playwright test --config=playwright.landing.config.ts --project=ios-webkit --workers=2
+pnpm --filter @nummo/web typecheck
+pnpm --filter @nummo/web build
+pnpm --filter @nummo/web test:e2e
+pnpm --filter @nummo/web exec playwright test --config=playwright.landing.config.ts --project=ios-webkit --workers=2
 ```
 
 - Suíte padrão: 48 testes aprovados entre desktop Chromium e perfil Android/Pixel 7, dos quais 16 são da landing.
@@ -118,20 +118,20 @@ Antes do deploy e no domínio de produção, as verificações passaram em Chrom
 
 ## Lançamento local-first — 27 de novembro de 2026
 
-O FinFlow passou a ser distribuído como binário único, gratuito e de código aberto, publicado em GitHub Releases. A landing deixou de anunciar “disponível em breve” e agora leva ao download.
+O Nummo passou a ser distribuído como binário único, gratuito e de código aberto, publicado em GitHub Releases. A landing deixou de anunciar “disponível em breve” e agora leva ao download.
 
 ### O que mudou
 
-- **Hero**: headline e painel compacto preservados (mesmas regras de dobra). Selo “FinFlow · grátis e de código aberto”, subtítulo com planilhas e “no seu computador”, CTA principal **Baixar grátis** (rola até `#baixar`) e secundário “Como funciona”. Provas: “Windows, macOS e Linux” e “Seus dados ficam com você”.
+- **Hero**: headline e painel compacto preservados (mesmas regras de dobra). Selo “Nummo · grátis e de código aberto”, subtítulo com planilhas e “no seu computador”, CTA principal **Baixar grátis** (rola até `#baixar`) e secundário “Como funciona”. Provas: “Windows, macOS e Linux” e “Seus dados ficam com você”.
 - **Navegação**: Recursos, Planilhas, Como funciona, Dúvidas. Na rota integrada `/inicio`, **Acessar minha conta** continua levando a `/`. Na landing pública (sem `accountHref`), o mesmo espaço vira o link **Baixar grátis** para `#baixar`; o diálogo de pré-lançamento foi removido (não há login falso).
 - **Recursos** (`#recursos`): novo card largo **Projeção** (`#projecao`, `ProjectionPreview.tsx` + `projection.ts`) com 30 barras coloridas pelas faixas de saldo, menor saldo nos próximos 30 dias e legenda das cinco faixas; cards de cartões e limite preservados (o de limite cita limite mensal e ritmo do mês); lista de seis recursos: compromissos, ritmo do mês, onde dá para cortar (Fixo/Cortável/Variável), reserva de emergência (6 ou 12 meses), desejos e automações.
 - **Planilhas** (`#planilhas`, `SpreadsheetSection.tsx`): importação da planilha diária (Entrada · Saída · Diário · Saldo), Excel/CSV e OFX; exportação `.xlsx` anual com fórmulas vivas, saldo colorido e aba Economia. A ilustração é uma `<table>` real com barra de fórmula, células de saldo tingidas pela faixa (com o nome da faixa para leitores de tela) e abas da pasta.
-- **Rode no seu computador** (`#baixar`, `DownloadSection.tsx` + `download.ts`): botão principal detectado pelo sistema (Windows, macOS Apple Silicon, macOS Intel, Linux; arquitetura via `userAgentData` quando disponível, Apple Silicon como padrão no Mac), os outros cinco pacotes, três passos (baixe → abra → use em localhost:3333), comandos `install.sh` / `install.ps1` com botão de copiar (com seleção manual quando a área de transferência é bloqueada), link para compilar do código-fonte e nota de privacidade (SQLite local, nada vai para a nuvem). Em celulares, uma nota explica que o FinFlow roda no computador.
+- **Rode no seu computador** (`#baixar`, `DownloadSection.tsx` + `download.ts`): botão principal detectado pelo sistema (Windows, macOS Apple Silicon, macOS Intel, Linux; arquitetura via `userAgentData` quando disponível, Apple Silicon como padrão no Mac), os outros cinco pacotes, três passos (baixe → abra → use em localhost:3333), comandos `install.sh` / `install.ps1` com botão de copiar (com seleção manual quando a área de transferência é bloqueada), link para compilar do código-fonte e nota de privacidade (SQLite local, nada vai para a nuvem). Em celulares, uma nota explica que o Nummo roda no computador.
 - **Copy**: “Como funciona”, assistente de IA (MCP incluído), privacidade (arquivo local, sem senha bancária, código aberto), perguntas frequentes (gratuidade, dados, instalação, planilhas, banco) e chamada final (“Baixar grátis”) atualizados. Nenhuma marca ou autor de terceiros é citado.
 - **Temas**: tokens `--ff-band-*` (cinco faixas) em `theme.css` para claro e escuro. As cores de faixa são gráficas; textos continuam em `--ff-text` / `--ff-muted`.
-- **SEO**: `index.html` e `build-public-landing.mjs` sem “Em breve” (título público “FinFlow — Seu dinheiro em ordem, grátis e no seu computador”).
+- **SEO**: `index.html` e `build-public-landing.mjs` sem “Em breve” (título público “Nummo — Seu dinheiro em ordem, grátis e no seu computador”).
 
-Os links de download usam `https://github.com/danielharrisonlf/finflow/releases/latest/download/finflow-<os>-<arch>.(zip|tar.gz)`; os nomes estáveis são gerados por `scripts/release.mjs` (veja `docs/release.md`).
+Os links de download usam `https://github.com/danielharrisonlf/nummo/releases/latest/download/nummo-<os>-<arch>.(zip|tar.gz)`; os nomes estáveis são gerados por `scripts/release.mjs` (veja `docs/release.md`).
 
 ### Testes atualizados deliberadamente
 
@@ -140,7 +140,7 @@ Os links de download usam `https://github.com/danielharrisonlf/finflow/releases/
 
 ### Validação
 
-- `pnpm --filter @finflow/web typecheck` e `pnpm --filter @finflow/web build` aprovados. Biome limpo em todos os arquivos desta mudança (o `pnpm lint` global acusou apenas `src/pages/projection.tsx`, trabalho paralelo de outra frente).
+- `pnpm --filter @nummo/web typecheck` e `pnpm --filter @nummo/web build` aprovados. Biome limpo em todos os arquivos desta mudança (o `pnpm lint` global acusou apenas `src/pages/projection.tsx`, trabalho paralelo de outra frente).
 - Landing: 22/22 (desktop Chromium + Pixel 7) e 22/22 (Android Chromium + iPhone 13 WebKit), incluindo os quatro cenários de dobra, as sete larguras sem rolagem horizontal nos dois temas e axe WCAG 2.1 AA. Com três workers simultâneos, o WebKit chegou a estourar o tempo em dois testes por carga; isolados, passaram.
 - Pacote público: `node apps/web/scripts/build-public-landing.mjs` e `verify-public-landing.mjs` contra o build servido localmente, aprovados em Chromium e WebKit (sete larguras, dois temas, axe, zero chamadas à API).
 - Capturas inspecionadas em `apps/web/test-results/screenshots/local-{light,dark}-{390,1440}-{hero,recursos,planilhas,seguranca,baixar,final}.png`.
@@ -151,23 +151,23 @@ Atualiza a landing para os recursos de `docs/product-v3-contract.md`. Hero, pain
 
 ### O que mudou
 
-- **Ordem das seções**: hero → Recursos → **Pergunte ao FinFlow** (`#assistente`) → Planilhas → **Patrimônio** (`#patrimonio`) → Como funciona → Celular → Metas → Privacidade → Baixar → Dúvidas. O rodapé ganhou os links Assistente e Patrimônio.
-- **Pergunte ao FinFlow** (`AssistantSection.tsx`, substitui o antigo “Às vezes, você só quer perguntar.”): conversa de exemplo com selo “Exemplo” e “dados fictícios”. As três perguntas (“Posso jantar fora esse mês?”, “Posso fazer uma viagem?”, “Posso comprar um celular em 10x?”) mostram a ferramenta consultada, um veredito (Cabe no mês / Com cuidado / Melhor esperar, com cor semântica e texto) e fatos curtos. A pergunta do celular e o botão **Enviar foto do comprovante** abrem uma proposta “Precisa da sua confirmação” com **Confirmar** / **Agora não**; confirmar responde “Exemplo: nada foi salvo”. As respostas são texto fixo no componente: nenhuma chamada de rede. A copy explica que o assistente usa a chave do próprio usuário da API do Claude, que escritas exigem confirmação e que, no app, só as perguntas vão para a API. Abaixo do painel, dois itens curtos: MCP (Claude ou outra IA compatível, stdio ou HTTP em `/api/mcp` com token) e API pessoal.
+- **Ordem das seções**: hero → Recursos → **Pergunte ao Nummo** (`#assistente`) → Planilhas → **Patrimônio** (`#patrimonio`) → Como funciona → Celular → Metas → Privacidade → Baixar → Dúvidas. O rodapé ganhou os links Assistente e Patrimônio.
+- **Pergunte ao Nummo** (`AssistantSection.tsx`, substitui o antigo “Às vezes, você só quer perguntar.”): conversa de exemplo com selo “Exemplo” e “dados fictícios”. As três perguntas (“Posso jantar fora esse mês?”, “Posso fazer uma viagem?”, “Posso comprar um celular em 10x?”) mostram a ferramenta consultada, um veredito (Cabe no mês / Com cuidado / Melhor esperar, com cor semântica e texto) e fatos curtos. A pergunta do celular e o botão **Enviar foto do comprovante** abrem uma proposta “Precisa da sua confirmação” com **Confirmar** / **Agora não**; confirmar responde “Exemplo: nada foi salvo”. As respostas são texto fixo no componente: nenhuma chamada de rede. A copy explica que o assistente usa a chave do próprio usuário da API do Claude, que escritas exigem confirmação e que, no app, só as perguntas vão para a API. Abaixo do painel, dois itens curtos: MCP (Claude ou outra IA compatível, stdio ou HTTP em `/api/mcp` com token) e API pessoal.
 - **Recursos**: o card de limite virou **“Quanto dá para gastar hoje.”**, com o valor do dia e o ritmo contra outubro acima das barras de orçamento. A lista passou de 6 para 9 itens em grade 3×3 (sem cartões): Compromissos, Assinaturas detectadas, Alertas e dicas, Tags, Fluxo de caixa (regime de caixa), Onde dá para cortar, Reserva de emergência, Desejos, Automações. “Ritmo do mês” saiu da lista porque foi para o card.
 - **Patrimônio** (`PlanningSection.tsx`, a única demonstração visual nova além da conversa): lista curta (Investimentos; Dívidas e financiamentos; Evolução do patrimônio) ao lado de um cartão com patrimônio líquido, 12 barras mensais (`role="img"` com descrição textual), Contas / Investimentos / Dívidas e o alternador **Avalanche / Bola de neve** com meses, juros e ordem de quitação. Abaixo, “11 calculadoras para decidir com calma” como uma lista de etiquetas (não interativas).
-- **Celular**: bloco “No celular, pela rede de casa” com `finflow serve --lan`, QR code nas configurações e instalação como app; os dados continuam no computador, sem nuvem. A prévia do telefone e a do Telegram foram mantidas.
+- **Celular**: bloco “No celular, pela rede de casa” com `nummo serve --lan`, QR code nas configurações e instalação como app; os dados continuam no computador, sem nuvem. A prévia do telefone e a do Telegram foram mantidas.
 - **Privacidade**: o texto principal agora diz que só as perguntas feitas ao assistente, se ativado, vão para a API do Claude; o item do arquivo local cita o acesso do celular pela rede de casa.
 - **Dúvidas**: novas perguntas “Preciso pagar pela IA?”, “Meus dados vão para a nuvem?” e “Funciona no celular?”; a dos valores testados cita o assistente de exemplo.
 - **Marcas**: só “Claude” e “Anthropic”, ao descrever a integração de IA. O teste proíbe nomes de outros fornecedores de IA. A prévia do Telegram, já aprovada, foi mantida.
 
 ### Testes atualizados deliberadamente
 
-- `e2e/landing-themes.spec.ts`: o primeiro teste procura “Pergunte ao FinFlow.” no lugar do título antigo e proíbe ChatGPT/OpenAI/Gemini/Copilot; o teste de recursos exige os 9 itens e o card “Quanto dá para gastar hoje.”; o de interações usa o grupo “Perguntas de exemplo”. Novos testes: conversa do assistente (perguntas, vereditos, proposta com Confirmar e Agora não, comprovante, MCP/API e **zero requisições** para `/api/*` ou `anthropic.com`), seções de patrimônio/celular/dúvidas (12 barras, alternador, 11 calculadoras, `--lan`, respostas das três novas perguntas) e capturas das seções novas a 390 e 1440 px nos dois temas. O axe passa a auditar a proposta pendente, o alternador e uma pergunta nova aberta; o teste de alvos de toque inclui `#assistente button`, `#patrimonio button` e `#duvidas summary`. O teste de dobra não mudou.
+- `e2e/landing-themes.spec.ts`: o primeiro teste procura “Pergunte ao Nummo.” no lugar do título antigo e proíbe ChatGPT/OpenAI/Gemini/Copilot; o teste de recursos exige os 9 itens e o card “Quanto dá para gastar hoje.”; o de interações usa o grupo “Perguntas de exemplo”. Novos testes: conversa do assistente (perguntas, vereditos, proposta com Confirmar e Agora não, comprovante, MCP/API e **zero requisições** para `/api/*` ou `anthropic.com`), seções de patrimônio/celular/dúvidas (12 barras, alternador, 11 calculadoras, `--lan`, respostas das três novas perguntas) e capturas das seções novas a 390 e 1440 px nos dois temas. O axe passa a auditar a proposta pendente, o alternador e uma pergunta nova aberta; o teste de alvos de toque inclui `#assistente button`, `#patrimonio button` e `#duvidas summary`. O teste de dobra não mudou.
 - `scripts/verify-public-landing.mjs`: confere título, perguntas, vereditos, confirmação, comprovante, alternador, 11 calculadoras, `--lan`, as três novas perguntas, alvos de 44 px nas seções novas e mantém a asserção de nenhuma chamada à API (agora também para `anthropic.com`).
 
 ### Validação
 
-- `pnpm lint`, `pnpm --filter @finflow/web typecheck` e `pnpm --filter @finflow/web build` aprovados.
+- `pnpm lint`, `pnpm --filter @nummo/web typecheck` e `pnpm --filter @nummo/web build` aprovados.
 - `playwright test e2e/landing-themes.spec.ts --workers=2`: 27 aprovados e 1 ignorado de propósito (as capturas só rodam no desktop), em desktop Chromium e Pixel 7, incluindo os quatro cenários de dobra, as sete larguras sem rolagem horizontal nos dois temas e o axe WCAG 2.1 AA.
 - `--config=playwright.landing.config.ts --workers=2`: 52 aprovados, 3 ignorados (capturas) e 1 falha no iPhone 13/WebKit, no trecho do teste de interações que navega para o painel `/`: o cabeçalho do `AppShell`, alterado em paralelo por outra frente da v3, não expõe mais “Ativar tema claro” a 390 px. Não é código da landing; fica para quem fecha o `AppShell` ajustar o teste ou o cabeçalho.
 - Pacote público: `node apps/web/scripts/build-public-landing.mjs` e `verify-public-landing.mjs` contra o build servido localmente, aprovados em Chromium e WebKit (sete larguras, dois temas, axe, 0 chamadas à API).

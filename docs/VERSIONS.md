@@ -1,12 +1,12 @@
 # Versões verificadas em 05/12/2026
 
-Política de versões: [.claude/skills/finflow-release/SKILL.md](../.claude/skills/finflow-release/SKILL.md)
-(SemVer com a convenção pré-1.0, a mesma do PC Remote). Os lockfiles (`go.sum`, `pnpm-lock.yaml`) são a referência
+Política de versões: [.claude/skills/nummo-release/SKILL.md](../.claude/skills/nummo-release/SKILL.md)
+(como no PC Remote, toda release sobe o PATCH: 0.6.1 → 0.6.2 → 0.6.3…). Os lockfiles (`go.sum`, `pnpm-lock.yaml`) são a referência
 exata de todas as dependências transitivas; as versões abaixo foram usadas nas builds e testes desta entrega.
 
 | Componente | Versão |
 |---|---|
-| FinFlow (binário, app no navegador, imagem Docker) | 0.6.1 |
+| Nummo, antes FinFlow (binário, app no navegador, imagem Docker) | 0.6.1 |
 | Go (toolchain / `go.mod`) | 1.26.1 / 1.26.1 |
 | Node / pnpm | 24.21.0 (CI: 22.x; mínimo 22.12) / 10.11.1 |
 | SQLite desktop: modernc.org/sqlite (pure Go, sem CGO) | 1.63.0 |
@@ -39,4 +39,5 @@ arquivo serve de backup entre o programa instalado e o app no navegador.
 
 Um banco aberto por uma versão nova continua abrindo numa versão anterior da mesma família (`0.6.x`), porque as
 migrações só acrescentam tabelas e colunas. Voltar para uma família anterior não é suportado: guarde um backup antes
-de atualizar entre MINORs.
+de atualizar entre MINORs. A partir do nome Nummo, o banco padrão fica em `nummo/nummo.db` (a pasta antiga `finflow` é
+migrada na primeira execução); para voltar a um executável do FinFlow, copie esse arquivo para `finflow/finflow.db`.

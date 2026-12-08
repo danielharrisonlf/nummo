@@ -6,17 +6,17 @@ import (
 	"strings"
 	"testing"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/spaces"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/spaces"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 func TestSpacesAPI(t *testing.T) {
-	t.Setenv("FINFLOW_PASSWORD", "")
+	t.Setenv("NUMMO_PASSWORD", "")
 	base := service.New(store.New(testutil.Open(t, db.DialectSQLite)), nil)
 	reg := spaces.New(base, spaces.Options{DataDir: t.TempDir()})
 	t.Cleanup(func() { _ = reg.Close() })
@@ -53,6 +53,14 @@ func TestSpacesAPI(t *testing.T) {
 	if got := decodeBody[[]domain.Account](t, doReq(t, srv, "GET", "/api/accounts?space=casa", nil, nil)); len(got) != 1 || got[0].Name != "Conta da casa" {
 		t.Fatalf("contas via ?space=: %+v", got)
 	}
+	// Cabeçalho legado (antes FinFlow) continua escolhendo o espaço; o novo vence quando há os dois.
+	if got := decodeBody[[]domain.Account](t, doReq(t, srv, "GET", "/api/accounts", nil, map[string]string{httpapi.LegacySpaceHeader: "casa"})); len(got) != 1 || got[0].Name != "Conta da casa" {
+		t.Fatalf("contas via cabeçalho legado: %+v", got)
+	}
+	both := map[string]string{httpapi.SpaceHeader: "pessoal", httpapi.LegacySpaceHeader: "casa"}
+	if got := decodeBody[[]domain.Account](t, doReq(t, srv, "GET", "/api/accounts", nil, both)); len(got) != 1 || got[0].Name != "Pessoal" {
+		t.Fatalf("cabeçalho novo deveria vencer o legado: %+v", got)
+	}
 	expectCode(t, doReq(t, srv, "GET", "/api/accounts", nil, map[string]string{httpapi.SpaceHeader: "nao-existe"}), 404, "espaço desconhecido")
 	expectCode(t, doReq(t, srv, "GET", "/api/accounts", nil, map[string]string{httpapi.SpaceHeader: "../casa"}), 404, "slug malicioso")
 	// Rotas globais não dependem do espaço (um cabeçalho velho não trava a troca de espaço).
@@ -74,8 +82,10 @@ func TestSpacesAPI(t *testing.T) {
 	req.Header.Set("Origin", "http://localhost:5273")
 	rr := httptest.NewRecorder()
 	srv.ServeHTTP(rr, req)
-	if !strings.Contains(rr.Header().Get("Access-Control-Allow-Headers"), httpapi.SpaceHeader) {
-		t.Fatalf("CORS: %q", rr.Header().Get("Access-Control-Allow-Headers"))
+	for _, h := range []string{httpapi.SpaceHeader, httpapi.LegacySpaceHeader} {
+		if !strings.Contains(rr.Header().Get("Access-Control-Allow-Headers"), h) {
+			t.Fatalf("CORS sem %s: %q", h, rr.Header().Get("Access-Control-Allow-Headers"))
+		}
 	}
 
 	// MCP via HTTP respeita o cabeçalho.
@@ -126,7 +136,7 @@ func TestSpacesAPI(t *testing.T) {
 
 func TestHomeAndBusinessAPI(t *testing.T) {
 	testutil.ForEachDialect(t, func(t *testing.T, database *db.DB) {
-		t.Setenv("FINFLOW_PASSWORD", "")
+		t.Setenv("NUMMO_PASSWORD", "")
 		srv := httpapi.NewServer(service.New(store.New(database), nil), httpapi.ServerOptions{})
 		today := domain.TodayString()
 		missing := "11111111-1111-4111-8111-111111111111"
