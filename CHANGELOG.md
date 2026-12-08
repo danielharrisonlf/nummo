@@ -6,6 +6,10 @@ Todas as mudanças relevantes do Nummo. O formato segue o [Keep a Changelog](htt
 
 ## [Não lançado]
 
+## [0.6.2] — 2026-12-08
+
+Compatível com a 0.6.1: dados, configurações e links antigos continuam funcionando.
+
 ### Alterações
 
 - **FinFlow agora se chama Nummo**: interface, landing (marca "nummo." e ícone "N"), títulos, PWA, README, CLI (`nummo`), mensagens do Telegram, servidor MCP (`"nummo"` no `initialize`) e o prompt do assistente. Repositório em `github.com/danielharrisonlf/nummo` (os endereços antigos redirecionam).
@@ -136,7 +140,8 @@ Primeira versão distribuída como binário único, gratuito e de código aberto
 
 - API NestJS, CLI Node e servidor MCP em Node substituídos pelo binário Go.
 
-[Não lançado]: https://github.com/danielharrisonlf/nummo/compare/v0.6.1...HEAD
+[Não lançado]: https://github.com/danielharrisonlf/nummo/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/danielharrisonlf/nummo/releases/tag/v0.6.2
 [0.6.1]: https://github.com/danielharrisonlf/nummo/releases/tag/v0.6.1
 [0.6.0]: https://github.com/danielharrisonlf/nummo/releases/tag/v0.6.0
 [0.5.0]: https://github.com/danielharrisonlf/nummo/releases/tag/v0.5.0

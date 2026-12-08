@@ -2,7 +2,7 @@
   "name": "nummo",
   "private": true,
   "license": "MIT",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Nummo — controle financeiro pessoal (Go binário único + React web)",
   "packageManager": "pnpm@10.11.1",
   "engines": {

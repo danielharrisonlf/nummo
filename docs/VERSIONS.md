@@ -1,4 +1,4 @@
-# Versões verificadas em 05/12/2026
+# Versões verificadas em 08/12/2026
 
 Política de versões: [.claude/skills/nummo-release/SKILL.md](../.claude/skills/nummo-release/SKILL.md)
 (como no PC Remote, toda release sobe o PATCH: 0.6.1 → 0.6.2 → 0.6.3…). Os lockfiles (`go.sum`, `pnpm-lock.yaml`) são a referência
@@ -6,7 +6,7 @@ exata de todas as dependências transitivas; as versões abaixo foram usadas nas
 
 | Componente | Versão |
 |---|---|
-| Nummo, antes FinFlow (binário, app no navegador, imagem Docker) | 0.6.1 |
+| Nummo, antes FinFlow (binário, app no navegador, imagem Docker) | 0.6.2 |
 | Go (toolchain / `go.mod`) | 1.26.1 / 1.26.1 |
 | Node / pnpm | 24.21.0 (CI: 22.x; mínimo 22.12) / 10.11.1 |
 | SQLite desktop: modernc.org/sqlite (pure Go, sem CGO) | 1.63.0 |
@@ -30,6 +30,7 @@ arquivo serve de backup entre o programa instalado e o app no navegador.
 
 | Versão | Banco e backups | Configuração e integrações |
 |---|---|---|
+| 0.6.2 | Igual à 0.6.1; a pasta `finflow` vira `nummo` automaticamente (`finflow.db` → `nummo.db`) | Compatível com a 0.6.1. Nome Nummo, comando `nummo`, variáveis `NUMMO_*` (as `FINFLOW_*` continuam valendo), cabeçalho `X-Nummo-Space` (o antigo continua aceito), pacotes `nummo-*` e cópias `finflow-*` |
 | 0.6.1 | Igual à 0.6.0 | Compatível com a 0.6.0. Duplo clique pelo Explorer corrigido; `.env` ao lado do executável também é lido |
 | 0.6.0 | Abre bancos e backups `.db`/`.zip` de 0.2.0 a 0.5.0 sem ação manual | **Incompatível com 0.5.0 no assistente:** provedores locais (Ollama e servidores compatíveis), `PUT /api/ai/config`, `GET /api/ai/models`, variáveis `FINFLOW_AI_*`/`FINFLOW_OLLAMA_URL` e o profile `ai` do Docker foram removidos. O assistente usa só a chave do Claude (`ANTHROPIC_API_KEY` ou Configurações); sem chave, fica desativado. Um provedor local salvo na 0.5.0 é ignorado |
 | 0.5.0 | Abre bancos de 0.2.0 a 0.4.0 | Assistente com Ollama/servidores compatíveis ou Claude; `docker compose --profile ai` |
