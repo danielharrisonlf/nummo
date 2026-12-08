@@ -248,8 +248,9 @@ for (const [engine, browserType] of [
       continue;
     }
     await page.getByRole("button", { name: /Explorar com dados de exemplo/ }).click();
+    // O card aparece antes dos números ("—" enquanto carrega): espera o valor em reais.
     const balance = page.getByTestId("hero-balance");
-    await balance.waitFor({ timeout: 60_000 });
+    await balance.filter({ hasText: /R\$/ }).waitFor({ timeout: 60_000 });
     assert.match(await balance.innerText(), /R\$/, `${engine}: dashboard numbers`);
     assert.deepEqual(errors, [], `${engine}: app page errors`);
     assert.deepEqual(foreign, [], `${engine}: app requests outside the site`);
