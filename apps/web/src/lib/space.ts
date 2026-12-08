@@ -1,16 +1,17 @@
-import type { SpaceKind } from "@finflow/contracts";
+import type { SpaceKind } from "@nummo/contracts";
 import { useSyncExternalStore } from "react";
 
 /**
  * Espaço ativo (v3 fase 2 §2 e §6): slug guardado no localStorage, lido de forma síncrona
- * por lib/api (cabeçalho `X-FinFlow-Space` e `?space=` nos downloads) e observado pelos
+ * por lib/api (cabeçalho `X-Nummo-Space` e `?space=` nos downloads) e observado pelos
  * componentes via `useActiveSpaceSlug`. O tipo fica em cache para a navegação não piscar
  * enquanto a lista de espaços carrega.
  */
 export const DEFAULT_SPACE_SLUG = "pessoal";
+// Chaves do localStorage: nome interno mantido por compatibilidade (antes FinFlow).
 const SLUG_KEY = "finflow_space";
 const KIND_KEY = "finflow_space_kind";
-export const SPACE_HEADER = "X-FinFlow-Space";
+export const SPACE_HEADER = "X-Nummo-Space";
 
 const SPACE_KINDS: readonly SpaceKind[] = ["PERSONAL", "HOME", "BUSINESS"];
 

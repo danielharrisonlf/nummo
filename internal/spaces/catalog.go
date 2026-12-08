@@ -11,7 +11,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // CatalogFile é o nome do catálogo dentro da pasta de dados.

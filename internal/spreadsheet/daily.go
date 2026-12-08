@@ -9,7 +9,7 @@ import (
 
 	"github.com/xuri/excelize/v2"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 var yearSheetRe = regexp.MustCompile(`^\d{4}$`)

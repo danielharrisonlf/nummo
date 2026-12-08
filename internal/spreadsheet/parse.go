@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 var (

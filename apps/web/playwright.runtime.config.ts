@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 // Runtime do navegador sem a interface (docs/browser-runtime-contract.md §6): runtime-smoke.html no
 // Vite dev carrega src/runtime/client.ts, que sobe o worker com o SQLite WASM (OPFS) e a API Go em
-// WebAssembly. `pnpm test:e2e:runtime` compila o finflow.wasm antes (scripts/build-wasm.mjs).
+// WebAssembly. `pnpm test:e2e:runtime` compila o nummo.wasm antes (scripts/build-wasm.mjs).
 export default defineConfig({
   testDir: "./e2e-runtime",
   fullyParallel: false,

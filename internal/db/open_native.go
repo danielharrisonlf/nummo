@@ -59,7 +59,7 @@ func Open(ctx context.Context, databaseURL, dbPath string) (*DB, error) {
 		sqlDB.SetConnMaxLifetime(30 * time.Minute)
 	} else if lower != "" && !strings.HasPrefix(lower, "sqlite://") && !strings.HasPrefix(lower, "file:") {
 		// Evita cair no SQLite em silêncio com um DSN que o usuário acha que é PostgreSQL
-		// (ex.: "host=localhost dbname=finflow").
+		// (ex.: "host=localhost dbname=nummo").
 		return nil, errors.New("DATABASE_URL não reconhecida (formatos aceitos: postgres://, postgresql://, sqlite:// ou file:)")
 	} else {
 		dialect = DialectSQLite
@@ -70,7 +70,7 @@ func Open(ctx context.Context, databaseURL, dbPath string) (*DB, error) {
 			path = strings.TrimPrefix(databaseURL, "file:")
 		}
 		if path == "" {
-			path = "finflow.db"
+			path = "nummo.db"
 		}
 		target = path
 		dsn := sqliteDSN(path)

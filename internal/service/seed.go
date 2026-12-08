@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	"finflow/internal/domain"
-	"finflow/internal/store"
+	"nummo/internal/domain"
+	"nummo/internal/store"
 )
 
 // ───────────────────────── Dados de exemplo ─────────────────────────

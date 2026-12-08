@@ -3,12 +3,13 @@ import { DEFAULT_SPACE_SLUG, getActiveSpace, resetToDefaultSpace, spaceHeaders }
 
 const DEFAULT_API_ORIGIN = import.meta.env.DEV ? "http://localhost:3333" : "";
 const BASE_URL = `${import.meta.env.VITE_API_URL ?? DEFAULT_API_ORIGIN}/api`;
+// Nome interno mantido por compatibilidade (antes FinFlow).
 const TOKEN_KEY = "finflow_token";
 
 /**
  * Transporte da API. No modo navegador (docs/browser-runtime-contract.md §4) a API roda num worker
  * na própria página: `runtimeFetch` devolve um Response real (stream, .json(), SSE). No modo
- * servidor é o fetch normal para o FinFlow local.
+ * servidor é o fetch normal para o Nummo local.
  */
 export function apiFetch(path: string, init?: RequestInit): Promise<Response> {
   return isBrowserRuntime ? runtimeFetch(`/api${path}`, init) : fetch(`${BASE_URL}${path}`, init);
@@ -85,7 +86,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export async function toApiError(response: Response, path: string): Promise<ApiError> {
   if (response.status === 401 && path !== "/auth/login") {
     clearAuthToken();
-    window.dispatchEvent(new Event("finflow:unauthorized"));
+    window.dispatchEvent(new Event("nummo:unauthorized"));
   }
   let message = `Erro ${response.status}`;
   let issues: { path: string; message: string }[] | undefined;

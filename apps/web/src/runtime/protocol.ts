@@ -32,7 +32,10 @@ export type FromWorker =
   | { type: "error"; id: number; message: string }
   | { type: "result"; id: number; value: unknown };
 
-/** Nome do Web Lock que garante uma aba por vez com o banco aberto. */
+/**
+ * Nome do Web Lock que garante uma aba por vez com o banco aberto. Nome interno mantido por
+ * compatibilidade (antes FinFlow): uma aba com a versão anterior e outra com a nova disputam o mesmo lock.
+ */
 export const DB_LOCK = "finflow-db";
-/** Canal entre abas para o "Usar aqui". */
+/** Canal entre abas para o "Usar aqui". Nome interno mantido por compatibilidade (antes FinFlow). */
 export const TAB_CHANNEL = "finflow-runtime";

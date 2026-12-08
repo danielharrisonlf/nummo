@@ -1,4 +1,4 @@
-import type { Member, TransactionSplit } from "@finflow/contracts";
+import type { Member, TransactionSplit } from "@nummo/contracts";
 import { Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { z } from "zod";

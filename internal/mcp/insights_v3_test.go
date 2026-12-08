@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/testutil"
 )
 
 func TestInsightsV3Tools(t *testing.T) {

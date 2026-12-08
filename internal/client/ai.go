@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"strings"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // AIChatMessage é uma mensagem da conversa enviada a POST /api/ai/chat.
@@ -38,7 +38,7 @@ func (c *HTTPClient) AIChat(ctx context.Context, messages []AIChatMessage, onEve
 		req.Header.Set("Authorization", "Bearer "+c.token)
 	}
 	if c.space != "" {
-		req.Header.Set("X-FinFlow-Space", c.space)
+		req.Header.Set("X-Nummo-Space", c.space)
 	}
 	streaming := &http.Client{Transport: c.http.Transport}
 	resp, err := streaming.Do(req)

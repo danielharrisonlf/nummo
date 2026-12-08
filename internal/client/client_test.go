@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"finflow/internal/client"
-	"finflow/internal/domain"
+	"nummo/internal/client"
+	"nummo/internal/domain"
 )
 
 func newTestServer(t *testing.T, h http.HandlerFunc) *httptest.Server {
@@ -46,7 +46,7 @@ func TestHTTPClientSendsAuthHeaderAndPrefix(t *testing.T) {
 }
 
 func TestHTTPClientNoTokenOmitsAuthHeader(t *testing.T) {
-	for _, k := range []string{"FINFLOW_TOKEN", "FINFLOW_API_TOKEN", "FINFLOW_PASSWORD"} {
+	for _, k := range []string{"NUMMO_TOKEN", "NUMMO_API_TOKEN", "NUMMO_PASSWORD", "FINFLOW_TOKEN", "FINFLOW_API_TOKEN", "FINFLOW_PASSWORD"} {
 		t.Setenv(k, "")
 	}
 	var hasAuth bool
@@ -68,20 +68,41 @@ func TestHTTPClientEnvDefaults(t *testing.T) {
 		gotAuth = r.Header.Get("Authorization")
 		_, _ = w.Write([]byte(`{"required":true,"authenticated":true}`))
 	})
-	t.Setenv("FINFLOW_API_URL", ts.URL)
+	t.Setenv("NUMMO_API_URL", ts.URL)
+	t.Setenv("NUMMO_TOKEN", "")
 	t.Setenv("FINFLOW_TOKEN", "")
-	t.Setenv("FINFLOW_API_TOKEN", "token-env")
-	t.Setenv("FINFLOW_PASSWORD", "senha")
+	t.Setenv("NUMMO_API_TOKEN", "token-env")
+	t.Setenv("NUMMO_PASSWORD", "senha")
 
 	st, err := client.NewHTTPClient("", "").AuthStatus(context.Background())
 	if err != nil {
 		t.Fatalf("AuthStatus: %v", err)
 	}
 	if gotAuth != "Bearer token-env" {
-		t.Fatalf("Authorization = %q (FINFLOW_API_TOKEN deveria vencer FINFLOW_PASSWORD)", gotAuth)
+		t.Fatalf("Authorization = %q (NUMMO_API_TOKEN deveria vencer NUMMO_PASSWORD)", gotAuth)
 	}
 	if !st.Required || !st.Authenticated {
 		t.Fatalf("status = %+v", st)
+	}
+}
+
+// As variáveis legadas (antes FinFlow) valem quando as NUMMO_* estão vazias.
+func TestHTTPClientLegacyEnv(t *testing.T) {
+	var gotAuth string
+	ts := newTestServer(t, func(w http.ResponseWriter, r *http.Request) {
+		gotAuth = r.Header.Get("Authorization")
+		_, _ = w.Write([]byte(`{"required":true,"authenticated":true}`))
+	})
+	for _, k := range []string{"NUMMO_API_URL", "NUMMO_TOKEN", "NUMMO_API_TOKEN", "NUMMO_PASSWORD", "FINFLOW_API_TOKEN", "FINFLOW_PASSWORD"} {
+		t.Setenv(k, "")
+	}
+	t.Setenv("FINFLOW_API_URL", ts.URL)
+	t.Setenv("FINFLOW_TOKEN", "token-legado")
+	if _, err := client.NewHTTPClient("", "").AuthStatus(context.Background()); err != nil {
+		t.Fatalf("AuthStatus: %v", err)
+	}
+	if gotAuth != "Bearer token-legado" {
+		t.Fatalf("Authorization = %q, want o FINFLOW_TOKEN", gotAuth)
 	}
 }
 

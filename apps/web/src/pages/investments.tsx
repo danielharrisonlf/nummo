@@ -1,5 +1,5 @@
-import type { Account, Investment, InvestmentKind, InvestmentSummary } from "@finflow/contracts";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { Account, Investment, InvestmentKind, InvestmentSummary } from "@nummo/contracts";
 import { ArrowLeftRight, ChartLine, Clock, Pencil, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -747,7 +747,7 @@ function ValueSheet({ target, onClose }: { target: Investment | null; onClose: (
         }}
       >
         <p className="text-sm text-app-muted">
-          Copie o saldo bruto que aparece no app da instituição. O FinFlow guarda o histórico para
+          Copie o saldo bruto que aparece no app da instituição. O Nummo guarda o histórico para
           calcular a rentabilidade e desenhar a evolução.
         </p>
         <div className="grid grid-cols-2 gap-3">

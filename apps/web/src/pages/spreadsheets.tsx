@@ -3,7 +3,7 @@ import type {
   ImportKind,
   ImportMapping,
   ImportPreview,
-} from "@finflow/contracts";
+} from "@nummo/contracts";
 import {
   AlertTriangle,
   CircleCheck,
@@ -620,7 +620,7 @@ function ExportSection() {
             <DownloadLink
               path="/spreadsheet/export.xlsx"
               params={new URLSearchParams({ year: String(year) })}
-              filename={`finflow-${year}.xlsx`}
+              filename={`nummo-${year}.xlsx`}
               className={downloadCls}
             >
               <Download size={15} aria-hidden /> Baixar {year}
@@ -648,7 +648,7 @@ function ExportSection() {
           <div className="mt-auto">
             <DownloadLink
               path="/spreadsheet/template.xlsx"
-              filename="finflow-modelo-importacao.xlsx"
+              filename="nummo-modelo-importacao.xlsx"
               className={downloadCls}
             >
               <Download size={15} aria-hidden /> Baixar modelo
@@ -675,7 +675,7 @@ function ExportSection() {
                   year: String(period.year),
                 })
               }
-              filename={`finflow-lancamentos-${period.year}-${String(period.month).padStart(2, "0")}.xlsx`}
+              filename={`nummo-lancamentos-${period.year}-${String(period.month).padStart(2, "0")}.xlsx`}
               className={downloadCls}
             >
               <Download size={15} aria-hidden /> Baixar

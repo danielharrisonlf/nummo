@@ -49,7 +49,7 @@ test("Assistente (IA): explica o recurso, pede a chave e linka o console da Anth
   await expect(section.getByRole("heading", { name: "Assistente (IA)" })).toBeVisible();
   await expect(section).toContainText("usa a API do Claude com a sua chave");
   await expect(section).toContainText("cobrado pela Anthropic");
-  await expect(section).toContainText("Todo o resto do FinFlow funciona sem ele.");
+  await expect(section).toContainText("Todo o resto do Nummo funciona sem ele.");
   await expect(section.getByTestId("ai-settings-status")).toContainText("Desativado");
   await expect(section.getByLabel("Chave da API do Claude")).toHaveAttribute("type", "password");
   await expect(section.getByRole("button", { name: "Remover chave" })).toHaveCount(0);

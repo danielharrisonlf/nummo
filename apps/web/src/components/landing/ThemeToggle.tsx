@@ -2,6 +2,7 @@ import { Monitor, Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
 type Preference = "light" | "dark" | "system";
+// Nome interno mantido por compatibilidade (antes FinFlow).
 const storageKey = "finflow-theme";
 const query = "(prefers-color-scheme: dark)";
 
@@ -28,7 +29,7 @@ function applyTheme(preference: Preference) {
   document
     .querySelector('meta[name="theme-color"]')
     ?.setAttribute("content", dark ? "#09090b" : "#fafafa");
-  window.dispatchEvent(new Event("finflow-theme-change"));
+  window.dispatchEvent(new Event("nummo-theme-change"));
 }
 
 function snapshot() {
@@ -42,7 +43,7 @@ function subscribe(notify: () => void) {
   const onStorage = (event: StorageEvent) => {
     if (event.key === storageKey || event.key === null) applyTheme(storedPreference());
   };
-  window.addEventListener("finflow-theme-change", notify);
+  window.addEventListener("nummo-theme-change", notify);
   window.addEventListener("storage", onStorage);
   media.addEventListener("change", onSystem);
   if (
@@ -52,7 +53,7 @@ function subscribe(notify: () => void) {
     applyTheme("system");
   }
   return () => {
-    window.removeEventListener("finflow-theme-change", notify);
+    window.removeEventListener("nummo-theme-change", notify);
     window.removeEventListener("storage", onStorage);
     media.removeEventListener("change", onSystem);
   };

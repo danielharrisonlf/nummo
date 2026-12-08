@@ -9,11 +9,11 @@ import (
 	"sync"
 	"testing"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 func newTestRegistry(t *testing.T) (*Registry, string) {
@@ -255,7 +255,7 @@ func TestRegistryUnsupportedAndCatalog(t *testing.T) {
 		t.Fatalf("OptionsFor memória: %+v", o)
 	}
 	dir := t.TempDir()
-	if o := OptionsFor(&db.DB{Dialect: db.DialectSQLite, Target: filepath.Join(dir, "finflow.db")}); o.DataDir != dir || o.PersonalFile != filepath.Join(dir, "finflow.db") {
+	if o := OptionsFor(&db.DB{Dialect: db.DialectSQLite, Target: filepath.Join(dir, "nummo.db")}); o.DataDir != dir || o.PersonalFile != filepath.Join(dir, "nummo.db") {
 		t.Fatalf("OptionsFor arquivo: %+v", o)
 	}
 

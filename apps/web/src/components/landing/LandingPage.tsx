@@ -57,10 +57,10 @@ const links = [
 ];
 const year = new Date().getFullYear();
 
-/** O FinFlow no navegador (docs/browser-runtime-contract.md §5): publicado em /app/ no site. */
+/** O Nummo no navegador (docs/browser-runtime-contract.md §5): publicado em /app/ no site. */
 const defaultAppHref = "/app/";
 
-// Primary path: download FinFlow and run it on your own computer (docs/local-agent-contract.md §4).
+// Primary path: download Nummo and run it on your own computer (docs/local-agent-contract.md §4).
 function DownloadButton() {
   return (
     <a className="ff-button" href="#baixar">
@@ -91,7 +91,7 @@ function TryInBrowserLink({ href }: { href: string }) {
 }
 
 // Inside the self-hosted app the account link opens the dashboard; the public page has no
-// accounts to sign in to, so the same slot opens FinFlow in the browser.
+// accounts to sign in to, so the same slot opens Nummo in the browser.
 function AccountAccess({
   href,
   appHref,
@@ -701,7 +701,7 @@ function MobileExperience() {
             <div>
               <strong>No celular, pela rede de casa</strong>
               <p>
-                Inicie com <code>finflow serve --lan</code>, abra pelo QR code das configurações e
+                Inicie com <code>nummo serve --lan</code>, abra pelo QR code das configurações e
                 instale como app na tela inicial. Os dados continuam no seu computador, sem nuvem.
               </p>
             </div>
@@ -819,7 +819,7 @@ function TelegramPreview() {
           <Send size={17} />
         </span>
         <div>
-          <strong>FinFlow no Telegram</strong>
+          <strong>Nummo no Telegram</strong>
           <small>prévia com dados fictícios</small>
         </div>
       </div>
@@ -925,8 +925,8 @@ function DailyFeatures() {
             <h3>Veja o saldo de cada dia antes de ele chegar.</h3>
             <p>
               Contas fixas, parcelas e faturas entram na projeção do saldo dia a dia, com faixas de
-              cor do folgado ao negativo. O FinFlow avisa qual será o menor saldo nos próximos 30
-              dias e quanto dá para guardar sem apertar.
+              cor do folgado ao negativo. O Nummo avisa qual será o menor saldo nos próximos 30 dias
+              e quanto dá para guardar sem apertar.
             </p>
           </div>
           <ProjectionPreview />
@@ -951,7 +951,7 @@ function DailyFeatures() {
             </span>
             <h3>Quanto dá para gastar hoje.</h3>
             <p>
-              Com um limite mensal, o FinFlow divide o que sobra pelos dias que faltam e compara o
+              Com um limite mensal, o Nummo divide o que sobra pelos dias que faltam e compara o
               ritmo com o mês anterior. Cores por categoria ajudam a decidir, sem fazer conta de
               cabeça.
             </p>
@@ -1025,7 +1025,7 @@ function Privacy() {
           Seus dados. Suas escolhas.
         </h2>
         <p>
-          O FinFlow roda no seu computador. Sem conta, sem cadastro e sem nuvem. O assistente é
+          O Nummo roda no seu computador. Sem conta, sem cadastro e sem nuvem. O assistente é
           opcional: com a sua chave da API do Claude, só as perguntas que você fizer a ele vão para
           a API da Anthropic.
         </p>
@@ -1044,7 +1044,7 @@ function Privacy() {
           {
             icon: LockKeyhole,
             title: "Nenhuma senha bancária",
-            text: "O FinFlow não se conecta ao seu banco nem faz pagamentos. Você importa o extrato quando quiser.",
+            text: "O Nummo não se conecta ao seu banco nem faz pagamentos. Você importa o extrato quando quiser.",
           },
           {
             icon: Github,
@@ -1069,20 +1069,20 @@ function Privacy() {
 
 const questions = [
   {
-    q: "O FinFlow é gratuito?",
-    a: "Sim. O FinFlow é gratuito e de código aberto, sob a licença MIT. Não há cadastro, mensalidade ou pedido de cartão: você baixa o programa, roda a partir do código ou experimenta direto no navegador.",
+    q: "O Nummo é gratuito?",
+    a: "Sim. O Nummo é gratuito e de código aberto, sob a licença MIT. Não há cadastro, mensalidade ou pedido de cartão: você baixa o programa, roda a partir do código ou experimenta direto no navegador.",
   },
   {
     q: "Preciso pagar pela IA?",
-    a: "Não para usar o FinFlow. O assistente é opcional: coloque a sua chave da API do Claude, cobrada pela Anthropic conforme o uso. Sem chave, o recurso fica desligado e todo o resto funciona, inclusive o simulador “Posso comprar?” e as calculadoras.",
+    a: "Não para usar o Nummo. O assistente é opcional: coloque a sua chave da API do Claude, cobrada pela Anthropic conforme o uso. Sem chave, o recurso fica desligado e todo o resto funciona, inclusive o simulador “Posso comprar?” e as calculadoras.",
   },
   {
     q: "Onde ficam meus dados na versão do navegador?",
-    a: "No próprio navegador, no aparelho em que você usa o FinFlow. Nada vai para um servidor. Faça backups em Configurações → Dados neste navegador: limpar os dados de sites do navegador apaga o FinFlow.",
+    a: "No próprio navegador, no aparelho em que você usa o Nummo. Nada vai para um servidor. Faça backups em Configurações → Dados neste navegador: limpar os dados de sites do navegador apaga o Nummo.",
   },
   {
     q: "Posso levar meus dados para o app instalado?",
-    a: "Sim, nos dois sentidos. O navegador e o programa usam o mesmo formato de banco: o backup .db feito no navegador abre no app instalado, e o finflow.db do computador pode ser trazido para o navegador em Configurações → Dados neste navegador.",
+    a: "Sim, nos dois sentidos. O navegador e o programa usam o mesmo formato de banco: o backup .db feito no navegador abre no app instalado, e o nummo.db do computador pode ser trazido para o navegador em Configurações → Dados neste navegador.",
   },
   {
     q: "Onde ficam os meus dados no app instalado?",
@@ -1098,15 +1098,15 @@ const questions = [
   },
   {
     q: "Funciona no celular?",
-    a: "Sim. Abra o FinFlow no navegador do celular e instale como app na tela inicial; os dados ficam no celular. Quem usa o programa no computador também pode abrir pela rede de casa, com o modo de rede local, e os dados continuam no computador.",
+    a: "Sim. Abra o Nummo no navegador do celular e instale como app na tela inicial; os dados ficam no celular. Quem usa o programa no computador também pode abrir pela rede de casa, com o modo de rede local, e os dados continuam no computador.",
   },
   {
     q: "Consigo trazer a planilha que já uso?",
-    a: "Sim. O FinFlow importa a planilha diária (Entrada, Saída, Diário e Saldo), arquivos do Excel e CSV, e o extrato OFX do banco. Antes de importar, você confere uma prévia com possíveis duplicados. E pode exportar tudo para uma pasta .xlsx com fórmulas.",
+    a: "Sim. O Nummo importa a planilha diária (Entrada, Saída, Diário e Saldo), arquivos do Excel e CSV, e o extrato OFX do banco. Antes de importar, você confere uma prévia com possíveis duplicados. E pode exportar tudo para uma pasta .xlsx com fórmulas.",
   },
   {
-    q: "O FinFlow se conecta automaticamente ao meu banco?",
-    a: "Não. O FinFlow não pede sua senha bancária nem acessa contas reais. Você registra os lançamentos ou importa o extrato exportado pelo internet banking.",
+    q: "O Nummo se conecta automaticamente ao meu banco?",
+    a: "Não. O Nummo não pede sua senha bancária nem acessa contas reais. Você registra os lançamentos ou importa o extrato exportado pelo internet banking.",
   },
   {
     q: "Preciso entender de finanças para usar?",
@@ -1184,7 +1184,7 @@ function Footer({ appHref }: { appHref: string }) {
           </a>
         </div>
         <div className="ff-footer-bottom">
-          <span>© {year} FinFlow. Gratuito, de código aberto e feito para a vida real.</span>
+          <span>© {year} Nummo. Gratuito, de código aberto e feito para a vida real.</span>
           <a href="#inicio">
             Voltar ao início
             <ArrowUpRight size={14} />
@@ -1200,11 +1200,11 @@ export function LandingPage({
   appHref = defaultAppHref,
 }: {
   accountHref?: string;
-  /** Onde abrir o FinFlow no navegador (no site público, /app/). */
+  /** Onde abrir o Nummo no navegador (no site público, /app/). */
   appHref?: string;
 }) {
   return (
-    <div className="finflow-landing">
+    <div className="nummo-landing">
       <a className="ff-skip-link" href="#ff-content">
         Pular para o conteúdo
       </a>

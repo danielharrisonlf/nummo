@@ -1,5 +1,5 @@
-import type { Transaction } from "@finflow/contracts";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { Transaction } from "@nummo/contracts";
 import {
   ArrowLeftRight,
   Check,
@@ -136,7 +136,7 @@ export function TransactionsPage() {
           <DownloadLink
             path="/transactions/export"
             params={withFormat("csv", exportParams)}
-            filename="finflow-lancamentos.csv"
+            filename="nummo-lancamentos.csv"
             className="flex h-10 items-center gap-2 rounded-(--radius-control) border border-app-border px-3 text-sm text-app-text hover:border-app-muted"
           >
             <Download size={15} /> CSV
@@ -144,7 +144,7 @@ export function TransactionsPage() {
           <DownloadLink
             path="/transactions/export"
             params={withFormat("ofx", exportParams)}
-            filename="finflow-lancamentos.ofx"
+            filename="nummo-lancamentos.ofx"
             className="flex h-10 items-center gap-2 rounded-(--radius-control) border border-app-border px-3 text-sm text-app-text hover:border-app-muted"
           >
             <Download size={15} /> OFX
@@ -152,7 +152,7 @@ export function TransactionsPage() {
           <DownloadLink
             path="/transactions/export"
             params={withFormat("xlsx", exportParams)}
-            filename="finflow-lancamentos.xlsx"
+            filename="nummo-lancamentos.xlsx"
             className="flex h-10 items-center gap-2 rounded-(--radius-control) border border-app-border px-3 text-sm text-app-text hover:border-app-muted"
           >
             <Download size={15} /> <span className="hidden sm:inline">Exportar </span>Excel (.xlsx)

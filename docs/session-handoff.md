@@ -6,8 +6,8 @@
 
 - **Autenticação (`AuthModule` + `LoginPage`)**:
   - `GET /api/auth/status` e `POST /api/auth/login` na API, com tokens de sessão assinados via HMAC-SHA256 (30 dias) e `AuthGuard` global.
-  - Quando `FINFLOW_PASSWORD` está definida no `.env`, todas as rotas (exceto `/api/auth/status`, `/api/auth/login` e `/api/telegram/webhook`) exigem Bearer token (ou `?token=` na exportação CSV/OFX). Sem `FINFLOW_PASSWORD`, a API continua aberta em dev local.
-  - Tela de login na web (`apps/web/src/pages/login.tsx`), botão de sair na sidebar/barra mobile, e suporte a `--token` / `FINFLOW_TOKEN` / `FINFLOW_PASSWORD` no `@finflow/api-client`, CLI e MCP.
+  - Quando `NUMMO_PASSWORD` está definida no `.env`, todas as rotas (exceto `/api/auth/status`, `/api/auth/login` e `/api/telegram/webhook`) exigem Bearer token (ou `?token=` na exportação CSV/OFX). Sem `NUMMO_PASSWORD`, a API continua aberta em dev local.
+  - Tela de login na web (`apps/web/src/pages/login.tsx`), botão de sair na sidebar/barra mobile, e suporte a `--token` / `NUMMO_TOKEN` / `NUMMO_PASSWORD` no `@nummo/api-client`, CLI e MCP.
 - **Gestão de categorias e subcategorias na web (`/categorias`)**:
   - Nova página `apps/web/src/pages/categories.tsx` com listagem separada por Despesas e Receitas, criação, edição (`PATCH /api/categories/:id`) e exclusão (`DELETE /api/categories/:id`), seletor visual de 21 ícones Lucide, paleta de cores e vínculo de subcategoria (`parentId`).
   - Exibição hierárquica (`Pai › Subcategoria`) nos seletores de categoria em lançamentos, extrato e orçamentos.

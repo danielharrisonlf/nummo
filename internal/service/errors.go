@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 type AppError struct {

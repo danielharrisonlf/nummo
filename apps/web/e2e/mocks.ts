@@ -1081,7 +1081,7 @@ export const fixtures = {
   systemInfo: {
     version: "0.3.0",
     dbDialect: "sqlite",
-    dataPath: "C:\\Users\\voce\\AppData\\Roaming\\finflow\\finflow.db",
+    dataPath: "C:\\Users\\voce\\AppData\\Roaming\\nummo\\nummo.db",
     authRequired: true,
     lanEnabled: true,
     lanUrls: ["http://192.168.0.10:3333"],
@@ -1151,7 +1151,7 @@ export interface CapturedRequest {
   method: string;
   url: string;
   body: unknown;
-  /** Cabeçalho `X-FinFlow-Space` da escrita (undefined = ausente). */
+  /** Cabeçalho `X-Nummo-Space` da escrita (undefined = ausente). */
   space?: string;
 }
 
@@ -1175,7 +1175,7 @@ export async function mockApi(
     const method = request.method();
     const url = new URL(request.url());
     const path = url.pathname.replace(/^\/api/, "");
-    const space = request.headers()["x-finflow-space"];
+    const space = request.headers()["x-nummo-space"];
 
     if (method !== "GET") {
       let body: unknown;

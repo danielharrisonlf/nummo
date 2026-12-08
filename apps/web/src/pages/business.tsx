@@ -1,4 +1,4 @@
-import type { BusinessDre, BusinessMetrics, DreLine, DreMonth } from "@finflow/contracts";
+import type { BusinessDre, BusinessMetrics, DreLine, DreMonth } from "@nummo/contracts";
 import { Briefcase, ChartColumn } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";

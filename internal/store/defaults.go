@@ -3,7 +3,7 @@ package store
 import (
 	"context"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // ───────────────────────── Categorias padrão ─────────────────────────

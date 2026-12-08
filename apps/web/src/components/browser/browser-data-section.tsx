@@ -1,4 +1,4 @@
-import type { CreateSpaceInput, Space } from "@finflow/contracts";
+import type { CreateSpaceInput, Space } from "@nummo/contracts";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
@@ -57,9 +57,9 @@ function detectOs(): Os {
 }
 
 const INSTALLED_PATHS: { os: Os; label: string; path: string }[] = [
-  { os: "windows", label: "Windows", path: "%AppData%\\finflow\\finflow.db" },
-  { os: "darwin", label: "macOS", path: "~/Library/Application Support/finflow/finflow.db" },
-  { os: "linux", label: "Linux", path: "~/.config/finflow/finflow.db" },
+  { os: "windows", label: "Windows", path: "%AppData%\\nummo\\nummo.db" },
+  { os: "darwin", label: "macOS", path: "~/Library/Application Support/nummo/nummo.db" },
+  { os: "linux", label: "Linux", path: "~/.config/nummo/nummo.db" },
 ];
 
 const actionCls =
@@ -124,7 +124,7 @@ export function BrowserDataSection() {
     run("backup", async () => {
       try {
         const blob = await exportDatabase(backupSpace);
-        saveBlob(blob, `finflow-${backupSpace}-${today()}.db`);
+        saveBlob(blob, `nummo-${backupSpace}-${today()}.db`);
       } catch (e) {
         showToast({ tone: "error", message: `Backup falhou: ${errorText(e)}`, durationMs: 8000 });
       }
@@ -147,7 +147,7 @@ export function BrowserDataSection() {
           name: SPACES_MANIFEST,
           data: new TextEncoder().encode(JSON.stringify(manifest, null, 2)),
         });
-        saveBlob(createZip(entries), `finflow-backup-${today()}.zip`);
+        saveBlob(createZip(entries), `nummo-backup-${today()}.zip`);
       } catch (e) {
         showToast({ tone: "error", message: `Backup falhou: ${errorText(e)}`, durationMs: 8000 });
       }
@@ -222,6 +222,7 @@ export function BrowserDataSection() {
         resetBrowserFlags();
         resetToDefaultSpace();
         try {
+          // Histórico do assistente (lib/ai.ts): nome interno mantido por compatibilidade (antes FinFlow).
           for (const key of Object.keys(window.localStorage)) {
             if (key.startsWith("finflow_assistant_history")) window.localStorage.removeItem(key);
           }
@@ -243,7 +244,7 @@ export function BrowserDataSection() {
       <div>
         <h2 className="text-sm font-semibold text-app-text">Dados neste navegador</h2>
         <p className="mt-1 text-sm text-app-muted">
-          O FinFlow guarda tudo neste navegador, neste aparelho. Nada vai para um servidor. Faça
+          O Nummo guarda tudo neste navegador, neste aparelho. Nada vai para um servidor. Faça
           backups para não perder nada e para levar os dados a outro aparelho ou ao app instalado.
         </p>
       </div>
@@ -268,7 +269,7 @@ export function BrowserDataSection() {
           <p className="text-xs text-app-muted">
             {storage.persisted
               ? "O navegador só apaga estes dados se você pedir."
-              : "Sem armazenamento persistente, o navegador pode apagar os dados quando faltar espaço. Instalar o FinFlow como app costuma liberar."}
+              : "Sem armazenamento persistente, o navegador pode apagar os dados quando faltar espaço. Instalar o Nummo como app costuma liberar."}
           </p>
           {!storage.persisted && info?.persistent !== false ? (
             <button
@@ -362,8 +363,9 @@ export function BrowserDataSection() {
         <section className="flex flex-col gap-2" data-testid="installed-import">
           <SubHeading icon={Laptop}>Trazer dados do app instalado</SubHeading>
           <p className="text-xs text-app-muted">
-            No computador com o FinFlow instalado, feche o programa e escolha o arquivo finflow.db.
-            Ele substitui os dados do espaço Pessoal deste navegador.
+            No computador com o Nummo instalado, feche o programa e escolha o arquivo nummo.db
+            (antes do Nummo, o FinFlow usava finflow.db na pasta finflow). Ele substitui os dados do
+            espaço Pessoal deste navegador.
           </p>
           <ul className="flex flex-col gap-1">
             {INSTALLED_PATHS.map((item) => (
@@ -382,7 +384,7 @@ export function BrowserDataSection() {
             disabled={busy !== null}
             onClick={() => installedInput.current?.click()}
           >
-            <Laptop size={15} aria-hidden /> Escolher o finflow.db
+            <Laptop size={15} aria-hidden /> Escolher o nummo.db
           </button>
           <input
             ref={installedInput}
@@ -390,7 +392,7 @@ export function BrowserDataSection() {
             accept=".db,.sqlite,application/x-sqlite3,application/vnd.sqlite3"
             className="sr-only"
             tabIndex={-1}
-            aria-label="Arquivo finflow.db do app instalado"
+            aria-label="Arquivo nummo.db do app instalado"
             onChange={(e) => {
               const file = e.target.files?.[0];
               e.target.value = "";
@@ -429,7 +431,7 @@ export function BrowserDataSection() {
           <AlertTriangle size={15} aria-hidden className="mt-0.5 shrink-0 text-warn" />
           <span>
             Limpar os dados de sites do navegador (cookies e dados de sites, ou “limpar dados de
-            navegação”) apaga o FinFlow deste aparelho. Mantenha um backup recente.
+            navegação”) apaga o Nummo deste aparelho. Mantenha um backup recente.
           </span>
         </p>
       </div>

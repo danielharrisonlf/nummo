@@ -4,12 +4,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"os"
 	"strings"
 
-	"finflow/internal/client"
-	"finflow/internal/domain"
-	"finflow/internal/store"
+	"nummo/internal/client"
+	"nummo/internal/config"
+	"nummo/internal/domain"
+	"nummo/internal/store"
 
 	"github.com/spf13/cobra"
 )
@@ -44,11 +44,11 @@ func periodQuery(mes, ano int) domain.PeriodQuery {
 	return q
 }
 
-// openSpacesAdmin administra os espaços pela API (--api/FINFLOW_API_URL) ou pelo registro local.
+// openSpacesAdmin administra os espaços pela API (--api/NUMMO_API_URL) ou pelo registro local.
 func openSpacesAdmin(ctx context.Context, opts *rootOpts) (client.SpacesAdmin, func(), error) {
 	remote := strings.TrimSpace(opts.apiURL)
 	if remote == "" {
-		remote = strings.TrimSpace(os.Getenv("FINFLOW_API_URL"))
+		remote = config.Getenv("API_URL")
 	}
 	if remote != "" {
 		return client.NewHTTPClient(remote, opts.token), func() {}, nil
@@ -167,7 +167,7 @@ func cmdEspacosVisao(opts *rootOpts) *cobra.Command {
 	}
 }
 
-// demoSpaces são os espaços que `finflow seed --espaco <slug>` cria sozinho quando faltam.
+// demoSpaces são os espaços que `nummo seed --espaco <slug>` cria sozinho quando faltam.
 var demoSpaces = map[string]struct {
 	name string
 	kind domain.SpaceKind
@@ -258,7 +258,7 @@ func cmdDivisao(opts *rootOpts) *cobra.Command {
 				return err
 			}
 			if len(bal.Members) == 0 {
-				fmt.Fprintln(out, cDim("nenhum membro cadastrado — use `finflow divisao membro <nome>` (com --espaco <casa>)"))
+				fmt.Fprintln(out, cDim("nenhum membro cadastrado — use `nummo divisao membro <nome>` (com --espaco <casa>)"))
 				return nil
 			}
 			names := map[string]string{}

@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // ───────────────────────── Seeds dos espaços Casa e Empresa (v3 fase 2) ─────────────────────────

@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"finflow/internal/domain"
-	"finflow/internal/store"
+	"nummo/internal/domain"
+	"nummo/internal/store"
 )
 
 // ───────────────────────── Empréstimos e financiamentos ─────────────────────────
@@ -223,7 +223,7 @@ func (s *Services) UpdateLoan(ctx context.Context, id string, in domain.UpdateLo
 		r.Notes = optionalString(in.Notes)
 	}
 	// paidInstallments é o total pago; os pagamentos lançados no app já contam, então só a
-	// diferença fica como "pagas fora do FinFlow".
+	// diferença fica como "pagas fora do Nummo".
 	launched := len(l.payments)
 	if in.PaidInstallments.Set {
 		if in.PaidInstallments.Value < launched {

@@ -5,11 +5,13 @@ import { browserPwa, serverBuildWithoutRuntime } from "./browser/vite-plugin.ts"
 
 // Dois builds (docs/browser-runtime-contract.md §4):
 //  - servidor (padrão): embutido no binário (`pnpm build:web` → internal/webui), API em /api;
-//  - navegador (`vite build --mode browser` ou VITE_FINFLOW_RUNTIME=browser): app em /app/, a API
+//  - navegador (`vite build --mode browser` ou VITE_NUMMO_RUNTIME=browser): app em /app/, a API
 //    roda num worker na própria página; saída em dist-browser/ para o pacote público.
 export default defineConfig(({ mode }) => {
-  const browser = mode === "browser" || process.env.VITE_FINFLOW_RUNTIME === "browser";
-  if (browser) process.env.VITE_FINFLOW_RUNTIME = "browser";
+  // VITE_FINFLOW_RUNTIME é o nome legado (antes FinFlow), aceito quando a nova não está definida.
+  const runtimeEnv = process.env.VITE_NUMMO_RUNTIME || process.env.VITE_FINFLOW_RUNTIME;
+  const browser = mode === "browser" || runtimeEnv === "browser";
+  if (browser) process.env.VITE_NUMMO_RUNTIME = "browser";
   const port = browser ? 5274 : 5273;
   return {
     base: browser ? "/app/" : "/",

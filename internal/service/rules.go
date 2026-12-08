@@ -4,8 +4,8 @@ import (
 	"context"
 	"strings"
 
-	"finflow/internal/domain"
-	"finflow/internal/store"
+	"nummo/internal/domain"
+	"nummo/internal/store"
 )
 
 // ───────────────────────── Category rules ─────────────────────────

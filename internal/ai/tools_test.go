@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 func TestToolSpecsDeterministicAndStrictCompatible(t *testing.T) {

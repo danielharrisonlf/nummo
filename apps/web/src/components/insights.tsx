@@ -8,7 +8,7 @@ import type {
   ReserveInsight,
   SpendPlan,
   SpendTypeBreakdown,
-} from "@finflow/contracts";
+} from "@nummo/contracts";
 import {
   AlertTriangle,
   ArrowDownRight,
@@ -103,7 +103,7 @@ export function LimitCard({ limit }: { limit: MonthlyLimit }) {
       <div data-testid="limit-card">
         <p className="text-sm text-app-muted">Limite mensal de gastos</p>
         <p className="mt-2 text-sm text-app-text">
-          Defina quanto quer gastar por mês e o FinFlow calcula quanto ainda pode sair por dia.
+          Defina quanto quer gastar por mês e o Nummo calcula quanto ainda pode sair por dia.
         </p>
         <Link to="/configuracoes" className={linkCls}>
           Definir limite mensal

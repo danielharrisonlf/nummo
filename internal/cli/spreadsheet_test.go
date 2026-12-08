@@ -10,12 +10,12 @@ import (
 
 	"github.com/xuri/excelize/v2"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 const importCSV = "Data;Descrição;Valor\n03/02/2026;Importado padaria;-12,50\n04/02/2026;Importado freela;900,00\n04/02/2026;Importado freela;900,00\nxx;Quebrado;1\n"
@@ -90,7 +90,7 @@ func TestLocalImportarEExportarXLSX(t *testing.T) {
 
 func TestRemoteImportarEExportarXLSX(t *testing.T) {
 	isolateEnv(t)
-	t.Setenv("FINFLOW_DB_PATH", filepath.Join(t.TempDir(), "nao-usar.db"))
+	t.Setenv("NUMMO_DB_PATH", filepath.Join(t.TempDir(), "nao-usar.db"))
 	database := testutil.Open(t, db.DialectSQLite)
 	st := store.New(database)
 	if _, err := store.Seed(context.Background(), st); err != nil {

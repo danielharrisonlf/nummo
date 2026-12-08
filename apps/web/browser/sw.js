@@ -1,11 +1,13 @@
-// Service worker do FinFlow no navegador (docs/browser-runtime-contract.md §4).
+// Service worker do Nummo no navegador (docs/browser-runtime-contract.md §4).
 // Gerado no `pnpm build:browser` a partir de apps/web/browser/sw.js: o plugin browser-pwa troca
 // a versão e a lista de arquivos. Guarda o shell e o runtime (/app/runtime/*) num cache por
 // versão para o app abrir offline. Não há dados aqui: o banco fica no OPFS, fora deste cache.
-const VERSION = "__FINFLOW_VERSION__";
-const BASE = "__FINFLOW_BASE__";
-const PRECACHE = /* __FINFLOW_PRECACHE__ */ [];
-const CACHE = `finflow-app-${VERSION}`;
+const VERSION = "__NUMMO_VERSION__";
+const BASE = "__NUMMO_BASE__";
+const PRECACHE = /* __NUMMO_PRECACHE__ */ [];
+const CACHE = `nummo-app-${VERSION}`;
+// Caches das versões anteriores: "nummo-app-*" e o prefixo legado "finflow-app-*" (antes FinFlow).
+const OLD_CACHE_PREFIXES = ["nummo-app-", "finflow-app-"];
 const INDEX = `${BASE}index.html`;
 
 self.addEventListener("install", (event) => {
@@ -23,7 +25,9 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith("finflow-app-") && key !== CACHE)
+            .filter(
+              (key) => key !== CACHE && OLD_CACHE_PREFIXES.some((prefix) => key.startsWith(prefix)),
+            )
             .map((key) => caches.delete(key)),
         ),
       )

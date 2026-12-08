@@ -8,8 +8,8 @@ const screenshotsDir = join(process.cwd(), "test-results", "screenshots");
 const themeButtonName = /Ativar tema (claro|escuro)/;
 // Inside the installed app, /inicio points "Experimentar no navegador" at the hosted browser app;
 // the public package points it at its own /app/ (verify-public-landing.mjs).
-const hostedApp = "https://finflow-landing-umber.vercel.app/app/";
-const repoUrl = "https://github.com/danielharrisonlf/finflow";
+const hostedApp = "https://nummo-app.vercel.app/app/";
+const repoUrl = "https://github.com/danielharrisonlf/nummo";
 
 interface AxeNodeResult {
   target: string[];
@@ -32,9 +32,9 @@ interface AxeRunner {
 async function clearThemeForFirstDocument(page: Page) {
   await page.addInitScript(() => {
     try {
-      if (sessionStorage.getItem("__finflow-theme-test-cleaned") !== "1") {
+      if (sessionStorage.getItem("__nummo-theme-test-cleaned") !== "1") {
         localStorage.removeItem("finflow-theme");
-        sessionStorage.setItem("__finflow-theme-test-cleaned", "1");
+        sessionStorage.setItem("__nummo-theme-test-cleaned", "1");
       }
     } catch {
       // Storage denial is covered separately; let the application exercise its fallback.
@@ -178,7 +178,7 @@ test("/inicio is public, isolated from APIs, and links into the existing auth ga
       name: /demo|demonstração|criar conta|cadastro|cadastre-se/i,
     }),
   ).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Pergunte ao FinFlow." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Pergunte ao Nummo." })).toBeVisible();
   expect(apiRequests, "/inicio should not contact the authenticated app API").toEqual([]);
 
   if (await page.getByRole("button", { name: "Abrir menu" }).isVisible()) {
@@ -191,7 +191,7 @@ test("/inicio is public, isolated from APIs, and links into the existing auth ga
   await page.getByRole("link", { name: "Acessar minha conta" }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId("login-page")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Entrar no FinFlow" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Entrar no Nummo" })).toBeVisible();
   await expect(page.getByLabel("Senha")).toBeVisible();
   await page.getByLabel("Senha").fill("errada");
   await page.getByRole("button", { name: "Entrar" }).click();
@@ -206,7 +206,7 @@ async function emulateDesktop(page: Page, userAgent: string) {
   }, userAgent);
 }
 
-const latestDownload = "https://github.com/danielharrisonlf/finflow/releases/latest/download/";
+const latestDownload = "https://github.com/danielharrisonlf/nummo/releases/latest/download/";
 
 test("download section offers the right release asset, other systems, and install commands", async ({
   page,
@@ -220,17 +220,17 @@ test("download section offers the right release asset, other systems, and instal
   await expect(download.getByRole("heading", { name: "Rode no seu computador." })).toBeVisible();
   const primary = download.locator(".ff-download-primary");
   await expect(primary).toHaveText("Baixar para Windows");
-  await expect(primary).toHaveAttribute("href", `${latestDownload}finflow-windows-amd64.zip`);
+  await expect(primary).toHaveAttribute("href", `${latestDownload}nummo-windows-amd64.zip`);
   const others = download.locator(".ff-download-others a");
   await expect(others).toHaveCount(5);
   const hrefs = await others.evaluateAll((links) => links.map((a) => a.getAttribute("href")));
   expect(hrefs.sort()).toEqual(
     [
-      "finflow-darwin-amd64.tar.gz",
-      "finflow-darwin-arm64.tar.gz",
-      "finflow-linux-amd64.tar.gz",
-      "finflow-linux-arm64.tar.gz",
-      "finflow-windows-arm64.zip",
+      "nummo-darwin-amd64.tar.gz",
+      "nummo-darwin-arm64.tar.gz",
+      "nummo-linux-amd64.tar.gz",
+      "nummo-linux-arm64.tar.gz",
+      "nummo-windows-arm64.zip",
     ].map((name) => `${latestDownload}${name}`),
   );
   await expect(download.locator(".ff-download-steps li")).toHaveCount(3);
@@ -238,22 +238,22 @@ test("download section offers the right release asset, other systems, and instal
   await expect(download.getByText(/arquivo SQLite no seu computador/)).toBeVisible();
   await expect(download.getByText(/Nada vai para a nuvem/)).toBeVisible();
   await expect(download.locator(".ff-install-command code")).toHaveText([
-    "curl -fsSL https://raw.githubusercontent.com/danielharrisonlf/finflow/main/scripts/install.sh | sh",
-    "irm https://raw.githubusercontent.com/danielharrisonlf/finflow/main/scripts/install.ps1 | iex",
+    "curl -fsSL https://raw.githubusercontent.com/danielharrisonlf/nummo/main/scripts/install.sh | sh",
+    "irm https://raw.githubusercontent.com/danielharrisonlf/nummo/main/scripts/install.ps1 | iex",
   ]);
   const copy = download.getByRole("button", { name: "Copiar comando para macOS e Linux" });
   await copy.click();
   await expect(copy).toContainText(/Copiado|Selecionado/);
 
   // Three ways to run it locally: executable (default), source code with pnpm start, Docker.
-  const tabs = download.getByRole("tablist", { name: "Como rodar o FinFlow" }).getByRole("tab");
+  const tabs = download.getByRole("tablist", { name: "Como rodar o Nummo" }).getByRole("tab");
   await expect(tabs).toHaveText(["Executável", "Código-fonte", "Docker"]);
   await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
   await tabs.nth(1).click();
   await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
   await expect(download.locator(".ff-download-primary")).toHaveCount(0);
   await expect(download.locator(".ff-install-command code")).toHaveText([
-    "git clone https://github.com/danielharrisonlf/finflow && cd finflow && pnpm install && pnpm start",
+    "git clone https://github.com/danielharrisonlf/nummo && cd nummo && pnpm install && pnpm start",
     "pnpm start -- --seed",
   ]);
   await expect(download.getByRole("list", { name: "Requisitos" })).toContainText(
@@ -268,7 +268,7 @@ test("download section offers the right release asset, other systems, and instal
   await expect(tabs.nth(2)).toBeFocused();
   await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true");
   await expect(download.locator(".ff-install-command code")).toHaveText([
-    "git clone https://github.com/danielharrisonlf/finflow && cd finflow && docker compose up -d",
+    "git clone https://github.com/danielharrisonlf/nummo && cd nummo && docker compose up -d",
     "ANTHROPIC_API_KEY=sk-ant-... docker compose up -d",
   ]);
   await expect(download.getByRole("tabpanel")).toContainText(
@@ -294,12 +294,12 @@ test("download section offers the right release asset, other systems, and instal
     [
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
       "Baixar para macOS (Apple Silicon)",
-      "finflow-darwin-arm64.tar.gz",
+      "nummo-darwin-arm64.tar.gz",
     ],
     [
       "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
       "Baixar para Linux",
-      "finflow-linux-amd64.tar.gz",
+      "nummo-linux-amd64.tar.gz",
     ],
   ] as const) {
     const other = await page.context().newPage();
@@ -379,7 +379,7 @@ test("assistant example answers locally and always asks before writing", async (
   });
   await page.goto("/inicio");
   const ai = page.locator("#assistente");
-  await expect(ai.getByRole("heading", { level: 2 })).toHaveText("Pergunte ao FinFlow.");
+  await expect(ai.getByRole("heading", { level: 2 })).toHaveText("Pergunte ao Nummo.");
   await expect(ai.locator(".ff-assistant-badge")).toHaveText("Exemplo");
   await expect(ai).toContainText(
     "Opcional: coloque a sua chave da API do Claude. Sem chave, o recurso fica desligado e todo o resto funciona.",
@@ -466,7 +466,7 @@ test("planning, mobile and FAQ sections describe v3 features", async ({ page }) 
 
   const lan = page.locator("#mobile .ff-mobile-lan");
   await expect(lan).toContainText("pela rede de casa");
-  await expect(lan).toContainText("finflow serve --lan");
+  await expect(lan).toContainText("nummo serve --lan");
   await expect(lan).toContainText("instale como app");
   await expect(lan).toContainText("sem nuvem");
 
@@ -474,17 +474,17 @@ test("planning, mobile and FAQ sections describe v3 features", async ({ page }) 
   for (const [question, answer] of [
     [
       "Preciso pagar pela IA?",
-      /^Não para usar o FinFlow\. O assistente é opcional: coloque a sua chave da API do Claude, cobrada pela Anthropic[\s\S]*Sem chave, o recurso fica desligado e todo o resto funciona/,
+      /^Não para usar o Nummo\. O assistente é opcional: coloque a sua chave da API do Claude, cobrada pela Anthropic[\s\S]*Sem chave, o recurso fica desligado e todo o resto funciona/,
     ],
     ["Funciona no celular?", /navegador do celular[\s\S]*instale como app[\s\S]*rede de casa/],
     ["Meus dados vão para a nuvem?", /ativar o assistente com a sua chave[\s\S]*API do Claude/],
     [
       "Onde ficam meus dados na versão do navegador?",
-      /No próprio navegador[\s\S]*Dados neste navegador[\s\S]*apaga o FinFlow/,
+      /No próprio navegador[\s\S]*Dados neste navegador[\s\S]*apaga o Nummo/,
     ],
     [
       "Posso levar meus dados para o app instalado?",
-      /backup \.db feito no navegador abre no app instalado[\s\S]*finflow\.db/,
+      /backup \.db feito no navegador abre no app instalado[\s\S]*nummo\.db/,
     ],
   ] as const) {
     const item = faq.locator("details", { has: page.getByText(question, { exact: true }) });
@@ -866,7 +866,7 @@ test("landing preview interactions and app theme styling work across /inicio and
   const downloadPromise = page.waitForEvent("download");
   await dashboard.getByRole("button", { name: "Baixar exemplo CSV" }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("finflow-exemplo-novembro.csv");
+  expect(download.suggestedFilename()).toBe("nummo-exemplo-novembro.csv");
   const csvPath = await download.path();
   expect(csvPath).not.toBeNull();
   if (!csvPath) throw new Error("CSV download did not produce a local file");

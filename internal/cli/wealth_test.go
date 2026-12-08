@@ -6,11 +6,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	"finflow/internal/db"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 func TestLocalPatrimonioCommands(t *testing.T) {
@@ -33,14 +33,14 @@ func TestLocalPatrimonioCommands(t *testing.T) {
 
 func TestServeLANRequiresPassword(t *testing.T) {
 	setupLocal(t)
-	mustFail(t, "FINFLOW_PASSWORD", "serve", "--lan")
-	t.Setenv("FINFLOW_LAN", "1")
-	mustFail(t, "FINFLOW_PASSWORD", "serve")
+	mustFail(t, "NUMMO_PASSWORD", "serve", "--lan")
+	t.Setenv("NUMMO_LAN", "1")
+	mustFail(t, "NUMMO_PASSWORD", "serve")
 }
 
 func TestRemotePatrimonio(t *testing.T) {
 	isolateEnv(t)
-	t.Setenv("FINFLOW_DB_PATH", filepath.Join(t.TempDir(), "nao-usar.db"))
+	t.Setenv("NUMMO_DB_PATH", filepath.Join(t.TempDir(), "nao-usar.db"))
 	database := testutil.Open(t, db.DialectSQLite)
 	st := store.New(database)
 	if _, err := store.Seed(context.Background(), st); err != nil {
@@ -48,7 +48,7 @@ func TestRemotePatrimonio(t *testing.T) {
 	}
 	srv := httptest.NewServer(httpapi.NewServer(service.New(st, nil), httpapi.ServerOptions{}))
 	t.Cleanup(srv.Close)
-	t.Setenv("FINFLOW_API_URL", srv.URL)
+	t.Setenv("NUMMO_API_URL", srv.URL)
 
 	assertContains(t, "investimentos remoto", mustRun(t, "investimentos"), "Tesouro Selic 2029")
 	assertContains(t, "dividas remoto", mustRun(t, "dividas", "--extra", "250,50"), "Financiamento do carro", "R$ 250,50 extra")

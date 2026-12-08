@@ -16,9 +16,9 @@ import (
 	"strings"
 	"time"
 
-	"finflow/internal/domain"
-	"finflow/internal/service"
-	"finflow/internal/spaces"
+	"nummo/internal/domain"
+	"nummo/internal/service"
+	"nummo/internal/spaces"
 )
 
 // MaxBodyBytes é o tamanho máximo aceito no corpo de uma requisição (1 MiB).
@@ -54,7 +54,11 @@ type Server struct {
 }
 
 // SpaceHeader escolhe o espaço da requisição (ausente = pessoal); em links (?token=) vale ?space=.
-const SpaceHeader = "X-FinFlow-Space"
+// LegacySpaceHeader é o nome legado (antes FinFlow), ainda aceito para clientes e scripts antigos.
+const (
+	SpaceHeader       = "X-Nummo-Space"
+	LegacySpaceHeader = "X-FinFlow-Space"
+)
 
 func NewServer(svcs *service.Services, opts ServerOptions) *Server {
 	reg := opts.Spaces
@@ -177,7 +181,7 @@ func NewServer(svcs *service.Services, opts ServerOptions) *Server {
 			}
 			w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 			w.WriteHeader(http.StatusOK)
-			_, _ = w.Write([]byte("FinFlow API rodando em /api. Rode `pnpm build` para embutir a interface web.\n"))
+			_, _ = w.Write([]byte("Nummo API rodando em /api. Rode `pnpm build` para embutir a interface web.\n"))
 		})
 	}
 
@@ -225,7 +229,7 @@ func (s *Server) corsMiddleware(next http.Handler) http.Handler {
 			}
 			w.Header().Set("Vary", "Origin")
 			w.Header().Set("Access-Control-Allow-Credentials", "true")
-			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Api-Token, "+SpaceHeader)
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Api-Token, "+SpaceHeader+", "+LegacySpaceHeader)
 			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PATCH, PUT, DELETE, OPTIONS")
 		}
 		if r.Method == http.MethodOptions {
@@ -283,7 +287,7 @@ func extractRequestToken(r *http.Request) string {
 }
 
 // requireAuth protege as rotas que dependem do espaço: depois da autenticação, resolve o espaço do
-// cabeçalho X-FinFlow-Space (ou ?space=) e guarda os serviços dele no contexto (404 se não existir).
+// cabeçalho X-Nummo-Space (ou ?space=) e guarda os serviços dele no contexto (404 se não existir).
 func (s *Server) requireAuth(next http.HandlerFunc) http.HandlerFunc {
 	return s.requireAuthGlobal(func(w http.ResponseWriter, r *http.Request) {
 		slug := requestSpace(r)
@@ -316,10 +320,13 @@ func (s *Server) requireAuthGlobal(next http.HandlerFunc) http.HandlerFunc {
 
 type spaceCtxKey struct{}
 
-// requestSpace lê o slug do espaço da requisição (cabeçalho; em downloads por link, ?space=).
+// requestSpace lê o slug do espaço da requisição (cabeçalho novo, depois o legado; em downloads por
+// link, ?space=).
 func requestSpace(r *http.Request) string {
-	if h := strings.TrimSpace(r.Header.Get(SpaceHeader)); h != "" {
-		return strings.ToLower(h)
+	for _, name := range []string{SpaceHeader, LegacySpaceHeader} {
+		if h := strings.TrimSpace(r.Header.Get(name)); h != "" {
+			return strings.ToLower(h)
+		}
 	}
 	return strings.ToLower(strings.TrimSpace(r.URL.Query().Get("space")))
 }

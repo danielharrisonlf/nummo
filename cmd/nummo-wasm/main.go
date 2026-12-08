@@ -1,9 +1,9 @@
 //go:build js && wasm
 
-// Command finflow-wasm é a API do FinFlow compilada para WebAssembly (GOOS=js GOARCH=wasm), rodando
+// Command nummo-wasm é a API do Nummo compilada para WebAssembly (GOOS=js GOARCH=wasm), rodando
 // num Dedicated Worker do navegador (docs/browser-runtime-contract.md §1–§2). O worker
-// (apps/web/src/runtime/worker.ts) publica globalThis.__finflowHost (SQLite WASM + VFS opfs-sahpool,
-// configuração) antes de iniciar este programa, que exporta globalThis.__finflow:
+// (apps/web/src/runtime/worker.ts) publica globalThis.__nummoHost (SQLite WASM + VFS opfs-sahpool,
+// configuração) antes de iniciar este programa, que exporta globalThis.__nummo:
 //
 //	handle(req, onChunk[, onHead]) → Promise<{status, headers}>   httpapi.Server.ServeHTTP em processo
 //	exportDb(space) → Uint8Array (ou Error)                       bytes do banco do espaço
@@ -30,12 +30,12 @@ import (
 	"time"
 	_ "time/tzdata" // o navegador não tem a base de fusos do sistema
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/spaces"
-	"finflow/internal/store"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/spaces"
+	"nummo/internal/store"
 )
 
 // version é preenchida no build: -ldflags "-X main.version=v0.4.0".
@@ -43,6 +43,7 @@ var version = "dev"
 
 // Arquivos no VFS do runtime: um banco por espaço e o catálogo.
 const (
+	// Nome interno mantido por compatibilidade (antes FinFlow): é onde os bancos já estão no OPFS.
 	dataPrefix   = "/finflow/"
 	personalFile = dataPrefix + domain.DefaultSpaceSlug + ".db"
 	catalogFile  = dataPrefix + "_catalog.db"
@@ -76,10 +77,10 @@ func main() {
 	for k, v := range db.BrowserEnv() {
 		_ = os.Setenv(k, v)
 	}
-	host := js.Global().Get("__finflowHost")
+	host := js.Global().Get("__nummoHost")
 	a, err := openApp(context.Background())
 	if err != nil {
-		slog.Error("runtime do FinFlow não iniciou", "err", err)
+		slog.Error("runtime do Nummo não iniciou", "err", err)
 		if f := host.Get("onError"); f.Type() == js.TypeFunction {
 			f.Invoke(err.Error())
 		}
@@ -87,7 +88,7 @@ func main() {
 	}
 	setCurrent(a)
 
-	js.Global().Set("__finflow", js.ValueOf(map[string]any{
+	js.Global().Set("__nummo", js.ValueOf(map[string]any{
 		"handle":   js.FuncOf(jsHandle),
 		"exportDb": js.FuncOf(jsExportDb),
 		"importDb": js.FuncOf(jsImportDb),
@@ -288,7 +289,7 @@ func serve(ctx context.Context, in jsRequest, w *streamWriter) {
 	if a == nil {
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(http.StatusServiceUnavailable)
-		_, _ = io.WriteString(w, `{"statusCode":503,"message":"O FinFlow está reiniciando os dados. Tente de novo."}`)
+		_, _ = io.WriteString(w, `{"statusCode":503,"message":"O Nummo está reiniciando os dados. Tente de novo."}`)
 		return
 	}
 	defer a.inflight.Done()
@@ -510,7 +511,7 @@ func importDb(slug string, data []byte) error {
 	}
 	a, err := openApp(ctx)
 	if err != nil {
-		return errors.Join(importErr, fmt.Errorf("reabrir o FinFlow: %w", err))
+		return errors.Join(importErr, fmt.Errorf("reabrir o Nummo: %w", err))
 	}
 	setCurrent(a)
 	if importErr != nil {

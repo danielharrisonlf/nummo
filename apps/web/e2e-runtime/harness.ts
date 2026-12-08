@@ -3,9 +3,9 @@ import * as runtime from "../src/runtime/client";
 
 declare global {
   interface Window {
-    finflowRuntime: typeof runtime;
+    nummoRuntime: typeof runtime;
   }
 }
 
-window.finflowRuntime = runtime;
+window.nummoRuntime = runtime;
 document.getElementById("status")!.textContent = "pronto";

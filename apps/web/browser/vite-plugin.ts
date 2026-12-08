@@ -4,7 +4,7 @@ import { readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { join, relative, resolve, sep } from "node:path";
 import type { Plugin } from "vite";
 
-// Plugins do build do FinFlow (docs/browser-runtime-contract.md §4).
+// Plugins do build do Nummo (docs/browser-runtime-contract.md §4).
 //  - modo navegador (`pnpm build:browser`, base /app/): manifest e service worker próprios do /app/,
 //    sem fontes externas no index.html (o app não faz requisição além dos próprios arquivos);
 //  - modo servidor (`pnpm build:web`): o runtime do navegador (public/runtime) não entra no
@@ -34,7 +34,7 @@ export function serverBuildWithoutRuntime(): Plugin {
   let outDir = "";
   let isBuild = false;
   return {
-    name: "finflow-server-without-runtime",
+    name: "nummo-server-without-runtime",
     enforce: "pre",
     // Só no build do binário: o servidor de dev precisa do cliente real para o harness do runtime
     // (e2e-runtime/), e no dev o worker nunca é iniciado fora do modo navegador.
@@ -60,7 +60,7 @@ export function browserPwa(): Plugin {
   let outDir = "";
   let base = "/app/";
   return {
-    name: "finflow-browser-pwa",
+    name: "nummo-browser-pwa",
     apply: "build",
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir);
@@ -73,7 +73,7 @@ export function browserPwa(): Plugin {
           .replace(/\s*<link\b(?=[^>]*(?:fonts\.googleapis\.com|fonts\.gstatic\.com))[^>]*>/g, "")
           .replace(
             /<meta name="description" content="[^"]*" \/>/,
-            '<meta name="description" content="FinFlow no navegador: contas, cartões, metas e planilhas, com os dados guardados neste navegador." />',
+            '<meta name="description" content="Nummo no navegador: contas, cartões, metas e planilhas, com os dados guardados neste navegador." />',
           )
       );
     },
@@ -112,12 +112,12 @@ export function browserPwa(): Plugin {
       }
       const version = hash.digest("hex").slice(0, 12);
       const sw = template
-        .replace("__FINFLOW_VERSION__", version)
-        .replace("__FINFLOW_BASE__", base)
-        .replace("/* __FINFLOW_PRECACHE__ */ []", JSON.stringify(files));
+        .replace("__NUMMO_VERSION__", version)
+        .replace("__NUMMO_BASE__", base)
+        .replace("/* __NUMMO_PRECACHE__ */ []", JSON.stringify(files));
       await writeFile(join(outDir, "sw.js"), sw);
       console.log(
-        `\nfinflow-browser-pwa: sw.js ${version} · ${files.length} arquivos · ${(bytes / 1024 / 1024).toFixed(1)} MB em cache`,
+        `\nnummo-browser-pwa: sw.js ${version} · ${files.length} arquivos · ${(bytes / 1024 / 1024).toFixed(1)} MB em cache`,
       );
     },
   };

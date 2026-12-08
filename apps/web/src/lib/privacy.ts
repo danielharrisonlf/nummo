@@ -5,6 +5,7 @@ import { cloneElement, isValidElement, type ReactNode, useSyncExternalStore } fr
  * companhia. Estado único por navegador (localStorage), lido de forma síncrona pelos
  * formatadores e observado pelos componentes via `usePrivacy`.
  */
+// Nome interno mantido por compatibilidade (antes FinFlow).
 const STORAGE_KEY = "finflow-privacy";
 export const MASKED_BRL = "R$ •••••";
 

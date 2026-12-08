@@ -1,20 +1,20 @@
 import { expect, type Page, test } from "@playwright/test";
 
 // Runtime do navegador de ponta a ponta, sem a interface: worker + SQLite WASM (opfs-sahpool) + API Go
-// em WebAssembly, chamados por src/runtime/client.ts (exposto como window.finflowRuntime).
+// em WebAssembly, chamados por src/runtime/client.ts (exposto como window.nummoRuntime).
 
 type ApiResult = { status: number; text: string; headers: Record<string, string> };
 
 async function open(page: Page) {
   await page.goto("/runtime-smoke.html");
   await expect(page.locator("#status")).toHaveText("pronto");
-  return page.evaluate(() => window.finflowRuntime.startRuntime());
+  return page.evaluate(() => window.nummoRuntime.startRuntime());
 }
 
 async function api(page: Page, method: string, path: string, body?: unknown): Promise<ApiResult> {
   return page.evaluate(
     async ({ method, path, body }) => {
-      const res = await window.finflowRuntime.runtimeFetch(path, {
+      const res = await window.nummoRuntime.runtimeFetch(path, {
         method,
         headers: body === undefined ? undefined : { "Content-Type": "application/json" },
         // string = JSON já pronto (ex.: inteiros acima de 2^53, que JSON.stringify arredondaria)
@@ -92,7 +92,7 @@ test("seed, lançamento persistente, backup, apagar e restaurar", async ({ page 
 
   // Backup → apagar tudo → restaurar.
   const backup = await page.evaluate(async () => {
-    const blob = await window.finflowRuntime.exportDatabase("pessoal");
+    const blob = await window.nummoRuntime.exportDatabase("pessoal");
     const bytes = new Uint8Array(await blob.arrayBuffer());
     return { size: bytes.byteLength, magic: new TextDecoder().decode(bytes.slice(0, 15)) };
   });
@@ -100,16 +100,16 @@ test("seed, lançamento persistente, backup, apagar e restaurar", async ({ page 
   expect(backup.size).toBeGreaterThan(4096);
 
   await page.evaluate(async () => {
-    const blob = await window.finflowRuntime.exportDatabase("pessoal");
+    const blob = await window.nummoRuntime.exportDatabase("pessoal");
     (window as unknown as { backup: Blob }).backup = blob;
-    await window.finflowRuntime.resetAllData();
+    await window.nummoRuntime.resetAllData();
   });
   expect(await json<Account[]>(page, "GET", "/api/accounts")).toEqual([]);
 
   // Arquivo inválido: recusado, e os dados atuais (vazios) ficam.
   const invalid = await page.evaluate(async () => {
     try {
-      await window.finflowRuntime.importDatabase("pessoal", new Blob(["não é um banco"]));
+      await window.nummoRuntime.importDatabase("pessoal", new Blob(["não é um banco"]));
       return "aceito";
     } catch (error) {
       return (error as Error).message;
@@ -118,7 +118,7 @@ test("seed, lançamento persistente, backup, apagar e restaurar", async ({ page 
   expect(invalid).toContain("SQLite");
 
   await page.evaluate(() =>
-    window.finflowRuntime.importDatabase("pessoal", (window as unknown as { backup: Blob }).backup),
+    window.nummoRuntime.importDatabase("pessoal", (window as unknown as { backup: Blob }).backup),
   );
   const restored = await json<TxPage>(page, "GET", search);
   expect(restored.items.map((t) => t.description)).toContain("Teste de persistência");
@@ -195,7 +195,7 @@ test("upload multipart e resposta em stream (SSE do assistente)", async ({ page 
     const form = new FormData();
     form.append("file", new File([csv], "extrato.csv", { type: "text/csv" }));
     form.append("accountId", accountId);
-    const res = await window.finflowRuntime.runtimeFetch("/api/import/preview", {
+    const res = await window.nummoRuntime.runtimeFetch("/api/import/preview", {
       method: "POST",
       body: form,
     });
@@ -210,7 +210,7 @@ test("upload multipart e resposta em stream (SSE do assistente)", async ({ page 
       .status,
   ).toBe(200);
   const stream = await page.evaluate(async () => {
-    const res = await window.finflowRuntime.runtimeFetch("/api/ai/chat", {
+    const res = await window.nummoRuntime.runtimeFetch("/api/ai/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: [{ role: "user", content: "oi" }] }),
@@ -238,7 +238,7 @@ test("upload multipart e resposta em stream (SSE do assistente)", async ({ page 
   // Abortar pela signal cancela a requisição.
   const aborted = await page.evaluate(async () => {
     const ctrl = new AbortController();
-    const p = window.finflowRuntime.runtimeFetch("/api/health", { signal: ctrl.signal });
+    const p = window.nummoRuntime.runtimeFetch("/api/health", { signal: ctrl.signal });
     ctrl.abort();
     try {
       await p;
@@ -256,7 +256,7 @@ test("segunda aba fica bloqueada e assume com Usar aqui", async ({ page, context
   await page.evaluate(() => {
     const w = window as unknown as { lost: boolean };
     w.lost = false;
-    window.finflowRuntime.onRuntimeLost(() => {
+    window.nummoRuntime.onRuntimeLost(() => {
       w.lost = true;
     });
   });
@@ -267,16 +267,16 @@ test("segunda aba fica bloqueada e assume com Usar aqui", async ({ page, context
   await second.evaluate(() => {
     const w = window as unknown as { blocked: boolean; started: Promise<unknown> };
     w.blocked = false;
-    window.finflowRuntime.onRuntimeBlocked(() => {
+    window.nummoRuntime.onRuntimeBlocked(() => {
       w.blocked = true;
     });
-    w.started = window.finflowRuntime.startRuntime();
+    w.started = window.nummoRuntime.startRuntime();
   });
   await expect
     .poll(() => second.evaluate(() => (window as unknown as { blocked: boolean }).blocked))
     .toBe(true);
 
-  await second.evaluate(() => window.finflowRuntime.takeOver());
+  await second.evaluate(() => window.nummoRuntime.takeOver());
   await second.evaluate(() => (window as unknown as { started: Promise<unknown> }).started);
   await expect
     .poll(() => page.evaluate(() => (window as unknown as { lost: boolean }).lost))

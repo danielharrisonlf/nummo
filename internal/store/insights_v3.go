@@ -4,8 +4,8 @@ import (
 	"context"
 	"database/sql"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
+	"nummo/internal/db"
+	"nummo/internal/domain"
 
 	"github.com/google/uuid"
 )

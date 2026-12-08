@@ -1,6 +1,6 @@
 {
-  "name": "@finflow/web",
-  "version": "0.6.1",
+  "name": "@nummo/web",
+  "version": "0.6.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -15,7 +15,7 @@
     "test:e2e:runtime": "node ../../scripts/build-wasm.mjs && playwright test -c playwright.runtime.config.ts"
   },
   "dependencies": {
-    "@finflow/contracts": "workspace:*",
+    "@nummo/contracts": "workspace:*",
     "@hookform/resolvers": "^6.0.2",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-tabs": "^1.1.13",

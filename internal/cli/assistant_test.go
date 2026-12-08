@@ -13,13 +13,13 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"finflow/internal/cli"
-	"finflow/internal/client"
-	"finflow/internal/db"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/cli"
+	"nummo/internal/client"
+	"nummo/internal/db"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 // testAnthropicKey é uma chave falsa: as requisições vão para o fakeClaudeAporte, nunca para a API real.

@@ -1,29 +1,32 @@
 # Como publicar uma release
 
-Cada release publica seis pacotes com nomes fixos (sem versão no nome) e um `checksums.txt`:
+Cada release publica seis pacotes com nomes fixos (sem versão no nome), as cópias com o nome legado e um `checksums.txt`:
 
 ```text
-finflow-windows-amd64.zip    finflow-windows-arm64.zip
-finflow-darwin-amd64.tar.gz  finflow-darwin-arm64.tar.gz
-finflow-linux-amd64.tar.gz   finflow-linux-arm64.tar.gz
+nummo-windows-amd64.zip    nummo-windows-arm64.zip
+nummo-darwin-amd64.tar.gz  nummo-darwin-arm64.tar.gz
+nummo-linux-amd64.tar.gz   nummo-linux-arm64.tar.gz
+finflow-windows-amd64.zip  ...                         (mesmos bytes, nomes de antes do Nummo)
 checksums.txt
 ```
 
-Por isso `https://github.com/danielharrisonlf/finflow/releases/latest/download/<arquivo>` sempre aponta para a última release estável. A landing, o README e os scripts `scripts/install.sh` / `scripts/install.ps1` dependem desses nomes: não os altere sem atualizar os três.
+As cópias `finflow-<os>-<arch>.*` (o Nummo antes se chamava FinFlow) têm exatamente os mesmos bytes dos `nummo-*` e também entram no `checksums.txt`: links antigos para `.../releases/latest/download/finflow-windows-amd64.zip` continuam baixando a versão atual. A landing, o README e os instaladores usam só os nomes novos.
 
-Cada pacote contém o binário (`finflow` ou `finflow.exe`) e um `LEIA-ME.txt` com como abrir, onde ficam os dados e como parar.
+Por isso `https://github.com/danielharrisonlf/nummo/releases/latest/download/<arquivo>` sempre aponta para a última release estável. A landing, o README e os scripts `scripts/install.sh` / `scripts/install.ps1` dependem desses nomes: não os altere sem atualizar os três.
+
+Cada pacote contém o binário (`nummo` ou `nummo.exe`) e um `LEIA-ME.txt` com como abrir, onde ficam os dados, como parar e o aviso da troca de nome (FinFlow → Nummo, com a migração automática dos dados).
 
 ## Caminho recomendado: tag + workflow
 
-A política de números e o roteiro completo estão na skill [`.claude/skills/finflow-release`](../.claude/skills/finflow-release/SKILL.md) (SemVer com a convenção pré-1.0, a mesma do PC Remote). Resumo:
+A política de números e o roteiro completo estão na skill [`.claude/skills/nummo-release`](../.claude/skills/nummo-release/SKILL.md) (como no PC Remote, toda release sobe o PATCH: 0.6.1 → 0.6.2 → 0.6.3…; MINOR/MAJOR só a pedido explícito, e mudança incompatível sai como PATCH depois de ganhar um plano de compatibilidade). Resumo:
 
-1. Descubra o bump: `node .claude/skills/finflow-release/scripts/suggest-version.mjs --fetch` e revise os arquivos sensíveis que ele apontar.
+1. Descubra a versão: `node .claude/skills/nummo-release/scripts/suggest-version.mjs --fetch` e revise os arquivos sensíveis e os commits incompatíveis que ele apontar.
 2. Commit `chore(release): X.Y.Z` com: `version` nos três `package.json` (raiz, `apps/web`, `packages/contracts`), a seção “Não lançado” do [`CHANGELOG.md`](../CHANGELOG.md) virando `## [X.Y.Z] — AAAA-MM-DD` (com os links no fim), as notas `docs/releases/X.Y.Z.md` e o [`docs/VERSIONS.md`](VERSIONS.md).
 3. PR com CI verde → merge na `main`.
 4. Tag no commit de merge:
 
    ```bash
-   git tag -a vX.Y.Z -m "FinFlow vX.Y.Z"
+   git tag -a vX.Y.Z -m "Nummo vX.Y.Z"
    git push origin vX.Y.Z
    ```
 
@@ -36,10 +39,10 @@ Tags com hífen (`v0.3.0-rc.1`) viram **pre-release** e não entram em `releases
 ```bash
 pnpm install
 pnpm release v0.2.0                       # = node scripts/release.mjs v0.2.0
-gh release create v0.2.0 dist/release/* --title "FinFlow v0.2.0" --generate-notes
+gh release create v0.2.0 dist/release/* --title "Nummo v0.2.0" --generate-notes
 ```
 
-Sem versão explícita, o script usa `FINFLOW_VERSION`, a tag do GitHub Actions ou `git describe --tags --always --dirty`. Com `--skip-web`, reaproveita o web já embutido em `internal/webui/dist` (útil para repetir só a compilação Go).
+Sem versão explícita, o script usa `NUMMO_VERSION`, a tag do GitHub Actions ou `git describe --tags --always --dirty`. Com `--skip-web`, reaproveita o web já embutido em `internal/webui/dist` (útil para repetir só a compilação Go).
 
 ## O que o script faz
 
@@ -54,21 +57,22 @@ Sem versão explícita, o script usa `FINFLOW_VERSION`, a tag do GitHub Actions 
 
 ```bash
 cd dist/release && sha256sum -c checksums.txt
-tar -tzf finflow-linux-amd64.tar.gz          # finflow, LEIA-ME.txt
+tar -tzf nummo-linux-amd64.tar.gz          # nummo, LEIA-ME.txt
+cmp nummo-linux-amd64.tar.gz finflow-linux-amd64.tar.gz   # cópia legada: mesmos bytes
 ```
 
-No Windows, extraia o `.zip`, rode `finflow.exe version` e dê dois cliques em `finflow.exe`: o servidor sobe e o navegador abre em http://localhost:3333.
+No Windows, extraia o `.zip`, rode `nummo.exe version` e dê dois cliques em `nummo.exe`: o servidor sobe e o navegador abre em http://localhost:3333.
 
-Os instaladores aceitam `FINFLOW_DOWNLOAD_URL` para testar contra uma pasta local servida por HTTP:
+Os instaladores aceitam `NUMMO_DOWNLOAD_URL` para testar contra uma pasta local servida por HTTP:
 
 ```bash
 (cd dist/release && python -m http.server 8765) &
-FINFLOW_DOWNLOAD_URL=http://localhost:8765 FINFLOW_INSTALL_DIR=/tmp/ff sh scripts/install.sh
+NUMMO_DOWNLOAD_URL=http://localhost:8765 NUMMO_INSTALL_DIR=/tmp/ff sh scripts/install.sh
 ```
 
 ## Site público (landing + app no navegador)
 
-O site da Vercel (`finflow-landing-umber.vercel.app`) publica a landing em `/` e o FinFlow no navegador em `/app/` ([docs/browser-runtime-contract.md](browser-runtime-contract.md) §5). Ele não depende das releases do GitHub: refaça e publique sempre que o app ou a landing mudarem.
+O site da Vercel (`nummo-app.vercel.app`) publica a landing em `/` e o Nummo no navegador em `/app/` ([docs/browser-runtime-contract.md](browser-runtime-contract.md) §5). Ele não depende das releases do GitHub: refaça e publique sempre que o app ou a landing mudarem.
 
 ```bash
 pnpm install
@@ -91,7 +95,7 @@ Para publicar, a partir do pacote gerado:
 cd apps/web/test-results/vercel-landing
 vercel deploy --prebuilt            # prévia; confira e rode a verificação contra a URL da prévia
 vercel deploy --prebuilt --prod     # produção
-node ../../scripts/verify-public-landing.mjs https://finflow-landing-umber.vercel.app/
+node ../../scripts/verify-public-landing.mjs https://nummo-app.vercel.app/
 ```
 
 Cada build do app gera um `sw.js` com versão nova; quem estiver com o app aberto vê **Nova versão disponível — Recarregar** e os dados (no navegador da pessoa) não são tocados.
@@ -102,14 +106,14 @@ Não há artefato extra a publicar para quem roda a partir do código: `pnpm sta
 
 ```bash
 # clone limpo, como quem chega pelo README (use uma porta e um banco descartáveis)
-git clone https://github.com/danielharrisonlf/finflow /tmp/ff && cd /tmp/ff
-pnpm install && FINFLOW_NO_BROWSER=1 API_PORT=3411 FINFLOW_DB_PATH=/tmp/ff.db pnpm start -- --seed
+git clone https://github.com/danielharrisonlf/nummo /tmp/ff && cd /tmp/ff
+pnpm install && NUMMO_NO_BROWSER=1 API_PORT=3411 NUMMO_DB_PATH=/tmp/ff.db pnpm start -- --seed
 curl -s http://127.0.0.1:3411/api/system/info
 
 # imagem e compose (o job `docker` do CI faz o mesmo build e um smoke test, sem push)
-docker build --build-arg FINFLOW_VERSION=v0.5.0 -t finflow:local .
-FINFLOW_PORT=3412 docker compose -p finflow-check up -d app && docker compose -p finflow-check ps
-docker compose -p finflow-check down -v
+docker build --build-arg NUMMO_VERSION=v0.5.0 -t nummo:local .
+NUMMO_PORT=3412 docker compose -p nummo-check up -d app && docker compose -p nummo-check ps
+docker compose -p nummo-check down -v
 docker compose --profile postgres --profile test config -q   # valida os profiles opcionais
 ```
 
@@ -117,5 +121,5 @@ A imagem não é publicada em registry; quem usa Docker constrói a partir do re
 
 ## Avisos para quem baixa
 
-- Os binários não são assinados. O Windows SmartScreen pede **Mais informações → Executar assim mesmo**; no macOS, `xattr -d com.apple.quarantine finflow` libera o binário (o `install.sh` já faz isso).
+- Os binários não são assinados. O Windows SmartScreen pede **Mais informações → Executar assim mesmo**; no macOS, `xattr -d com.apple.quarantine nummo` libera o binário (o `install.sh` já faz isso).
 - O repositório precisa ser público para que os links `releases/latest/download` e `raw.githubusercontent.com` funcionem sem autenticação.

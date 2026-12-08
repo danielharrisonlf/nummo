@@ -11,15 +11,15 @@ import (
 	"sync"
 	"time"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/service"
-	"finflow/internal/store"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/service"
+	"nummo/internal/store"
 )
 
 // Mensagens de quando o banco atual não permite espaços adicionais.
 const (
-	UnsupportedPostgres = "Espaços adicionais não estão disponíveis com PostgreSQL (DATABASE_URL): o FinFlow só cria espaços como bancos SQLite locais. Use o SQLite (FINFLOW_DB_PATH) para ter espaços Casa e Empresa."
+	UnsupportedPostgres = "Espaços adicionais não estão disponíveis com PostgreSQL (DATABASE_URL): o Nummo só cria espaços como bancos SQLite locais. Use o SQLite (NUMMO_DB_PATH) para ter espaços Casa e Empresa."
 	UnsupportedMemory   = "Espaços adicionais não estão disponíveis com o banco em memória."
 )
 

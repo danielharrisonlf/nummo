@@ -13,6 +13,8 @@
 **/coverage
 apps/web/public/runtime
 internal/webui/dist
+nummo
+nummo.exe
 finflow
 finflow.exe
 *.db

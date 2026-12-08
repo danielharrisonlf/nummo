@@ -7,7 +7,7 @@ import { LoadingRows } from "./ui/empty";
 import { QrCode } from "./ui/qr-code";
 
 const MCP_STDIO_SNIPPET = JSON.stringify(
-  { mcpServers: { finflow: { command: "/caminho/para/finflow", args: ["mcp"] } } },
+  { mcpServers: { nummo: { command: "/caminho/para/nummo", args: ["mcp"] } } },
   null,
   2,
 );
@@ -108,8 +108,8 @@ export function ApiAiSection() {
         </h2>
         <p className="mt-1 text-sm text-app-muted">
           {isBrowserRuntime
-            ? "Versão do FinFlow e onde ficam os seus dados."
-            : "Use seus dados em assistentes compatíveis com MCP, acesse a API pessoal e abra o FinFlow no celular pela rede local."}
+            ? "Versão do Nummo e onde ficam os seus dados."
+            : "Use seus dados em assistentes compatíveis com MCP, acesse a API pessoal e abra o Nummo no celular pela rede local."}
         </p>
       </div>
 
@@ -118,8 +118,8 @@ export function ApiAiSection() {
           <LoadingRows rows={3} />
         ) : !info ? (
           <p className="rounded-(--radius-control) border border-app-border bg-app-background/60 px-3.5 py-2.5 text-sm text-app-muted">
-            Informações do sistema indisponíveis no momento. Atualize o FinFlow ou tente de novo
-            mais tarde.
+            Informações do sistema indisponíveis no momento. Atualize o Nummo ou tente de novo mais
+            tarde.
           </p>
         ) : (
           <dl className="flex flex-col gap-2" data-testid="system-info">
@@ -154,7 +154,7 @@ export function ApiAiSection() {
               <SubHeading icon={Plug}>MCP no computador (stdio)</SubHeading>
               <p className="text-xs text-app-muted">
                 Adicione ao arquivo de configuração do seu assistente compatível com MCP, trocando o
-                caminho pelo local do executável do FinFlow.
+                caminho pelo local do executável do Nummo.
               </p>
               <Snippet code={MCP_STDIO_SNIPPET} copyLabel="Copiar configuração MCP stdio" />
             </section>
@@ -195,9 +195,9 @@ export function ApiAiSection() {
               ) : (
                 <p className="text-sm text-app-muted">
                   Modo rede local desligado. Para abrir no celular, inicie com{" "}
-                  <code className="text-xs text-app-text">finflow serve --lan</code> (ou{" "}
-                  <code className="text-xs text-app-text">FINFLOW_LAN=1</code>). Por segurança, é
-                  preciso definir uma senha (<code className="text-xs">FINFLOW_PASSWORD</code>).
+                  <code className="text-xs text-app-text">nummo serve --lan</code> (ou{" "}
+                  <code className="text-xs text-app-text">NUMMO_LAN=1</code>). Por segurança, é
+                  preciso definir uma senha (<code className="text-xs">NUMMO_PASSWORD</code>).
                 </p>
               )}
             </section>

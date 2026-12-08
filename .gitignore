@@ -6,11 +6,14 @@ dist/
 build/
 # build do app no navegador (pnpm build:browser → pacote público em /app/)
 apps/web/dist-browser/
-# runtime do navegador gerado por `pnpm build:wasm` (finflow.wasm, wasm_exec.js, runtime.json)
+# runtime do navegador gerado por `pnpm build:wasm` (nummo.wasm, wasm_exec.js, runtime.json)
 apps/web/public/runtime/
 .turbo/
 *.tsbuildinfo
-# binário na raiz (ancorado para não ignorar cmd/finflow/)
+# binário na raiz (ancorado para não ignorar cmd/nummo/)
+/nummo
+/nummo.exe
+# binários com o nome legado (antes FinFlow), de builds anteriores
 /finflow
 /finflow.exe
 # web embutido: só o placeholder é versionado (go:embed exige ao menos um arquivo)

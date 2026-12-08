@@ -1,6 +1,6 @@
-# FinFlow local de ponta a ponta — rodar a partir do código e assistente opcional
+# Nummo local de ponta a ponta — rodar a partir do código e assistente opcional
 
-O FinFlow é **open source e local**: baixar o executável ou clonar o repositório e rodar no próprio computador,
+O Nummo é **open source e local**: baixar o executável ou clonar o repositório e rodar no próprio computador,
 com **banco próprio** (SQLite local). A versão no navegador continua como forma de experimentar.
 
 > **Nota (v0.6.0): provedores locais removidos.** A v0.5.0 permitia rodar o assistente em modelos locais (Ollama
@@ -16,7 +16,7 @@ com **banco próprio** (SQLite local). A versão no navegador continua como form
   `ant auth login`) ou uma chave salva em Configurações (`settings.anthropicApiKey`, nunca devolvida pela API).
   O ambiente tem precedência sobre a chave salva.
 - As perguntas e os dados consultados para respondê-las vão para a API da Anthropic; o uso é cobrado pela
-  Anthropic na conta do usuário. Todo o resto do FinFlow funciona sem chave.
+  Anthropic na conta do usuário. Todo o resto do Nummo funciona sem chave.
 - Escritas nunca acontecem pelo modelo: as ferramentas de escrita só geram propostas que o usuário confirma.
 
 ## 2. API
@@ -40,16 +40,16 @@ Sem chave, `/api/ai/chat` e `/api/ai/receipt` respondem **412** com a mensagem e
 - **Configurações → Assistente (IA)**: o único lugar para ativar. Explicação curta, campo da chave (senha) +
   Salvar, "Remover chave", status ("Ativo" / "Desativado"), aviso quando a chave vem do ambiente (não dá para
   remover pela interface) e link para criar a chave em console.anthropic.com.
-- **CLI**: `finflow perguntar "…"` usa o mesmo agente; sem chave, avisa em pt-BR que o assistente está desativado
+- **CLI**: `nummo perguntar "…"` usa o mesmo agente; sem chave, avisa em pt-BR que o assistente está desativado
   e como ativar (código de saída diferente de 0). Propostas só são gravadas com `--confirmar` ou s/N.
 - O "Posso comprar?" (Projeção e Desejos) e as calculadoras não usam IA e funcionam sempre.
 
 ## 4. Rodar a partir do código
 
-- `git clone … && cd finflow && pnpm install && pnpm start` → compila o web, embute no binário, compila o Go e abre
-  o FinFlow (modo duplo clique). `pnpm start -- --seed` com dados de exemplo. Requisitos verificados com mensagens
+- `git clone … && cd nummo && pnpm install && pnpm start` → compila o web, embute no binário, compila o Go e abre
+  o Nummo (modo duplo clique). `pnpm start -- --seed` com dados de exemplo. Requisitos verificados com mensagens
   claras: Go ≥ 1.26, Node ≥ 22.12, pnpm (via Corepack).
-- **Docker** (sem Go/Node na máquina): `docker compose up -d` sobe o FinFlow em `http://localhost:3333` com o banco
+- **Docker** (sem Go/Node na máquina): `docker compose up -d` sobe o Nummo em `http://localhost:3333` com o banco
   num volume; para o assistente, passe `ANTHROPIC_API_KEY` no ambiente (ou salve a chave em Configurações).
   `Dockerfile` multi-stage (Node → Go → imagem mínima, usuário não-root, `CGO_ENABLED=0`), healthcheck em
   `/api/health`, porta e dados configuráveis. O Postgres continua opcional.

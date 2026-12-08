@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 
 	"github.com/spf13/cobra"
 )

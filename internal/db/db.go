@@ -14,7 +14,7 @@ import (
 // distinção de maiúsculas/minúsculas com suporte a Unicode (LOWER/LIKE nativos
 // do SQLite só tratam ASCII). Os drivers ficam em arquivos com build tags:
 // open_native.go (modernc + pgx) e sqlitejs.go (navegador, js/wasm).
-const FoldFunc = "finflow_fold"
+const FoldFunc = "nummo_fold"
 
 type Dialect string
 

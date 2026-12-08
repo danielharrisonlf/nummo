@@ -13,10 +13,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 // Casos portados de parser.test.ts, telegram.service.test.ts e auth.service.test.ts,
@@ -28,7 +28,7 @@ func TestParseTelegramMessageCases(t *testing.T) {
 		want ParsedTelegramMessage
 	}{
 		{"/saldo", ParsedTelegramMessage{Kind: "balance"}},
-		{"/saldo@finflow_bot", ParsedTelegramMessage{Kind: "balance"}},
+		{"/saldo@nummo_bot", ParsedTelegramMessage{Kind: "balance"}},
 		{"/resumo", ParsedTelegramMessage{Kind: "summary"}},
 		{"/extrato", ParsedTelegramMessage{Kind: "statement"}},
 		{"/ajuda", ParsedTelegramMessage{Kind: "help"}},
@@ -74,12 +74,12 @@ func TestAppErrorIncludesIssues(t *testing.T) {
 func TestAuthServiceCases(t *testing.T) {
 	isoMillis := regexp.MustCompile(`^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$`)
 	clearEnv := func(t *testing.T) {
-		t.Setenv("FINFLOW_PASSWORD", "")
-		t.Setenv("FINFLOW_AUTH_SECRET", "")
-		t.Setenv("FINFLOW_API_TOKEN", "")
+		t.Setenv("NUMMO_PASSWORD", "")
+		t.Setenv("NUMMO_AUTH_SECRET", "")
+		t.Setenv("NUMMO_API_TOKEN", "")
 	}
 
-	t.Run("modo aberto sem FINFLOW_PASSWORD", func(t *testing.T) {
+	t.Run("modo aberto sem NUMMO_PASSWORD", func(t *testing.T) {
 		clearEnv(t)
 		auth := NewAuthService()
 		if got := auth.Status(""); got != (domain.AuthStatus{Required: false, Authenticated: true}) {
@@ -97,7 +97,7 @@ func TestAuthServiceCases(t *testing.T) {
 
 	t.Run("senha exigida emite token assinado", func(t *testing.T) {
 		clearEnv(t)
-		t.Setenv("FINFLOW_PASSWORD", "segredo-forte")
+		t.Setenv("NUMMO_PASSWORD", "segredo-forte")
 		auth := NewAuthService()
 		if got := auth.Status(""); got != (domain.AuthStatus{Required: true, Authenticated: false}) {
 			t.Fatalf("Status sem token = %+v", got)
@@ -130,8 +130,8 @@ func TestAuthServiceCases(t *testing.T) {
 
 	t.Run("rejeita token adulterado, expirado ou malformado", func(t *testing.T) {
 		clearEnv(t)
-		t.Setenv("FINFLOW_PASSWORD", "minha-senha")
-		t.Setenv("FINFLOW_API_TOKEN", "token-cli-mcp")
+		t.Setenv("NUMMO_PASSWORD", "minha-senha")
+		t.Setenv("NUMMO_API_TOKEN", "token-cli-mcp")
 		auth := NewAuthService()
 		res, err := auth.Login("minha-senha")
 		if err != nil {

@@ -3,7 +3,7 @@ import { type RuntimeInfo, requestPersistentStorage } from "../runtime/client";
 import { showToast } from "./toast";
 
 /**
- * Estado do FinFlow no navegador (docs/browser-runtime-contract.md §4), compartilhado entre a tela
+ * Estado do Nummo no navegador (docs/browser-runtime-contract.md §4), compartilhado entre a tela
  * de abertura (RuntimeGate) e Configurações → "Dados neste navegador". Só faz sentido no modo
  * navegador; no modo servidor nada aqui é chamado.
  */
@@ -30,6 +30,7 @@ export function useRuntimeInfo(): RuntimeInfo | null {
   );
 }
 
+// Chaves do localStorage: nome interno mantido por compatibilidade (antes FinFlow).
 const ONBOARDED_KEY = "finflow_browser_onboarded";
 const PERSIST_ASKED_KEY = "finflow_browser_persist_asked";
 
@@ -97,5 +98,5 @@ export function askPersistentStorageOnce(): void {
   void askPersistentStorage();
 }
 
-/** O FinFlow no navegador, publicado junto com a landing (docs/browser-runtime-contract.md §5). */
-export const HOSTED_APP_URL = "https://finflow-landing-umber.vercel.app/app/";
+/** O Nummo no navegador, publicado junto com a landing (docs/browser-runtime-contract.md §5). */
+export const HOSTED_APP_URL = "https://nummo-app.vercel.app/app/";

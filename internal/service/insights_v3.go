@@ -8,8 +8,8 @@ import (
 	"regexp"
 	"strings"
 
-	"finflow/internal/domain"
-	"finflow/internal/store"
+	"nummo/internal/domain"
+	"nummo/internal/store"
 )
 
 // ───────────────────────── Settings auxiliares (chaves do v3) ─────────────────────────
@@ -193,7 +193,7 @@ func (s *Services) Subscriptions(ctx context.Context) (domain.SubscriptionsView,
 
 // TrackSubscription cria uma conta fixa (EXPENSE, isSubscription) a partir da assinatura detectada:
 // dia do último lançamento, a partir do dia seguinte a ele. Cadências semanal e anual viram o valor
-// mensal equivalente (a recorrência do FinFlow é mensal).
+// mensal equivalente (a recorrência do Nummo é mensal).
 func (s *Services) TrackSubscription(ctx context.Context, key string) (domain.Recurring, error) {
 	if !validSubscriptionKey(key) {
 		return domain.Recurring{}, BadRequest("chave de assinatura inválida")

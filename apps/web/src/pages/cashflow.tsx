@@ -1,4 +1,4 @@
-import type { CashflowBasis, CashflowMonth, CashflowWhere } from "@finflow/contracts";
+import type { CashflowBasis, CashflowMonth, CashflowWhere } from "@nummo/contracts";
 import { ArrowDownUp, ChartPie, Info } from "lucide-react";
 import { useState } from "react";
 import { Card, CardHeader } from "../components/ui/card";

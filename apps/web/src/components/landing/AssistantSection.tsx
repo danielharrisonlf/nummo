@@ -144,7 +144,7 @@ export function AssistantSection() {
             <Sparkles size={16} aria-hidden="true" />
             Assistente
           </span>
-          <h2>Pergunte ao FinFlow.</h2>
+          <h2>Pergunte ao Nummo.</h2>
           <p>
             Antes de uma compra, pergunte em português. O assistente consulta seu saldo projetado,
             seus limites e compromissos e responde com números, não com palpites.
@@ -177,7 +177,7 @@ export function AssistantSection() {
               <Sparkles size={17} aria-hidden="true" />
             </span>
             <div>
-              <strong>Pergunte ao FinFlow</strong>
+              <strong>Pergunte ao Nummo</strong>
               <small>dados fictícios</small>
             </div>
             <span className="ff-assistant-badge">Exemplo</span>

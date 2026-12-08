@@ -6,7 +6,7 @@ import (
 	"net/url"
 	"strconv"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // InsightsV3Backend reúne tags, assinaturas detectadas, alertas, "posso comprar?" e fluxo de caixa (v3 §1–§8).

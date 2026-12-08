@@ -1,5 +1,5 @@
 // Package ai implementa o Assistente (§15 do contrato v3): chat com ferramentas de leitura sobre os
-// dados do FinFlow e leitura de comprovantes, usando a API do Claude com a chave do próprio usuário.
+// dados do Nummo e leitura de comprovantes, usando a API do Claude com a chave do próprio usuário.
 // Sem chave o recurso fica desativado (docs/local-agent-contract.md). O loop de ferramentas roda no
 // binário (Messages API); escritas nunca acontecem pelo modelo — as ferramentas de escrita só geram
 // propostas que o usuário confirma na interface.
@@ -18,8 +18,8 @@ import (
 	anthropicconfig "github.com/anthropics/anthropic-sdk-go/v2/config"
 	"github.com/anthropics/anthropic-sdk-go/v2/option"
 
-	"finflow/internal/domain"
-	"finflow/internal/service"
+	"nummo/internal/domain"
+	"nummo/internal/service"
 )
 
 // Model é o modelo usado pelo Assistente (decisão de produto do contrato v3 §15).
@@ -214,7 +214,7 @@ func (s *Service) client(ctx context.Context) (anthropic.Client, error) {
 }
 
 // upstreamError traduz erros da API do Claude para mensagens em pt-BR. Nunca devolve 401 (o frontend
-// trataria como sessão expirada do próprio FinFlow).
+// trataria como sessão expirada do próprio Nummo).
 func upstreamError(err error) error {
 	if err == nil {
 		return nil

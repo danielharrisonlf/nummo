@@ -1,5 +1,5 @@
 @font-face {
-  font-family: FinFlowGeist;
+  font-family: NummoGeist;
   src: url("/fonts/geist-latin.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
@@ -7,9 +7,9 @@
 }
 /* Mobile first. Controls: 10px; panels: 20px; feature surfaces: 24px.
    Green is the brand and income; rose is expense; amber calls for attention. */
-.finflow-landing {
+.nummo-landing {
   --ff-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  font-family: FinFlowGeist, system-ui, -apple-system, sans-serif;
+  font-family: NummoGeist, system-ui, -apple-system, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   font-variant-numeric: tabular-nums;
@@ -17,79 +17,79 @@
   background: var(--ff-bg);
   -webkit-font-smoothing: antialiased;
 }
-.finflow-landing *,
-.finflow-landing *::before,
-.finflow-landing *::after {
+.nummo-landing *,
+.nummo-landing *::before,
+.nummo-landing *::after {
   box-sizing: border-box;
 }
-.finflow-landing :where(h1, h2, h3, h4, p, ul, ol, fieldset) {
+.nummo-landing :where(h1, h2, h3, h4, p, ul, ol, fieldset) {
   margin: 0;
 }
-.finflow-landing :where(h1, h2, h3) {
+.nummo-landing :where(h1, h2, h3) {
   text-wrap: balance;
   font-weight: 550;
 }
-.finflow-landing h2 {
+.nummo-landing h2 {
   font-size: clamp(30px, 3.5vw, 48px);
   line-height: 1.15;
   letter-spacing: -0.045em;
 }
-.finflow-landing h3 {
+.nummo-landing h3 {
   font-size: 25px;
   line-height: 1.25;
   letter-spacing: -0.035em;
 }
-.finflow-landing p {
+.nummo-landing p {
   color: var(--ff-muted);
   line-height: 1.75;
   text-wrap: pretty;
 }
-.finflow-landing a {
+.nummo-landing a {
   color: inherit;
   text-decoration: none;
 }
-.finflow-landing :where(button, select, input) {
+.nummo-landing :where(button, select, input) {
   font: inherit;
 }
-.finflow-landing button {
+.nummo-landing button {
   cursor: pointer;
   border: 0;
   background: transparent;
   color: inherit;
 }
-.finflow-landing :where(button, a, summary, select, input) {
+.nummo-landing :where(button, a, summary, select, input) {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-.finflow-landing :where(button, a, summary) {
+.nummo-landing :where(button, a, summary) {
   transition:
     color 0.2s,
     background-color 0.2s,
     border-color 0.2s,
     transform 0.2s var(--ff-ease);
 }
-.finflow-landing :where(a, button, input, select, summary):focus-visible {
+.nummo-landing :where(a, button, input, select, summary):focus-visible {
   outline: 2px solid var(--ff-accent);
   outline-offset: 4px;
 }
-.finflow-landing button:active,
-.finflow-landing .ff-button:active {
+.nummo-landing button:active,
+.nummo-landing .ff-button:active {
   transform: translateY(1px);
 }
-.finflow-landing svg {
+.nummo-landing svg {
   flex-shrink: 0;
 }
-.finflow-landing [id] {
+.nummo-landing [id] {
   scroll-margin-top: 94px;
 }
-.finflow-landing .ff-container {
+.nummo-landing .ff-container {
   width: min(1200px, calc(100% - 36px));
   margin-inline: auto;
 }
-.finflow-landing .ff-section {
+.nummo-landing .ff-section {
   padding-block: 64px;
 }
-.finflow-landing .ff-eyebrow {
+.nummo-landing .ff-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -98,26 +98,26 @@
   color: var(--ff-accent);
   letter-spacing: 0.02em;
 }
-.finflow-landing .ff-eyebrow > span:first-child,
-.finflow-landing .ff-launch-status > span {
+.nummo-landing .ff-eyebrow > span:first-child,
+.nummo-landing .ff-launch-status > span {
   width: 7px;
   height: 7px;
   background: currentColor;
   border-radius: 50%;
   flex-shrink: 0;
 }
-.finflow-landing .ff-section-head {
+.nummo-landing .ff-section-head {
   max-width: 690px;
   margin-bottom: 30px;
 }
-.finflow-landing .ff-section-head h2 {
+.nummo-landing .ff-section-head h2 {
   margin-top: 15px;
 }
-.finflow-landing .ff-section-head p {
+.nummo-landing .ff-section-head p {
   margin-top: 20px;
   max-width: 560px;
 }
-.finflow-landing .ff-button {
+.nummo-landing .ff-button {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -131,12 +131,12 @@
   font-weight: 550;
   white-space: nowrap;
 }
-.finflow-landing .ff-button:hover {
+.nummo-landing .ff-button:hover {
   background: var(--ff-accent-hover);
   transform: translateY(-2px);
 }
-.finflow-landing .ff-secondary-link,
-.finflow-landing .ff-text-link {
+.nummo-landing .ff-secondary-link,
+.nummo-landing .ff-text-link {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -146,60 +146,60 @@
   font-weight: 550;
   color: var(--ff-accent);
 }
-.finflow-landing .ff-secondary-link:hover,
-.finflow-landing .ff-text-link:hover {
+.nummo-landing .ff-secondary-link:hover,
+.nummo-landing .ff-text-link:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
-.finflow-landing .ff-section-head .ff-text-link {
+.nummo-landing .ff-section-head .ff-text-link {
   margin-top: 10px;
 }
-.finflow-landing .ff-fineprint {
+.nummo-landing .ff-fineprint {
   font-size: 12px;
   line-height: 1.7;
   color: var(--ff-subtle);
 }
-.finflow-landing .ff-income {
+.nummo-landing .ff-income {
   color: var(--ff-income);
 }
-.finflow-landing .ff-expense {
+.nummo-landing .ff-expense {
   color: var(--ff-expense);
 }
-.finflow-landing .ff-warning {
+.nummo-landing .ff-warning {
   color: var(--ff-warning);
 }
-.finflow-landing .ff-danger {
+.nummo-landing .ff-danger {
   color: var(--ff-danger);
 }
-.finflow-landing .ff-income-bg {
+.nummo-landing .ff-income-bg {
   background: var(--ff-income);
 }
-.finflow-landing .ff-warning-bg {
+.nummo-landing .ff-warning-bg {
   background: var(--ff-warning);
 }
-.finflow-landing .ff-danger-bg {
+.nummo-landing .ff-danger-bg {
   background: var(--ff-danger);
 }
-.finflow-landing .ff-progress {
+.nummo-landing .ff-progress {
   height: 6px;
   border-radius: 9px;
   overflow: hidden;
   background: var(--ff-raised);
 }
-.finflow-landing .ff-progress > span {
+.nummo-landing .ff-progress > span {
   height: 100%;
   display: block;
   background: var(--ff-accent);
   border-radius: inherit;
   transition: width 0.25s;
 }
-.finflow-landing .ff-progress > .ff-warning-bg {
+.nummo-landing .ff-progress > .ff-warning-bg {
   background: var(--ff-warning);
 }
-.finflow-landing .ff-progress > .ff-danger-bg {
+.nummo-landing .ff-progress > .ff-danger-bg {
   background: var(--ff-danger);
 }
-.finflow-landing .ff-feature-icon {
+.nummo-landing .ff-feature-icon {
   width: 42px;
   height: 42px;
   border-radius: 12px;
@@ -208,7 +208,7 @@
   display: inline-grid;
   place-items: center;
 }
-.finflow-landing .sr-only {
+.nummo-landing .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -216,7 +216,7 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.finflow-landing .ff-skip-link {
+.nummo-landing .ff-skip-link {
   position: fixed;
   top: 8px;
   left: 12px;
@@ -227,26 +227,26 @@
   z-index: 70;
   border-radius: 10px;
 }
-.finflow-landing .ff-skip-link:focus {
+.nummo-landing .ff-skip-link:focus {
   transform: none;
 }
 
 /* Navigation keeps the existing account route and theme preferences. */
-.finflow-landing .ff-header {
+.nummo-landing .ff-header {
   position: sticky;
   top: 0;
   z-index: 50;
   background: var(--ff-bg);
   border-bottom: 1px solid var(--ff-border);
 }
-.finflow-landing .ff-navbar {
+.nummo-landing .ff-navbar {
   min-height: 72px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
 }
-.finflow-landing .ff-brand {
+.nummo-landing .ff-brand {
   display: inline-flex;
   align-items: center;
   font-size: 25px;
@@ -255,7 +255,7 @@
   min-height: 44px;
   white-space: nowrap;
 }
-.finflow-landing .ff-brand > span:first-child {
+.nummo-landing .ff-brand > span:first-child {
   display: grid;
   place-items: center;
   width: 31px;
@@ -265,30 +265,30 @@
   color: var(--ff-accent-text);
   margin-right: 8px;
 }
-.finflow-landing .ff-brand-dot {
+.nummo-landing .ff-brand-dot {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-nav-links {
+.nummo-landing .ff-nav-links {
   display: none;
   align-items: center;
   gap: 27px;
   color: var(--ff-muted);
   font-size: 13px;
 }
-.finflow-landing .ff-nav-links a {
+.nummo-landing .ff-nav-links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
-.finflow-landing .ff-nav-links a:hover {
+.nummo-landing .ff-nav-links a:hover {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-nav-actions {
+.nummo-landing .ff-nav-actions {
   display: flex;
   align-items: center;
   gap: 4px;
 }
-.finflow-landing .ff-account-link {
+.nummo-landing .ff-account-link {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -297,13 +297,13 @@
   font-size: 13px;
   font-weight: 550;
 }
-.finflow-landing .ff-account-link:hover {
+.nummo-landing .ff-account-link:hover {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-nav-actions > .ff-account-link {
+.nummo-landing .ff-nav-actions > .ff-account-link {
   display: none;
 }
-.finflow-landing .ff-mobile-backdrop {
+.nummo-landing .ff-mobile-backdrop {
   position: fixed;
   inset: 73px 0 0;
   z-index: 49;
@@ -312,7 +312,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.finflow-landing .ff-mobile-nav {
+.nummo-landing .ff-mobile-nav {
   max-width: 650px;
   margin-inline: auto;
   background: var(--ff-surface);
@@ -321,11 +321,11 @@
   padding: 12px 22px 24px;
   box-shadow: var(--ff-shadow);
 }
-.finflow-landing .ff-mobile-nav-links {
+.nummo-landing .ff-mobile-nav-links {
   display: flex;
   flex-direction: column;
 }
-.finflow-landing .ff-mobile-nav-links a {
+.nummo-landing .ff-mobile-nav-links a {
   min-height: 58px;
   display: flex;
   align-items: center;
@@ -333,35 +333,35 @@
   border-bottom: 1px solid var(--ff-border);
   font-size: 15px;
 }
-.finflow-landing .ff-mobile-nav-footer {
+.nummo-landing .ff-mobile-nav-footer {
   display: grid;
   gap: 18px;
   margin-top: 18px;
 }
-.finflow-landing .ff-mobile-theme-row {
+.nummo-landing .ff-mobile-theme-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   color: var(--ff-muted);
   font-size: 14px;
 }
-.finflow-landing .ff-mobile-nav .ff-account-link {
+.nummo-landing .ff-mobile-nav .ff-account-link {
   border-radius: 10px;
   padding: 12px;
   background: var(--ff-tint);
   color: var(--ff-accent);
 }
 /* The hero presents one compact product surface; extra controls open on request. */
-.finflow-landing .ff-hero {
+.nummo-landing .ff-hero {
   display: grid;
   gap: 32px;
   padding-block: 38px 48px;
   align-items: center;
 }
-.finflow-landing .ff-hero-copy {
+.nummo-landing .ff-hero-copy {
   min-width: 0;
 }
-.finflow-landing .ff-hero h1 {
+.nummo-landing .ff-hero h1 {
   margin-top: 20px;
   font-size: clamp(36px, 6vw, 52px);
   line-height: 1.12;
@@ -369,51 +369,51 @@
   font-weight: 500;
   max-width: 600px;
 }
-.finflow-landing .ff-hero-emphasis {
+.nummo-landing .ff-hero-emphasis {
   color: var(--ff-accent);
   display: block;
 }
-.finflow-landing .ff-hero-copy > p {
+.nummo-landing .ff-hero-copy > p {
   margin-top: 22px;
   max-width: 440px;
   font-size: 16px;
   line-height: 1.75;
 }
-.finflow-landing .ff-hero-actions {
+.nummo-landing .ff-hero-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px 16px;
   margin-top: 26px;
 }
-.finflow-landing .ff-hero-actions .ff-button {
+.nummo-landing .ff-hero-actions .ff-button {
   padding-inline: 18px;
   gap: 14px;
 }
 /* Terceira opção, mais discreta que o botão e o link do código. */
-.finflow-landing .ff-try-link {
+.nummo-landing .ff-try-link {
   color: var(--ff-text);
   font-weight: 500;
   text-decoration: underline;
   text-decoration-color: var(--ff-border);
   text-underline-offset: 5px;
 }
-.finflow-landing .ff-try-link:hover {
+.nummo-landing .ff-try-link:hover {
   text-decoration-color: currentColor;
 }
-.finflow-landing .ff-try-link > svg {
+.nummo-landing .ff-try-link > svg {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-hero-actions .ff-try-link {
+.nummo-landing .ff-hero-actions .ff-try-link {
   font-size: 13px;
 }
-.finflow-landing .ff-final-actions {
+.nummo-landing .ff-final-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px 20px;
 }
-.finflow-landing .ff-hero-proof {
+.nummo-landing .ff-hero-proof {
   display: flex;
   flex-wrap: wrap;
   list-style: none;
@@ -423,18 +423,18 @@
   color: var(--ff-muted);
   font-size: 12px;
 }
-.finflow-landing .ff-hero-proof li {
+.nummo-landing .ff-hero-proof li {
   display: flex;
   align-items: center;
   gap: 6px;
 }
-.finflow-landing .ff-hero-proof svg {
+.nummo-landing .ff-hero-proof svg {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-hero-preview {
+.nummo-landing .ff-hero-preview {
   min-width: 0;
 }
-.finflow-landing .ff-preview-note {
+.nummo-landing .ff-preview-note {
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -444,20 +444,20 @@
   margin: 14px 4px 0;
   text-align: center;
 }
-.finflow-landing .ff-preview-note svg {
+.nummo-landing .ff-preview-note svg {
   margin-top: 2px;
 }
-.finflow-landing .dashboard-bezel {
+.nummo-landing .dashboard-bezel {
   min-width: 0;
 }
-.finflow-landing .dashboard {
+.nummo-landing .dashboard {
   background: var(--ff-surface);
   border: 1px solid var(--ff-border);
   border-radius: 20px;
   padding: 20px 18px;
   box-shadow: var(--ff-shadow);
 }
-.finflow-landing .app-topbar {
+.nummo-landing .app-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -465,16 +465,16 @@
   padding-bottom: 12px;
   border-bottom: 1px solid var(--ff-border);
 }
-.finflow-landing .app-title h2 {
+.nummo-landing .app-title h2 {
   font-size: 17px;
   letter-spacing: -0.025em;
 }
-.finflow-landing .period-select {
+.nummo-landing .period-select {
   position: relative;
   display: flex;
   align-items: center;
 }
-.finflow-landing .period-select select {
+.nummo-landing .period-select select {
   appearance: none;
   border: 1px solid var(--ff-border);
   border-radius: 8px;
@@ -485,25 +485,25 @@
   font-size: 12px;
   cursor: pointer;
 }
-.finflow-landing .period-select > svg {
+.nummo-landing .period-select > svg {
   position: absolute;
   right: 9px;
   pointer-events: none;
 }
-.finflow-landing .app-summary {
+.nummo-landing .app-summary {
   margin-top: 16px;
 }
-.finflow-landing .balance {
+.nummo-landing .balance {
   padding: 0;
 }
-.finflow-landing .app-label {
+.nummo-landing .app-label {
   display: flex;
   align-items: center;
   gap: 5px;
   font-size: 12px;
   color: var(--ff-muted);
 }
-.finflow-landing .balance > strong {
+.nummo-landing .balance > strong {
   display: block;
   font-size: clamp(28px, 5vw, 36px);
   line-height: 1.3;
@@ -511,17 +511,17 @@
   margin-top: 5px;
   font-weight: 550;
 }
-.finflow-landing .flows {
+.nummo-landing .flows {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   padding-block: 16px;
 }
-.finflow-landing .flows > :where(div + div) {
+.nummo-landing .flows > :where(div + div) {
   padding-left: 16px;
   border-left: 1px solid var(--ff-border);
 }
-.finflow-landing .flows strong {
+.nummo-landing .flows strong {
   display: block;
   font-size: 18px;
   font-weight: 500;
@@ -529,34 +529,34 @@
   margin-top: 5px;
   white-space: nowrap;
 }
-.finflow-landing .panel-heading {
+.nummo-landing .panel-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
-.finflow-landing .panel-heading h3 {
+.nummo-landing .panel-heading h3 {
   font-size: 13px;
   letter-spacing: -0.01em;
   font-weight: 500;
 }
-.finflow-landing .panel-heading > span {
+.nummo-landing .panel-heading > span {
   color: var(--ff-subtle);
   font-size: 11px;
 }
-.finflow-landing .cashflow {
+.nummo-landing .cashflow {
   border-top: 1px solid var(--ff-border);
   padding-top: 14px;
 }
-.finflow-landing .ff-chart-plot {
+.nummo-landing .ff-chart-plot {
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr);
   gap: 4px;
   height: 124px;
   margin-top: 12px;
 }
-.finflow-landing .ff-chart-axis {
+.nummo-landing .ff-chart-axis {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -564,22 +564,22 @@
   color: var(--ff-subtle);
   padding-block: 4px;
 }
-.finflow-landing .ff-chart-plot svg {
+.nummo-landing .ff-chart-plot svg {
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-.finflow-landing .ff-chart-dates {
+.nummo-landing .ff-chart-dates {
   display: flex;
   justify-content: space-between;
   margin: 7px 8px 16px 48px;
   font-size: 11px;
   color: var(--ff-subtle);
 }
-.finflow-landing .ff-preview-details {
+.nummo-landing .ff-preview-details {
   border-top: 1px solid var(--ff-border);
 }
-.finflow-landing .ff-preview-details > summary {
+.nummo-landing .ff-preview-details > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -590,17 +590,17 @@
   cursor: pointer;
   list-style: none;
 }
-.finflow-landing .ff-preview-details > summary > span {
+.nummo-landing .ff-preview-details > summary > span {
   font-size: 20px;
   font-weight: 400;
 }
-.finflow-landing .ff-preview-details[open] > summary > span {
+.nummo-landing .ff-preview-details[open] > summary > span {
   transform: rotate(45deg);
 }
-.finflow-landing .ff-preview-expanded {
+.nummo-landing .ff-preview-expanded {
   padding-top: 16px;
 }
-.finflow-landing .ff-chart-tabs {
+.nummo-landing .ff-chart-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3px;
@@ -610,7 +610,7 @@
   border: 0;
   min-width: 0;
 }
-.finflow-landing .ff-chart-tabs button {
+.nummo-landing .ff-chart-tabs button {
   min-height: 44px;
   border-radius: 6px;
   padding: 6px;
@@ -618,12 +618,12 @@
   line-height: 1.4;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-chart-tabs button[aria-pressed="true"] {
+.nummo-landing .ff-chart-tabs button[aria-pressed="true"] {
   background: var(--ff-surface);
   color: var(--ff-accent);
   font-weight: 550;
 }
-.finflow-landing .chart-months {
+.nummo-landing .chart-months {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border: 0;
@@ -631,19 +631,19 @@
   min-width: 0;
   margin-top: 12px;
 }
-.finflow-landing .chart-months button {
+.nummo-landing .chart-months button {
   font-size: 12px;
   min-height: 44px;
   padding: 0 2px;
   color: var(--ff-muted);
   border-radius: 8px;
 }
-.finflow-landing .chart-months button[aria-pressed="true"] {
+.nummo-landing .chart-months button[aria-pressed="true"] {
   color: var(--ff-accent);
   background: var(--ff-tint);
   font-weight: 550;
 }
-.finflow-landing .ff-chart-readout {
+.nummo-landing .ff-chart-readout {
   min-height: 44px;
   margin-top: 5px;
   display: flex;
@@ -653,28 +653,28 @@
   gap: 5px;
   font-size: 12px;
 }
-.finflow-landing .ff-chart-readout > span {
+.nummo-landing .ff-chart-readout > span {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-chart-readout strong {
+.nummo-landing .ff-chart-readout strong {
   font-weight: 550;
   color: var(--ff-text);
 }
-.finflow-landing .legend-dot {
+.nummo-landing .legend-dot {
   display: inline-block;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--ff-income);
 }
-.finflow-landing .legend-dot.expense {
+.nummo-landing .legend-dot.expense {
   border-radius: 1px;
   background: var(--ff-expense);
 }
-.finflow-landing .ff-chart-data summary {
+.nummo-landing .ff-chart-data summary {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -684,29 +684,29 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.finflow-landing .ff-chart-data table {
+.nummo-landing .ff-chart-data table {
   width: 100%;
   border-collapse: collapse;
   font-size: 11px;
   margin-bottom: 14px;
 }
-.finflow-landing .ff-chart-data :where(th, td) {
+.nummo-landing .ff-chart-data :where(th, td) {
   text-align: right;
   padding: 8px 2px;
   border-bottom: 1px solid var(--ff-border);
   font-weight: 400;
 }
-.finflow-landing .ff-chart-data th:first-child {
+.nummo-landing .ff-chart-data th:first-child {
   text-align: left;
 }
-.finflow-landing .ff-chart-data caption {
+.nummo-landing .ff-chart-data caption {
   text-align: left;
   margin-bottom: 8px;
 }
-.finflow-landing .budget-panel {
+.nummo-landing .budget-panel {
   border-bottom: 1px solid var(--ff-border);
 }
-.finflow-landing .budget-panel summary {
+.nummo-landing .budget-panel summary {
   min-height: 52px;
   display: flex;
   align-items: center;
@@ -716,41 +716,41 @@
   font-size: 12px;
   font-weight: 550;
 }
-.finflow-landing .budget-panel summary::after {
+.nummo-landing .budget-panel summary::after {
   content: "+";
   color: var(--ff-accent);
   font-size: 20px;
 }
-.finflow-landing .budget-panel[open] summary::after {
+.nummo-landing .budget-panel[open] summary::after {
   content: "−";
 }
-.finflow-landing .budget-panel summary > span {
+.nummo-landing .budget-panel summary > span {
   margin-left: auto;
   font-size: 10px;
   font-weight: 400;
   color: var(--ff-muted);
 }
-.finflow-landing .budget-list {
+.nummo-landing .budget-list {
   display: grid;
   gap: 15px;
   padding-block: 6px 20px;
 }
-.finflow-landing .budget-row {
+.nummo-landing .budget-row {
   display: flex;
   justify-content: space-between;
   font-size: 12px;
   gap: 10px;
   margin-bottom: 8px;
 }
-.finflow-landing .budget-row strong {
+.nummo-landing .budget-row strong {
   font-weight: 500;
 }
-.finflow-landing .budget small {
+.nummo-landing .budget small {
   display: block;
   font-size: 11px;
   margin-top: 4px;
 }
-.finflow-landing .ff-budget-meter {
+.nummo-landing .ff-budget-meter {
   display: block;
   width: 100%;
   height: 8px;
@@ -758,27 +758,27 @@
   border-radius: 8px;
   background: var(--ff-raised);
 }
-.finflow-landing .ff-budget-meter::-webkit-meter-bar {
+.nummo-landing .ff-budget-meter::-webkit-meter-bar {
   background: var(--ff-raised);
   border: 0;
   border-radius: 8px;
 }
-.finflow-landing .ff-budget-meter::-webkit-meter-optimum-value {
+.nummo-landing .ff-budget-meter::-webkit-meter-optimum-value {
   background: var(--ff-income);
 }
-.finflow-landing .ff-budget-meter::-webkit-meter-suboptimum-value {
+.nummo-landing .ff-budget-meter::-webkit-meter-suboptimum-value {
   background: var(--ff-warning);
 }
-.finflow-landing .ff-budget-meter::-webkit-meter-even-less-good-value {
+.nummo-landing .ff-budget-meter::-webkit-meter-even-less-good-value {
   background: var(--ff-danger);
 }
-.finflow-landing .ff-budget-meter::-moz-meter-bar {
+.nummo-landing .ff-budget-meter::-moz-meter-bar {
   background: var(--ff-accent);
 }
-.finflow-landing .transactions {
+.nummo-landing .transactions {
   padding-top: 10px;
 }
-.finflow-landing .export-button {
+.nummo-landing .export-button {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -786,10 +786,10 @@
   font-size: 11px;
   color: var(--ff-accent);
 }
-.finflow-landing .export-button:hover {
+.nummo-landing .export-button:hover {
   text-decoration: underline;
 }
-.finflow-landing .transaction {
+.nummo-landing .transaction {
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr) auto;
   gap: 8px;
@@ -797,7 +797,7 @@
   padding-block: 11px;
   border-bottom: 1px solid var(--ff-border);
 }
-.finflow-landing .transaction-icon {
+.nummo-landing .transaction-icon {
   display: grid;
   place-items: center;
   width: 30px;
@@ -806,27 +806,27 @@
   background: var(--ff-soft);
   color: var(--ff-muted);
 }
-.finflow-landing .transaction-icon.income {
+.nummo-landing .transaction-icon.income {
   background: var(--ff-tint);
   color: var(--ff-income);
 }
-.finflow-landing .transaction-name strong {
+.nummo-landing .transaction-name strong {
   display: block;
   font-size: 11px;
   font-weight: 550;
   line-height: 1.5;
 }
-.finflow-landing .transaction-name small {
+.nummo-landing .transaction-name small {
   display: block;
   font-size: 10px;
   color: var(--ff-subtle);
 }
-.finflow-landing .transaction-amount {
+.nummo-landing .transaction-amount {
   font-size: 11px;
   white-space: nowrap;
   font-weight: 550;
 }
-.finflow-landing .demo-add {
+.nummo-landing .demo-add {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -840,16 +840,16 @@
   border-radius: 9px;
   font-size: 12px;
 }
-.finflow-landing .demo-add:hover {
+.nummo-landing .demo-add:hover {
   background: var(--ff-soft);
 }
 
 /* Useful questions lead the features, with data rather than decorative charts. */
-.finflow-landing .ff-features-grid {
+.nummo-landing .ff-features-grid {
   display: grid;
   gap: 16px;
 }
-.finflow-landing .ff-feature-card {
+.nummo-landing .ff-feature-card {
   position: relative;
   min-width: 0;
   display: flex;
@@ -858,27 +858,27 @@
   padding: 26px 22px;
   background: var(--ff-soft);
 }
-.finflow-landing .ff-feature-copy {
+.nummo-landing .ff-feature-copy {
   position: relative;
 }
-.finflow-landing .ff-feature-copy > .ff-feature-icon {
+.nummo-landing .ff-feature-copy > .ff-feature-icon {
   background: var(--ff-surface);
 }
-.finflow-landing .ff-feature-copy h3 {
+.nummo-landing .ff-feature-copy h3 {
   margin-top: 20px;
 }
-.finflow-landing .ff-feature-copy p {
+.nummo-landing .ff-feature-copy p {
   margin-top: 12px;
   font-size: 14px;
   max-width: 440px;
 }
-.finflow-landing .ff-budget-preview {
+.nummo-landing .ff-budget-preview {
   display: grid;
   gap: 22px;
   margin-top: auto;
   padding-top: 32px;
 }
-.finflow-landing .ff-budget-item > div:first-child {
+.nummo-landing .ff-budget-item > div:first-child {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -887,19 +887,19 @@
   font-size: 12px;
   margin-bottom: 10px;
 }
-.finflow-landing .ff-budget-item strong {
+.nummo-landing .ff-budget-item strong {
   font-weight: 550;
 }
-.finflow-landing .ff-budget-item > div > span {
+.nummo-landing .ff-budget-item > div > span {
   font-size: 11px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-budget-status {
+.nummo-landing .ff-budget-status {
   font-size: 11px;
   display: block;
   margin-top: 6px;
 }
-.finflow-landing .ff-card-preview {
+.nummo-landing .ff-card-preview {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
@@ -907,7 +907,7 @@
   padding-top: 30px;
   margin-top: auto;
 }
-.finflow-landing .ff-physical-card {
+.nummo-landing .ff-physical-card {
   max-width: 250px;
   padding: 16px 20px;
   border-radius: 12px;
@@ -916,15 +916,15 @@
   transform: rotate(-5deg);
   box-shadow: 0 12px 24px #1235211a;
 }
-.finflow-landing .ff-physical-card > div {
+.nummo-landing .ff-physical-card > div {
   display: flex;
   justify-content: space-between;
   font-size: 11px;
 }
-.finflow-landing .ff-physical-card > div:first-child {
+.nummo-landing .ff-physical-card > div:first-child {
   font-size: 14px;
 }
-.finflow-landing .ff-card-chip {
+.nummo-landing .ff-card-chip {
   display: block;
   width: 25px;
   height: 21px;
@@ -932,12 +932,12 @@
   border-radius: 5px;
   margin-block: 19px 25px;
 }
-.finflow-landing .ff-invoice {
+.nummo-landing .ff-invoice {
   padding: 20px;
   border-radius: 14px;
   background: var(--ff-surface);
 }
-.finflow-landing .ff-invoice-head {
+.nummo-landing .ff-invoice-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -945,20 +945,20 @@
   font-size: 11px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-badge {
+.nummo-landing .ff-badge {
   font-size: 10px;
   padding: 4px 8px;
   border-radius: 5px;
   background: var(--ff-soft);
 }
-.finflow-landing .ff-invoice > strong {
+.nummo-landing .ff-invoice > strong {
   display: block;
   font-size: 30px;
   font-weight: 550;
   letter-spacing: -0.04em;
   margin-block: 9px 18px;
 }
-.finflow-landing .ff-invoice-row {
+.nummo-landing .ff-invoice-row {
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -966,7 +966,7 @@
   color: var(--ff-muted);
   padding-block: 5px;
 }
-.finflow-landing .ff-invoice > button {
+.nummo-landing .ff-invoice > button {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -978,52 +978,52 @@
   font-size: 12px;
   border-top: 1px solid var(--ff-border);
 }
-.finflow-landing .ff-how {
+.nummo-landing .ff-how {
   border-block: 1px solid var(--ff-border);
 }
-.finflow-landing .ff-how-steps {
+.nummo-landing .ff-how-steps {
   display: grid;
   gap: 30px;
   list-style: none;
   padding: 0;
 }
-.finflow-landing .ff-how-steps li {
+.nummo-landing .ff-how-steps li {
   border-top: 1px solid var(--ff-border);
   padding-top: 20px;
 }
-.finflow-landing .ff-step-index {
+.nummo-landing .ff-step-index {
   display: block;
   color: var(--ff-accent);
   font-size: 13px;
   margin-bottom: 12px;
 }
-.finflow-landing .ff-how-steps h3 {
+.nummo-landing .ff-how-steps h3 {
   font-size: 20px;
 }
-.finflow-landing .ff-how-steps p {
+.nummo-landing .ff-how-steps p {
   font-size: 14px;
   margin-top: 12px;
   max-width: 340px;
 }
 
 /* The phone is a local interactive preview, with proper touch targets. */
-.finflow-landing .ff-mobile-grid {
+.nummo-landing .ff-mobile-grid {
   display: grid;
   gap: 36px;
 }
-.finflow-landing .ff-mobile-copy {
+.nummo-landing .ff-mobile-copy {
   grid-row: 1;
 }
-.finflow-landing .ff-mobile-copy h2 {
+.nummo-landing .ff-mobile-copy h2 {
   margin-block: 16px 20px;
 }
-.finflow-landing .ff-mobile-copy h2 > span {
+.nummo-landing .ff-mobile-copy h2 > span {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-mobile-copy > p {
+.nummo-landing .ff-mobile-copy > p {
   max-width: 480px;
 }
-.finflow-landing .ff-mobile-steps {
+.nummo-landing .ff-mobile-steps {
   border: 0;
   padding: 0;
   margin-top: 23px;
@@ -1031,7 +1031,7 @@
   gap: 6px;
   min-width: 0;
 }
-.finflow-landing .ff-mobile-step {
+.nummo-landing .ff-mobile-step {
   display: block;
   width: 100%;
   border-left: 2px solid var(--ff-border);
@@ -1040,28 +1040,28 @@
   min-height: 74px;
   border-radius: 0 10px 10px 0;
 }
-.finflow-landing .ff-mobile-step[aria-pressed="true"] {
+.nummo-landing .ff-mobile-step[aria-pressed="true"] {
   border-left-color: var(--ff-accent);
   background: var(--ff-tint);
 }
-.finflow-landing .ff-mobile-step strong {
+.nummo-landing .ff-mobile-step strong {
   display: block;
   font-size: 14px;
   font-weight: 550;
 }
-.finflow-landing .ff-mobile-step > span {
+.nummo-landing .ff-mobile-step > span {
   display: block;
   font-size: 12px;
   color: var(--ff-muted);
   margin-top: 4px;
 }
-.finflow-landing .ff-mobile-copy > .ff-fineprint {
+.nummo-landing .ff-mobile-copy > .ff-fineprint {
   margin-top: 14px;
 }
-.finflow-landing .ff-mobile-telegram {
+.nummo-landing .ff-mobile-telegram {
   margin-top: 24px;
 }
-.finflow-landing .ff-mobile-telegram > div:first-child {
+.nummo-landing .ff-mobile-telegram > div:first-child {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1069,7 +1069,7 @@
   color: var(--ff-muted);
   margin-bottom: 10px;
 }
-.finflow-landing .ff-mobile-stage {
+.nummo-landing .ff-mobile-stage {
   position: relative;
   display: grid;
   justify-items: center;
@@ -1079,7 +1079,7 @@
   background: var(--ff-stage);
   min-width: 0;
 }
-.finflow-landing .ff-phone {
+.nummo-landing .ff-phone {
   width: min(310px, 100%);
   border: 5px solid #29342e;
   border-radius: 40px;
@@ -1087,13 +1087,13 @@
   padding: 4px;
   box-shadow: 0 20px 35px #183b2525;
 }
-.finflow-landing .ff-phone-screen {
+.nummo-landing .ff-phone-screen {
   position: relative;
   border-radius: 31px;
   background: var(--ff-surface);
   overflow: hidden;
 }
-.finflow-landing .ff-phone-island {
+.nummo-landing .ff-phone-island {
   width: 84px;
   height: 23px;
   position: absolute;
@@ -1104,7 +1104,7 @@
   border-radius: 20px;
   z-index: 1;
 }
-.finflow-landing .ff-phone-status {
+.nummo-landing .ff-phone-status {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1113,45 +1113,45 @@
   font-weight: 600;
   height: 39px;
 }
-.finflow-landing .ff-phone-signal {
+.nummo-landing .ff-phone-signal {
   display: flex;
   align-items: flex-end;
   gap: 2px;
   height: 10px;
 }
-.finflow-landing .ff-phone-signal i {
+.nummo-landing .ff-phone-signal i {
   width: 3px;
   height: 5px;
   background: var(--ff-text);
   border-radius: 1px;
 }
-.finflow-landing .ff-phone-signal i:nth-child(2) {
+.nummo-landing .ff-phone-signal i:nth-child(2) {
   height: 7px;
 }
-.finflow-landing .ff-phone-signal i:nth-child(3) {
+.nummo-landing .ff-phone-signal i:nth-child(3) {
   height: 9px;
 }
-.finflow-landing .ff-phone-signal b {
+.nummo-landing .ff-phone-signal b {
   margin-left: 3px;
   width: 15px;
   height: 8px;
   background: var(--ff-text);
   border-radius: 2px;
 }
-.finflow-landing .ff-phone-body {
+.nummo-landing .ff-phone-body {
   min-height: 450px;
   padding: 8px 12px;
 }
-.finflow-landing .ff-phone-view {
+.nummo-landing .ff-phone-view {
   display: grid;
   gap: 15px;
 }
-.finflow-landing .ff-phone-greeting {
+.nummo-landing .ff-phone-greeting {
   display: flex;
   gap: 8px;
   align-items: center;
 }
-.finflow-landing .ff-phone-avatar {
+.nummo-landing .ff-phone-avatar {
   display: grid;
   place-items: center;
   width: 30px;
@@ -1161,55 +1161,55 @@
   border-radius: 9px;
   font-size: 13px;
 }
-.finflow-landing .ff-phone-greeting > div {
+.nummo-landing .ff-phone-greeting > div {
   display: grid;
   line-height: 1.3;
 }
-.finflow-landing .ff-phone-greeting small {
+.nummo-landing .ff-phone-greeting small {
   font-size: 10px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-phone-greeting strong {
+.nummo-landing .ff-phone-greeting strong {
   font-size: 12px;
 }
-.finflow-landing .ff-phone-bell {
+.nummo-landing .ff-phone-bell {
   margin-left: auto;
 }
-.finflow-landing .ff-phone-balance {
+.nummo-landing .ff-phone-balance {
   padding: 14px 12px;
   background: var(--ff-tint);
   border-radius: 12px;
 }
-.finflow-landing .ff-phone-balance small {
+.nummo-landing .ff-phone-balance small {
   font-size: 11px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-phone-balance strong {
+.nummo-landing .ff-phone-balance strong {
   display: block;
   font-size: 25px;
   letter-spacing: -0.04em;
   font-weight: 600;
   margin-block: 2px 6px;
 }
-.finflow-landing .ff-phone-balance > span {
+.nummo-landing .ff-phone-balance > span {
   display: flex;
   align-items: center;
   gap: 4px;
   font-size: 10px;
   color: var(--ff-income);
 }
-.finflow-landing .ff-phone-quick {
+.nummo-landing .ff-phone-quick {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 3px;
 }
-.finflow-landing .ff-phone-quick > span {
+.nummo-landing .ff-phone-quick > span {
   display: grid;
   justify-items: center;
   gap: 5px;
   font-size: 9px;
 }
-.finflow-landing .ff-phone-quick i {
+.nummo-landing .ff-phone-quick i {
   width: 31px;
   height: 31px;
   border-radius: 8px;
@@ -1218,41 +1218,41 @@
   background: var(--ff-soft);
   color: var(--ff-accent);
 }
-.finflow-landing .ff-phone-card {
+.nummo-landing .ff-phone-card {
   background: var(--ff-soft);
   border-radius: 10px;
   padding: 13px 11px;
 }
-.finflow-landing .ff-phone-card-head {
+.nummo-landing .ff-phone-card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 4px;
   margin-bottom: 12px;
 }
-.finflow-landing .ff-phone-card-head strong {
+.nummo-landing .ff-phone-card-head strong {
   font-size: 11px;
   font-weight: 550;
 }
-.finflow-landing .ff-phone-card-head small {
+.nummo-landing .ff-phone-card-head small {
   font-size: 9px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-phone-budget + .ff-phone-budget {
+.nummo-landing .ff-phone-budget + .ff-phone-budget {
   margin-top: 13px;
 }
-.finflow-landing .ff-phone-budget > div:first-child {
+.nummo-landing .ff-phone-budget > div:first-child {
   display: flex;
   justify-content: space-between;
   font-size: 10px;
   margin-bottom: 6px;
 }
-.finflow-landing .ff-phone-list-title {
+.nummo-landing .ff-phone-list-title {
   display: block;
   font-size: 11px;
   margin-bottom: 3px;
 }
-.finflow-landing .ff-phone-row {
+.nummo-landing .ff-phone-row {
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr) auto;
   align-items: center;
@@ -1260,7 +1260,7 @@
   padding-block: 10px;
   border-bottom: 1px solid var(--ff-border);
 }
-.finflow-landing .ff-phone-row-icon {
+.nummo-landing .ff-phone-row-icon {
   display: grid;
   place-items: center;
   width: 26px;
@@ -1268,73 +1268,73 @@
   border-radius: 7px;
   background: var(--ff-soft);
 }
-.finflow-landing .ff-phone-row-icon.income {
+.nummo-landing .ff-phone-row-icon.income {
   background: var(--ff-tint);
   color: var(--ff-income);
 }
-.finflow-landing .ff-phone-row > div {
+.nummo-landing .ff-phone-row > div {
   display: grid;
 }
-.finflow-landing .ff-phone-row strong {
+.nummo-landing .ff-phone-row strong {
   font-size: 10px;
   font-weight: 550;
 }
-.finflow-landing .ff-phone-row small {
+.nummo-landing .ff-phone-row small {
   font-size: 9px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-phone-sheet-head {
+.nummo-landing .ff-phone-sheet-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 5px;
 }
-.finflow-landing .ff-phone-sheet-head strong {
+.nummo-landing .ff-phone-sheet-head strong {
   font-size: 16px;
   letter-spacing: -0.04em;
 }
-.finflow-landing .ff-phone-sheet-head > span {
+.nummo-landing .ff-phone-sheet-head > span {
   font-size: 10px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-phone-sheet-view {
+.nummo-landing .ff-phone-sheet-view {
   gap: 20px;
 }
-.finflow-landing .ff-phone-amount {
+.nummo-landing .ff-phone-amount {
   display: grid;
   justify-items: center;
   gap: 4px;
   padding-block: 20px;
 }
-.finflow-landing .ff-phone-amount small,
-.finflow-landing .ff-phone-field > small {
+.nummo-landing .ff-phone-amount small,
+.nummo-landing .ff-phone-field > small {
   font-size: 11px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-phone-amount strong {
+.nummo-landing .ff-phone-amount strong {
   font-size: 32px;
   letter-spacing: -0.04em;
 }
-.finflow-landing .ff-phone-amount > span {
+.nummo-landing .ff-phone-amount > span {
   font-size: 12px;
 }
-.finflow-landing .ff-phone-chips {
+.nummo-landing .ff-phone-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
   margin-top: 10px;
 }
-.finflow-landing .ff-phone-chips > span {
+.nummo-landing .ff-phone-chips > span {
   padding: 6px 7px;
   font-size: 10px;
   background: var(--ff-soft);
   border-radius: 7px;
 }
-.finflow-landing .ff-phone-chips > span.active {
+.nummo-landing .ff-phone-chips > span.active {
   color: var(--ff-accent);
   background: var(--ff-tint);
 }
-.finflow-landing .ff-phone-account {
+.nummo-landing .ff-phone-account {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1342,10 +1342,10 @@
   border-bottom: 1px solid var(--ff-border);
   font-size: 11px;
 }
-.finflow-landing .ff-phone-account > svg:last-child {
+.nummo-landing .ff-phone-account > svg:last-child {
   margin-left: auto;
 }
-.finflow-landing .ff-phone-confirm {
+.nummo-landing .ff-phone-confirm {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1357,13 +1357,13 @@
   border-radius: 9px;
   font-size: 11px;
 }
-.finflow-landing .ff-phone-credit {
+.nummo-landing .ff-phone-credit {
   background: #234f3a;
   color: #f2faf5;
   padding: 17px;
   border-radius: 14px;
 }
-.finflow-landing .ff-phone-credit > div:first-child {
+.nummo-landing .ff-phone-credit > div:first-child {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1371,27 +1371,27 @@
   font-size: 12px;
   margin-bottom: 19px;
 }
-.finflow-landing .ff-phone-credit > small {
+.nummo-landing .ff-phone-credit > small {
   font-size: 10px;
 }
-.finflow-landing .ff-phone-credit > strong {
+.nummo-landing .ff-phone-credit > strong {
   display: block;
   font-size: 26px;
   letter-spacing: -0.04em;
   margin-block: 4px 14px;
 }
-.finflow-landing .ff-phone-credit-bar {
+.nummo-landing .ff-phone-credit-bar {
   height: 4px;
   border-radius: 6px;
   background: #ffffff30;
 }
-.finflow-landing .ff-phone-credit-bar span {
+.nummo-landing .ff-phone-credit-bar span {
   display: block;
   height: 100%;
   background: #a8e5bb;
   border-radius: inherit;
 }
-.finflow-landing .ff-phone-credit > div:last-child {
+.nummo-landing .ff-phone-credit > div:last-child {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1399,7 +1399,7 @@
   font-size: 10px;
   margin-top: 8px;
 }
-.finflow-landing .ff-phone-installment {
+.nummo-landing .ff-phone-installment {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1407,13 +1407,13 @@
   padding-block: 8px;
   border-top: 1px solid var(--ff-border);
 }
-.finflow-landing .ff-phone-goal-note {
+.nummo-landing .ff-phone-goal-note {
   display: block;
   font-size: 10px;
   margin-top: 9px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-phone-tabbar {
+.nummo-landing .ff-phone-tabbar {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0;
@@ -1423,7 +1423,7 @@
   border-top: 1px solid var(--ff-border);
   min-width: 0;
 }
-.finflow-landing .ff-phone-tabbar button {
+.nummo-landing .ff-phone-tabbar button {
   display: grid;
   justify-items: center;
   align-content: center;
@@ -1434,10 +1434,10 @@
   padding: 0;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-phone-tabbar button.active {
+.nummo-landing .ff-phone-tabbar button.active {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-phone-tabbar .ff-phone-fab {
+.nummo-landing .ff-phone-tabbar .ff-phone-fab {
   width: 44px;
   height: 44px;
   justify-self: center;
@@ -1445,7 +1445,7 @@
   color: var(--ff-accent-text);
   background: var(--ff-accent);
 }
-.finflow-landing .ff-phone-home {
+.nummo-landing .ff-phone-home {
   display: block;
   width: 80px;
   height: 4px;
@@ -1453,7 +1453,7 @@
   margin: 5px auto 7px;
   background: var(--ff-text);
 }
-.finflow-landing .ff-phone-toast {
+.nummo-landing .ff-phone-toast {
   position: absolute;
   bottom: 12px;
   font-size: 11px;
@@ -1466,7 +1466,7 @@
     opacity 0.2s,
     transform 0.2s;
 }
-.finflow-landing .ff-phone-toast.is-visible {
+.nummo-landing .ff-phone-toast.is-visible {
   opacity: 1;
   transform: none;
   display: flex;
@@ -1476,19 +1476,19 @@
 }
 
 /* Shared local conversation previews. */
-.finflow-landing .ff-telegram,
-.finflow-landing .ff-ai-chat {
+.nummo-landing .ff-telegram,
+.nummo-landing .ff-ai-chat {
   background: var(--ff-surface);
   border: 1px solid var(--ff-border);
   border-radius: 16px;
   padding: 18px;
 }
-.finflow-landing .ff-chat-heading {
+.nummo-landing .ff-chat-heading {
   display: flex;
   align-items: center;
   gap: 9px;
 }
-.finflow-landing .ff-chat-avatar {
+.nummo-landing .ff-chat-avatar {
   display: grid;
   place-items: center;
   width: 34px;
@@ -1497,29 +1497,29 @@
   background: var(--ff-tint);
   color: var(--ff-accent);
 }
-.finflow-landing .ff-chat-heading strong {
+.nummo-landing .ff-chat-heading strong {
   display: block;
   font-size: 13px;
   font-weight: 550;
 }
-.finflow-landing .ff-chat-heading small {
+.nummo-landing .ff-chat-heading small {
   display: block;
   font-size: 11px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-chat-message {
+.nummo-landing .ff-chat-message {
   padding: 12px 14px;
   border-radius: 12px;
   font-size: 12px;
   line-height: 1.7;
   margin-top: 16px;
 }
-.finflow-landing .ff-chat-outgoing {
+.nummo-landing .ff-chat-outgoing {
   background: var(--ff-tint);
   margin-left: 16px;
   border-bottom-right-radius: 3px;
 }
-.finflow-landing .ff-chat-message > small {
+.nummo-landing .ff-chat-message > small {
   display: flex;
   gap: 4px;
   align-items: center;
@@ -1528,25 +1528,25 @@
   font-size: 10px;
   margin-top: 5px;
 }
-.finflow-landing .ff-chat-incoming {
+.nummo-landing .ff-chat-incoming {
   background: var(--ff-soft);
   margin-right: 16px;
   border-bottom-left-radius: 3px;
 }
-.finflow-landing .ff-chat-incoming > span {
+.nummo-landing .ff-chat-incoming > span {
   display: flex;
   align-items: center;
   gap: 4px;
 }
-.finflow-landing .ff-chat-incoming > strong {
+.nummo-landing .ff-chat-incoming > strong {
   font-size: 21px;
   display: block;
   margin-top: 6px;
 }
-.finflow-landing .ff-chat-incoming > small {
+.nummo-landing .ff-chat-incoming > small {
   justify-content: flex-start;
 }
-.finflow-landing .ff-chat-input {
+.nummo-landing .ff-chat-input {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1559,40 +1559,40 @@
   margin-top: 16px;
   padding-top: 6px;
 }
-.finflow-landing .ff-ai-panel {
+.nummo-landing .ff-ai-panel {
   display: grid;
   gap: 28px;
   padding: 28px 20px;
   border-radius: 24px;
   background: var(--ff-soft);
 }
-.finflow-landing .ff-ai-copy h2 {
+.nummo-landing .ff-ai-copy h2 {
   margin-block: 17px 20px;
 }
-.finflow-landing .ff-ai-copy > p {
+.nummo-landing .ff-ai-copy > p {
   font-size: 14px;
 }
-.finflow-landing .ff-ai-benefits {
+.nummo-landing .ff-ai-benefits {
   display: grid;
   gap: 12px;
   margin-block: 23px;
   padding: 0;
   list-style: none;
 }
-.finflow-landing .ff-ai-benefits li {
+.nummo-landing .ff-ai-benefits li {
   display: flex;
   align-items: flex-start;
   gap: 8px;
   font-size: 12px;
 }
-.finflow-landing .ff-ai-benefits svg {
+.nummo-landing .ff-ai-benefits svg {
   color: var(--ff-accent);
   margin-top: 2px;
 }
-.finflow-landing .ff-ai-copy > .ff-fineprint {
+.nummo-landing .ff-ai-copy > .ff-fineprint {
   font-size: 12px;
 }
-.finflow-landing .ff-prompt-options {
+.nummo-landing .ff-prompt-options {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -1601,34 +1601,34 @@
   min-width: 0;
   margin-top: 18px;
 }
-.finflow-landing .ff-prompt-options button {
+.nummo-landing .ff-prompt-options button {
   padding: 9px 11px;
   min-height: 44px;
   border: 1px solid var(--ff-border);
   border-radius: 9px;
   font-size: 11px;
 }
-.finflow-landing .ff-prompt-options button[aria-pressed="true"] {
+.nummo-landing .ff-prompt-options button[aria-pressed="true"] {
   border-color: var(--ff-accent);
   color: var(--ff-accent);
   background: var(--ff-tint);
 }
-.finflow-landing .ff-ai-answer {
+.nummo-landing .ff-ai-answer {
   display: flex;
   align-items: flex-start;
   gap: 9px;
   margin-top: 20px;
 }
-.finflow-landing .ff-ai-answer-icon {
+.nummo-landing .ff-ai-answer-icon {
   display: grid;
   place-items: center;
   color: var(--ff-accent);
   margin-top: 5px;
 }
-.finflow-landing .ff-ai-answer p {
+.nummo-landing .ff-ai-answer p {
   font-size: 12px;
 }
-.finflow-landing .ff-ai-answer-result {
+.nummo-landing .ff-ai-answer-result {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -1639,7 +1639,7 @@
   padding: 6px 9px;
   margin-top: 14px;
 }
-.finflow-landing .ff-ai-chat-footer {
+.nummo-landing .ff-ai-chat-footer {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -1651,18 +1651,18 @@
 }
 
 /* Goal calculator keeps integer-cent math and works entirely in the browser. */
-.finflow-landing .ff-goals {
+.nummo-landing .ff-goals {
   display: grid;
   gap: 30px;
   align-items: center;
 }
-.finflow-landing .ff-goal-story h2 {
+.nummo-landing .ff-goal-story h2 {
   margin-block: 18px 22px;
 }
-.finflow-landing .ff-goal-story > p {
+.nummo-landing .ff-goal-story > p {
   max-width: 460px;
 }
-.finflow-landing .ff-goal-reminder {
+.nummo-landing .ff-goal-reminder {
   display: flex;
   align-items: flex-start;
   gap: 14px;
@@ -1671,19 +1671,19 @@
   border-top: 1px solid var(--ff-border);
   max-width: 430px;
 }
-.finflow-landing .ff-goal-reminder > svg {
+.nummo-landing .ff-goal-reminder > svg {
   color: var(--ff-accent);
   margin-top: 4px;
 }
-.finflow-landing .ff-goal-reminder strong {
+.nummo-landing .ff-goal-reminder strong {
   font-size: 14px;
   font-weight: 550;
 }
-.finflow-landing .ff-goal-reminder p {
+.nummo-landing .ff-goal-reminder p {
   font-size: 13px;
   margin-top: 7px;
 }
-.finflow-landing .ff-calculator {
+.nummo-landing .ff-calculator {
   min-width: 0;
   padding: 24px 20px;
   background: var(--ff-surface);
@@ -1691,20 +1691,20 @@
   border-radius: 20px;
   box-shadow: var(--ff-shadow);
 }
-.finflow-landing .ff-calculator-title {
+.nummo-landing .ff-calculator-title {
   display: flex;
   align-items: center;
   gap: 11px;
   margin-bottom: 27px;
 }
-.finflow-landing .ff-calculator-title h3 {
+.nummo-landing .ff-calculator-title h3 {
   font-size: 17px;
 }
-.finflow-landing .ff-calculator-title p {
+.nummo-landing .ff-calculator-title p {
   font-size: 11px;
   margin-top: 3px;
 }
-.finflow-landing .ff-range-label {
+.nummo-landing .ff-range-label {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -1713,25 +1713,25 @@
   font-size: 12px;
   margin-top: 25px;
 }
-.finflow-landing .ff-range-label strong {
+.nummo-landing .ff-range-label strong {
   font-weight: 550;
   font-size: 16px;
 }
-.finflow-landing .ff-calculator input[type="range"] {
+.nummo-landing .ff-calculator input[type="range"] {
   width: 100%;
   min-height: 44px;
   accent-color: var(--ff-accent);
   cursor: pointer;
   margin: 0;
 }
-.finflow-landing .ff-range-limits {
+.nummo-landing .ff-range-limits {
   display: flex;
   justify-content: space-between;
   font-size: 10px;
   color: var(--ff-muted);
   margin-top: -4px;
 }
-.finflow-landing .ff-months {
+.nummo-landing .ff-months {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1739,10 +1739,10 @@
   font-size: 12px;
   margin-block: 14px 24px;
 }
-.finflow-landing .ff-months > div {
+.nummo-landing .ff-months > div {
   position: relative;
 }
-.finflow-landing .ff-months select {
+.nummo-landing .ff-months select {
   appearance: none;
   min-height: 44px;
   padding: 9px 32px 9px 13px;
@@ -1752,22 +1752,22 @@
   border-radius: 9px;
   cursor: pointer;
 }
-.finflow-landing .ff-months svg {
+.nummo-landing .ff-months svg {
   position: absolute;
   right: 10px;
   top: 15px;
   pointer-events: none;
 }
-.finflow-landing .ff-calculator-result {
+.nummo-landing .ff-calculator-result {
   padding: 20px 16px;
   background: var(--ff-tint);
   border-radius: 13px;
 }
-.finflow-landing .ff-calculator-result > span {
+.nummo-landing .ff-calculator-result > span {
   font-size: 12px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-calculator-result > strong {
+.nummo-landing .ff-calculator-result > strong {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -1778,13 +1778,13 @@
   font-weight: 550;
   letter-spacing: -0.04em;
 }
-.finflow-landing .ff-calculator-result small {
+.nummo-landing .ff-calculator-result small {
   font-size: 12px;
   color: var(--ff-muted);
   font-weight: 400;
   letter-spacing: 0;
 }
-.finflow-landing .ff-calculator-result > div:last-child {
+.nummo-landing .ff-calculator-result > div:last-child {
   display: flex;
   justify-content: space-between;
   gap: 6px;
@@ -1792,58 +1792,58 @@
   margin-top: 10px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-calculator > .ff-text-link {
+.nummo-landing .ff-calculator > .ff-text-link {
   display: flex;
   margin-top: 15px;
   font-size: 12px;
 }
-.finflow-landing .ff-calculator > .ff-fineprint {
+.nummo-landing .ff-calculator > .ff-fineprint {
   margin-top: 10px;
   font-size: 11px;
 }
 
 /* Honest launch information instead of signup forms without a backend. */
-.finflow-landing .ff-privacy {
+.nummo-landing .ff-privacy {
   display: grid;
   gap: 30px;
 }
-.finflow-landing .ff-privacy-heading h2 {
+.nummo-landing .ff-privacy-heading h2 {
   margin-block: 16px 22px;
 }
-.finflow-landing .ff-privacy-heading > p {
+.nummo-landing .ff-privacy-heading > p {
   max-width: 440px;
 }
-.finflow-landing .ff-privacy-heading > a {
+.nummo-landing .ff-privacy-heading > a {
   margin-top: 17px;
 }
-.finflow-landing .ff-privacy-features {
+.nummo-landing .ff-privacy-features {
   display: grid;
   gap: 23px;
 }
-.finflow-landing .ff-privacy-features article {
+.nummo-landing .ff-privacy-features article {
   display: flex;
   align-items: flex-start;
   gap: 14px;
 }
-.finflow-landing .ff-privacy-features .ff-feature-icon {
+.nummo-landing .ff-privacy-features .ff-feature-icon {
   flex-shrink: 0;
 }
-.finflow-landing .ff-privacy-features h3 {
+.nummo-landing .ff-privacy-features h3 {
   font-size: 17px;
 }
-.finflow-landing .ff-privacy-features p {
+.nummo-landing .ff-privacy-features p {
   font-size: 13px;
   margin-top: 8px;
 }
-.finflow-landing .ff-faq {
+.nummo-landing .ff-faq {
   display: grid;
   gap: 28px;
   border-top: 1px solid var(--ff-border);
 }
-.finflow-landing .ff-faq details {
+.nummo-landing .ff-faq details {
   border-bottom: 1px solid var(--ff-border);
 }
-.finflow-landing .ff-faq summary {
+.nummo-landing .ff-faq summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1855,24 +1855,24 @@
   cursor: pointer;
   list-style: none;
 }
-.finflow-landing summary::-webkit-details-marker {
+.nummo-landing summary::-webkit-details-marker {
   display: none;
 }
-.finflow-landing .ff-faq summary > svg {
+.nummo-landing .ff-faq summary > svg {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-faq details[open] summary > svg {
+.nummo-landing .ff-faq details[open] summary > svg {
   transform: rotate(45deg);
 }
-.finflow-landing .ff-faq details p {
+.nummo-landing .ff-faq details p {
   padding-bottom: 23px;
   font-size: 13px;
   max-width: 580px;
 }
-.finflow-landing .ff-final {
+.nummo-landing .ff-final {
   padding-block: 30px 54px;
 }
-.finflow-landing .ff-final-inner {
+.nummo-landing .ff-final-inner {
   display: grid;
   justify-items: start;
   gap: 21px;
@@ -1880,7 +1880,7 @@
   border-radius: 24px;
   padding: 34px 24px;
 }
-.finflow-landing .ff-final-icon {
+.nummo-landing .ff-final-icon {
   display: grid;
   place-items: center;
   background: var(--ff-surface);
@@ -1889,14 +1889,14 @@
   height: 48px;
   border-radius: 14px;
 }
-.finflow-landing .ff-final h2 > span {
+.nummo-landing .ff-final h2 > span {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-final p {
+.nummo-landing .ff-final p {
   max-width: 430px;
   font-size: 14px;
 }
-.finflow-landing .ff-launch-status {
+.nummo-landing .ff-launch-status {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -1904,35 +1904,35 @@
   font-size: 12px;
   font-weight: 550;
 }
-.finflow-landing .ff-final .ff-text-link {
+.nummo-landing .ff-final .ff-text-link {
   font-size: 12px;
 }
-.finflow-landing .ff-footer {
+.nummo-landing .ff-footer {
   display: grid;
   gap: 24px;
   padding-bottom: 25px;
 }
-.finflow-landing .ff-footer p {
+.nummo-landing .ff-footer p {
   font-size: 12px;
   margin-top: 8px;
 }
-.finflow-landing .ff-footer-links {
+.nummo-landing .ff-footer-links {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 22px;
   align-items: center;
 }
-.finflow-landing .ff-footer-links a {
+.nummo-landing .ff-footer-links a {
   min-height: 44px;
   display: flex;
   align-items: center;
   font-size: 12px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-footer-links a:hover {
+.nummo-landing .ff-footer-links a:hover {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-footer-bottom {
+.nummo-landing .ff-footer-bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1943,7 +1943,7 @@
   font-size: 11px;
   color: var(--ff-subtle);
 }
-.finflow-landing .ff-footer-bottom a {
+.nummo-landing .ff-footer-bottom a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1951,160 +1951,160 @@
 }
 
 @media (min-width: 375px) {
-  .finflow-landing .transaction-name strong,
-  .finflow-landing .transaction-amount {
+  .nummo-landing .transaction-name strong,
+  .nummo-landing .transaction-amount {
     font-size: 12px;
   }
-  .finflow-landing .ff-chart-tabs button {
+  .nummo-landing .ff-chart-tabs button {
     font-size: 13px;
   }
 }
 @media (min-width: 640px) {
-  .finflow-landing .ff-container {
+  .nummo-landing .ff-container {
     width: min(1200px, calc(100% - 64px));
   }
-  .finflow-landing .ff-section {
+  .nummo-landing .ff-section {
     padding-block: 80px;
   }
-  .finflow-landing .transaction-name strong,
-  .finflow-landing .transaction-amount {
+  .nummo-landing .transaction-name strong,
+  .nummo-landing .transaction-amount {
     font-size: 13px;
   }
-  .finflow-landing .ff-feature-card {
+  .nummo-landing .ff-feature-card {
     padding: 32px;
   }
-  .finflow-landing .ff-card-preview {
+  .nummo-landing .ff-card-preview {
     grid-template-columns: 1fr 1fr;
     gap: 20px;
   }
-  .finflow-landing .ff-final-inner {
+  .nummo-landing .ff-final-inner {
     padding: 48px;
   }
-  .finflow-landing .ff-ai-panel {
+  .nummo-landing .ff-ai-panel {
     padding: 40px;
   }
-  .finflow-landing .ff-calculator {
+  .nummo-landing .ff-calculator {
     padding: 30px;
   }
 }
 @media (min-width: 768px) {
-  .finflow-landing .ff-features-grid {
+  .nummo-landing .ff-features-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
   }
-  .finflow-landing .ff-feature-card {
+  .nummo-landing .ff-feature-card {
     padding: 28px;
   }
-  .finflow-landing .ff-feature-copy h3 {
+  .nummo-landing .ff-feature-copy h3 {
     font-size: 25px;
   }
-  .finflow-landing .ff-card-preview {
+  .nummo-landing .ff-card-preview {
     grid-template-columns: 1fr;
   }
-  .finflow-landing .ff-how-steps {
+  .nummo-landing .ff-how-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 30px;
   }
-  .finflow-landing .ff-mobile-grid {
+  .nummo-landing .ff-mobile-grid {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
     gap: 36px;
     align-items: center;
   }
-  .finflow-landing .ff-mobile-copy {
+  .nummo-landing .ff-mobile-copy {
     grid-column: 2;
     grid-row: 1;
   }
-  .finflow-landing .ff-mobile-stage {
+  .nummo-landing .ff-mobile-stage {
     grid-column: 1;
     grid-row: 1;
     padding: 40px 10px;
     min-height: 660px;
   }
-  .finflow-landing .ff-goals,
-  .finflow-landing .ff-privacy,
-  .finflow-landing .ff-faq {
+  .nummo-landing .ff-goals,
+  .nummo-landing .ff-privacy,
+  .nummo-landing .ff-faq {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 40px;
   }
-  .finflow-landing .ff-goal-story h2 {
+  .nummo-landing .ff-goal-story h2 {
     font-size: clamp(36px, 3.5vw, 48px);
   }
-  .finflow-landing .ff-footer {
+  .nummo-landing .ff-footer {
     grid-template-columns: 1fr 1fr;
   }
-  .finflow-landing .ff-footer-links {
+  .nummo-landing .ff-footer-links {
     justify-content: flex-end;
     gap: 4px 20px;
   }
-  .finflow-landing .ff-footer-bottom {
+  .nummo-landing .ff-footer-bottom {
     grid-column: 1 / -1;
   }
 }
 @media (min-width: 1025px) {
-  .finflow-landing .ff-menu-button {
+  .nummo-landing .ff-menu-button {
     display: none;
   }
-  .finflow-landing .ff-nav-links {
+  .nummo-landing .ff-nav-links {
     display: flex;
   }
-  .finflow-landing .ff-nav-actions > .ff-account-link {
+  .nummo-landing .ff-nav-actions > .ff-account-link {
     display: inline-flex;
   }
-  .finflow-landing .ff-nav-actions {
+  .nummo-landing .ff-nav-actions {
     gap: 15px;
   }
-  .finflow-landing .ff-navbar {
+  .nummo-landing .ff-navbar {
     min-height: 80px;
   }
-  .finflow-landing .ff-section {
+  .nummo-landing .ff-section {
     padding-block: 100px;
   }
-  .finflow-landing .ff-section-head {
+  .nummo-landing .ff-section-head {
     margin-bottom: 42px;
   }
-  .finflow-landing .ff-feature-card {
+  .nummo-landing .ff-feature-card {
     padding: 36px;
   }
-  .finflow-landing .ff-features-grid {
+  .nummo-landing .ff-features-grid {
     gap: 24px;
   }
-  .finflow-landing .ff-feature-copy h3 {
+  .nummo-landing .ff-feature-copy h3 {
     font-size: 29px;
   }
-  .finflow-landing .ff-card-preview {
+  .nummo-landing .ff-card-preview {
     grid-template-columns: 0.85fr 1.15fr;
   }
-  .finflow-landing .ff-mobile-grid {
+  .nummo-landing .ff-mobile-grid {
     gap: 100px;
   }
-  .finflow-landing .ff-mobile-stage {
+  .nummo-landing .ff-mobile-stage {
     min-height: 760px;
   }
-  .finflow-landing .ff-mobile-copy {
+  .nummo-landing .ff-mobile-copy {
     padding-block: 24px;
   }
-  .finflow-landing .ff-goals,
-  .finflow-landing .ff-privacy {
+  .nummo-landing .ff-goals,
+  .nummo-landing .ff-privacy {
     gap: 100px;
   }
-  .finflow-landing .ff-ai-panel {
+  .nummo-landing .ff-ai-panel {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: 60px;
     padding: 50px;
   }
-  .finflow-landing .ff-ai-chat {
+  .nummo-landing .ff-ai-chat {
     padding: 24px;
   }
-  .finflow-landing .ff-faq {
+  .nummo-landing .ff-faq {
     grid-template-columns: 0.8fr 1.2fr;
     gap: 80px;
   }
-  .finflow-landing .ff-final-inner {
+  .nummo-landing .ff-final-inner {
     position: relative;
     padding: 56px;
   }
-  .finflow-landing .ff-final-icon {
+  .nummo-landing .ff-final-icon {
     position: absolute;
     right: 56px;
     top: 56px;
@@ -2114,120 +2114,120 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .finflow-landing *,
-  .finflow-landing *::before,
-  .finflow-landing *::after {
+  .nummo-landing *,
+  .nummo-landing *::before,
+  .nummo-landing *::after {
     /* biome-ignore lint/complexity/noImportantStyles: Respect the user's motion preference over component transitions. */
     transition: none !important;
   }
 }
 
 @media (min-width: 640px) {
-  .finflow-landing .ff-hero {
+  .nummo-landing .ff-hero {
     padding-block: 44px 56px;
   }
-  .finflow-landing .ff-hero-preview {
+  .nummo-landing .ff-hero-preview {
     width: 100%;
     max-width: 580px;
   }
-  .finflow-landing .dashboard {
+  .nummo-landing .dashboard {
     padding: 22px;
   }
-  .finflow-landing .ff-chart-plot {
+  .nummo-landing .ff-chart-plot {
     height: 120px;
   }
 }
 @media (min-width: 1025px) {
-  .finflow-landing .ff-hero {
+  .nummo-landing .ff-hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: 64px;
     padding-block: 48px 64px;
   }
-  .finflow-landing .ff-hero h1 {
+  .nummo-landing .ff-hero h1 {
     font-size: clamp(44px, 3.7vw, 52px);
     max-width: 550px;
   }
-  .finflow-landing .ff-hero-copy > p {
+  .nummo-landing .ff-hero-copy > p {
     font-size: 16px;
   }
 }
 
 /* Local-first release: projection, spreadsheets and the download path. */
-.finflow-landing .is-dark-green {
+.nummo-landing .is-dark-green {
   --band: var(--ff-band-dark-green);
 }
-.finflow-landing .is-light-green {
+.nummo-landing .is-light-green {
   --band: var(--ff-band-light-green);
 }
-.finflow-landing .is-yellow {
+.nummo-landing .is-yellow {
   --band: var(--ff-band-yellow);
 }
-.finflow-landing .is-light-red {
+.nummo-landing .is-light-red {
   --band: var(--ff-band-light-red);
 }
-.finflow-landing .is-red {
+.nummo-landing .is-red {
   --band: var(--ff-band-red);
 }
-.finflow-landing .ff-projection-feature {
+.nummo-landing .ff-projection-feature {
   grid-column: 1 / -1;
 }
-.finflow-landing .ff-projection {
+.nummo-landing .ff-projection {
   margin-top: 28px;
   padding: 18px;
   border-radius: 16px;
   background: var(--ff-surface);
   min-width: 0;
 }
-.finflow-landing .ff-projection-alert {
+.nummo-landing .ff-projection-alert {
   display: flex;
   align-items: flex-start;
   gap: 10px;
 }
-.finflow-landing .ff-projection-alert > svg {
+.nummo-landing .ff-projection-alert > svg {
   margin-top: 3px;
   color: var(--ff-warning);
 }
-.finflow-landing .ff-projection-alert span,
-.finflow-landing .ff-projection-alert small {
+.nummo-landing .ff-projection-alert span,
+.nummo-landing .ff-projection-alert small {
   display: block;
   font-size: 12px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-projection-alert strong {
+.nummo-landing .ff-projection-alert strong {
   display: block;
   font-size: 24px;
   font-weight: 550;
   letter-spacing: -0.03em;
   line-height: 1.3;
 }
-.finflow-landing .ff-projection-chart {
+.nummo-landing .ff-projection-chart {
   display: block;
   width: 100%;
   height: 112px;
   margin-top: 16px;
 }
-.finflow-landing .ff-projection-chart rect {
+.nummo-landing .ff-projection-chart rect {
   fill: var(--band);
 }
-.finflow-landing .ff-projection-chart rect.is-lowest {
+.nummo-landing .ff-projection-chart rect.is-lowest {
   stroke: var(--ff-text);
   stroke-width: 1.5px;
   vector-effect: non-scaling-stroke;
 }
-.finflow-landing .ff-projection-zero {
+.nummo-landing .ff-projection-zero {
   stroke: var(--ff-subtle);
   stroke-width: 1px;
   stroke-dasharray: 4 3;
   vector-effect: non-scaling-stroke;
 }
-.finflow-landing .ff-projection-axis {
+.nummo-landing .ff-projection-axis {
   display: flex;
   justify-content: space-between;
   margin-top: 6px;
   font-size: 11px;
   color: var(--ff-subtle);
 }
-.finflow-landing .ff-projection-legend {
+.nummo-landing .ff-projection-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
@@ -2238,55 +2238,55 @@
   font-size: 11px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-projection-legend li {
+.nummo-landing .ff-projection-legend li {
   display: flex;
   align-items: center;
   gap: 6px;
 }
-.finflow-landing .ff-band-dot {
+.nummo-landing .ff-band-dot {
   width: 9px;
   height: 9px;
   border-radius: 3px;
   background: var(--band);
 }
-.finflow-landing .ff-feature-list {
+.nummo-landing .ff-feature-list {
   display: grid;
   gap: 24px;
   list-style: none;
   padding: 0;
   margin: 40px 0 0;
 }
-.finflow-landing .ff-feature-list li {
+.nummo-landing .ff-feature-list li {
   display: flex;
   align-items: flex-start;
   gap: 14px;
 }
-.finflow-landing :where(.ff-feature-list, .ff-sheets-list) .ff-feature-icon {
+.nummo-landing :where(.ff-feature-list, .ff-sheets-list) .ff-feature-icon {
   flex-shrink: 0;
 }
-.finflow-landing .ff-feature-list h3 {
+.nummo-landing .ff-feature-list h3 {
   font-size: 17px;
 }
-.finflow-landing .ff-feature-list p {
+.nummo-landing .ff-feature-list p {
   margin-top: 6px;
   font-size: 13px;
 }
 
-.finflow-landing .ff-sheets {
+.nummo-landing .ff-sheets {
   display: grid;
   gap: 36px;
   align-items: center;
 }
-.finflow-landing .ff-sheets-copy {
+.nummo-landing .ff-sheets-copy {
   min-width: 0;
 }
-.finflow-landing .ff-sheets-copy h2 {
+.nummo-landing .ff-sheets-copy h2 {
   margin-block: 15px 20px;
 }
-.finflow-landing .ff-sheets-copy > p {
+.nummo-landing .ff-sheets-copy > p {
   max-width: 480px;
 }
-.finflow-landing .ff-sheets-label {
+.nummo-landing .ff-sheets-label {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2296,41 +2296,41 @@
   letter-spacing: 0;
   color: var(--ff-accent);
 }
-.finflow-landing .ff-sheets-list {
+.nummo-landing .ff-sheets-list {
   display: grid;
   gap: 16px;
   list-style: none;
   padding: 0;
   margin: 14px 0 0;
 }
-.finflow-landing .ff-sheets-list li {
+.nummo-landing .ff-sheets-list li {
   display: flex;
   align-items: flex-start;
   gap: 12px;
 }
-.finflow-landing .ff-sheets-list .ff-feature-icon {
+.nummo-landing .ff-sheets-list .ff-feature-icon {
   width: 38px;
   height: 38px;
   border-radius: 10px;
 }
-.finflow-landing .ff-sheets-list strong {
+.nummo-landing .ff-sheets-list strong {
   font-size: 15px;
   font-weight: 550;
 }
-.finflow-landing .ff-sheets-list p {
+.nummo-landing .ff-sheets-list p {
   margin-top: 2px;
   font-size: 13px;
   line-height: 1.65;
 }
-.finflow-landing .ff-sheets-copy > .ff-sheets-export {
+.nummo-landing .ff-sheets-copy > .ff-sheets-export {
   margin-top: 12px;
   font-size: 14px;
 }
-.finflow-landing .ff-sheets-export strong {
+.nummo-landing .ff-sheets-export strong {
   color: var(--ff-text);
   font-weight: 600;
 }
-.finflow-landing .ff-sheet {
+.nummo-landing .ff-sheet {
   margin: 0;
   min-width: 0;
   padding: 14px;
@@ -2339,7 +2339,7 @@
   background: var(--ff-surface);
   box-shadow: var(--ff-shadow);
 }
-.finflow-landing .ff-sheet-bar {
+.nummo-landing .ff-sheet-bar {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -2349,88 +2349,88 @@
   border-radius: 8px;
   font-size: 12px;
 }
-.finflow-landing .ff-sheet-bar > span {
+.nummo-landing .ff-sheet-bar > span {
   padding-right: 10px;
   border-right: 1px solid var(--ff-border);
   color: var(--ff-muted);
   font-weight: 600;
 }
-.finflow-landing :where(.ff-sheet-bar code, .ff-install-command code) {
+.nummo-landing :where(.ff-sheet-bar code, .ff-install-command code) {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: var(--ff-text);
   overflow-wrap: anywhere;
 }
-.finflow-landing .ff-sheet table {
+.nummo-landing .ff-sheet table {
   width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
   font-size: 11px;
 }
-.finflow-landing .ff-sheet caption {
+.nummo-landing .ff-sheet caption {
   caption-side: top;
   text-align: left;
   padding-bottom: 10px;
   font-size: 12px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-sheet :where(th, td) {
+.nummo-landing .ff-sheet :where(th, td) {
   padding: 7px 4px;
   border: 1px solid var(--ff-border);
   text-align: right;
   white-space: nowrap;
   overflow: hidden;
 }
-.finflow-landing .ff-sheet thead th {
+.nummo-landing .ff-sheet thead th {
   background: var(--ff-soft);
   color: var(--ff-muted);
   font-size: 10.5px;
   font-weight: 600;
   text-align: center;
 }
-.finflow-landing .ff-sheet tbody th {
+.nummo-landing .ff-sheet tbody th {
   text-align: left;
   font-weight: 500;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-sheet .ff-band-cell {
+.nummo-landing .ff-sheet .ff-band-cell {
   background: color-mix(in srgb, var(--band) 26%, var(--ff-surface));
   font-weight: 600;
 }
-.finflow-landing .ff-sheet tbody tr:last-child .ff-band-cell {
+.nummo-landing .ff-sheet tbody tr:last-child .ff-band-cell {
   outline: 2px solid var(--ff-accent);
   outline-offset: -2px;
 }
-.finflow-landing .ff-sheet-tabs {
+.nummo-landing .ff-sheet-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
   margin-top: 12px;
   font-size: 11px;
 }
-.finflow-landing .ff-sheet-tabs span {
+.nummo-landing .ff-sheet-tabs span {
   padding: 5px 10px;
   border-radius: 6px;
   background: var(--ff-soft);
   color: var(--ff-muted);
 }
-.finflow-landing .ff-sheet-tabs .active {
+.nummo-landing .ff-sheet-tabs .active {
   background: var(--ff-tint);
   color: var(--ff-accent);
   font-weight: 600;
 }
-.finflow-landing .ff-sheet figcaption {
+.nummo-landing .ff-sheet figcaption {
   margin-top: 10px;
 }
 
-.finflow-landing .ff-download {
+.nummo-landing .ff-download {
   border-top: 1px solid var(--ff-border);
 }
-.finflow-landing .ff-download-grid {
+.nummo-landing .ff-download-grid {
   display: grid;
   gap: 20px;
   align-items: start;
 }
-.finflow-landing .ff-download-card {
+.nummo-landing .ff-download-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -2439,15 +2439,15 @@
   border-radius: 24px;
   background: var(--ff-tint);
 }
-.finflow-landing .ff-download-card > .ff-feature-icon {
+.nummo-landing .ff-download-card > .ff-feature-icon {
   background: var(--ff-surface);
 }
-.finflow-landing .ff-download-mobile {
+.nummo-landing .ff-download-mobile {
   margin-top: 16px;
   font-size: 13px;
   color: var(--ff-text);
 }
-.finflow-landing .ff-download-primary {
+.nummo-landing .ff-download-primary {
   width: 100%;
   margin-top: 22px;
   justify-content: flex-start;
@@ -2455,26 +2455,26 @@
   white-space: normal;
   text-align: left;
 }
-.finflow-landing .ff-download-detail {
+.nummo-landing .ff-download-detail {
   margin-top: 10px;
   font-size: 12px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-download-others {
+.nummo-landing .ff-download-others {
   width: 100%;
   margin-top: 26px;
 }
-.finflow-landing .ff-download-others > span {
+.nummo-landing .ff-download-others > span {
   font-size: 12px;
   font-weight: 600;
 }
-.finflow-landing .ff-download-others ul {
+.nummo-landing .ff-download-others ul {
   display: grid;
   list-style: none;
   padding: 0;
   margin: 6px 0 0;
 }
-.finflow-landing .ff-download-others a {
+.nummo-landing .ff-download-others a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2487,16 +2487,16 @@
   font-weight: 550;
   color: var(--ff-accent);
 }
-.finflow-landing .ff-download-others a:hover {
+.nummo-landing .ff-download-others a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.finflow-landing .ff-download-others small {
+.nummo-landing .ff-download-others small {
   font-size: 11px;
   font-weight: 400;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-download-privacy {
+.nummo-landing .ff-download-privacy {
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -2504,62 +2504,62 @@
   font-size: 13px;
   color: var(--ff-text);
 }
-.finflow-landing .ff-download-privacy > svg {
+.nummo-landing .ff-download-privacy > svg {
   margin-top: 4px;
   color: var(--ff-accent);
 }
-.finflow-landing .ff-download-side {
+.nummo-landing .ff-download-side {
   display: grid;
   gap: 20px;
   align-content: start;
   min-width: 0;
 }
-.finflow-landing .ff-download-steps {
+.nummo-landing .ff-download-steps {
   list-style: none;
   padding: 0;
   margin: 0;
 }
-.finflow-landing .ff-download-steps li {
+.nummo-landing .ff-download-steps li {
   display: flex;
   gap: 16px;
   padding-block: 14px;
   border-bottom: 1px solid var(--ff-border);
 }
-.finflow-landing .ff-download-steps li:first-child {
+.nummo-landing .ff-download-steps li:first-child {
   padding-top: 0;
 }
-.finflow-landing .ff-download-steps .ff-step-index {
+.nummo-landing .ff-download-steps .ff-step-index {
   margin: 2px 0 0;
 }
-.finflow-landing .ff-download-steps h3 {
+.nummo-landing .ff-download-steps h3 {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 17px;
 }
-.finflow-landing .ff-download-steps h3 > svg {
+.nummo-landing .ff-download-steps h3 > svg {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-download-steps p {
+.nummo-landing .ff-download-steps p {
   margin-top: 4px;
   font-size: 13px;
 }
-.finflow-landing .ff-download-terminal {
+.nummo-landing .ff-download-terminal {
   min-width: 0;
   padding: 22px 18px;
   border-radius: 20px;
   background: var(--ff-soft);
 }
-.finflow-landing .ff-download-terminal h3 {
+.nummo-landing .ff-download-terminal h3 {
   font-size: 17px;
 }
-.finflow-landing .ff-install-command {
+.nummo-landing .ff-install-command {
   margin-top: 14px;
   border: 1px solid var(--ff-border);
   border-radius: 12px;
   background: var(--ff-surface);
 }
-.finflow-landing .ff-install-command-head {
+.nummo-landing .ff-install-command-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2569,7 +2569,7 @@
   font-size: 12px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-install-command-head button {
+.nummo-landing .ff-install-command-head button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2581,28 +2581,28 @@
   font-size: 12px;
   font-weight: 550;
 }
-.finflow-landing .ff-install-command-head button:hover {
+.nummo-landing .ff-install-command-head button:hover {
   background: var(--ff-tint);
 }
-.finflow-landing .ff-install-command code {
+.nummo-landing .ff-install-command code {
   display: block;
   padding: 12px 14px;
   font-size: 12.5px;
   line-height: 1.6;
 }
-.finflow-landing .ff-download-terminal .ff-text-link {
+.nummo-landing .ff-download-terminal .ff-text-link {
   justify-content: flex-start;
   gap: 8px;
   margin-top: 12px;
 }
 /* Três caminhos para rodar no computador: executável, código-fonte (pnpm start) e Docker. */
-.finflow-landing .ff-download-tablist {
+.nummo-landing .ff-download-tablist {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 20px;
 }
-.finflow-landing .ff-download-tablist [role="tab"] {
+.nummo-landing .ff-download-tablist [role="tab"] {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -2615,150 +2615,150 @@
   font-size: 14px;
   font-weight: 550;
 }
-.finflow-landing .ff-download-tablist [role="tab"]:hover {
+.nummo-landing .ff-download-tablist [role="tab"]:hover {
   border-color: var(--ff-accent);
 }
-.finflow-landing .ff-download-tablist [role="tab"][data-state="active"] {
+.nummo-landing .ff-download-tablist [role="tab"][data-state="active"] {
   border-color: var(--ff-accent);
   background: var(--ff-accent);
   color: var(--ff-accent-text);
 }
-.finflow-landing .ff-download-panel:focus-visible {
+.nummo-landing .ff-download-panel:focus-visible {
   outline: 2px solid var(--ff-accent);
   outline-offset: 4px;
   border-radius: 24px;
 }
-.finflow-landing .ff-download-terminal h3 {
+.nummo-landing .ff-download-terminal h3 {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.finflow-landing .ff-download-terminal h3 > svg {
+.nummo-landing .ff-download-terminal h3 > svg {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-download-terminal > p {
+.nummo-landing .ff-download-terminal > p {
   margin-top: 8px;
   font-size: 13px;
 }
-.finflow-landing .ff-download-terminal code:not(.ff-install-command code) {
+.nummo-landing .ff-download-terminal code:not(.ff-install-command code) {
   font-size: 12.5px;
   overflow-wrap: anywhere;
 }
-.finflow-landing .ff-download-requirements {
+.nummo-landing .ff-download-requirements {
   display: grid;
   list-style: none;
   padding: 0;
   margin: 0;
 }
-.finflow-landing .ff-download-requirements li {
+.nummo-landing .ff-download-requirements li {
   display: grid;
   gap: 2px;
   padding-block: 14px;
   border-bottom: 1px solid var(--ff-border);
 }
-.finflow-landing .ff-download-requirements li:first-child {
+.nummo-landing .ff-download-requirements li:first-child {
   padding-top: 0;
 }
-.finflow-landing .ff-download-requirements strong {
+.nummo-landing .ff-download-requirements strong {
   font-size: 15px;
   font-weight: 600;
 }
-.finflow-landing .ff-download-requirements span {
+.nummo-landing .ff-download-requirements span {
   font-size: 13px;
   color: var(--ff-muted);
 }
 
 @media (min-width: 480px) {
-  .finflow-landing .ff-download-others ul {
+  .nummo-landing .ff-download-others ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 18px;
   }
-  .finflow-landing .ff-download-others a {
+  .nummo-landing .ff-download-others a {
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
     min-height: 60px;
   }
-  .finflow-landing .ff-sheet {
+  .nummo-landing .ff-sheet {
     padding: 18px;
   }
-  .finflow-landing .ff-sheet table {
+  .nummo-landing .ff-sheet table {
     font-size: 12px;
   }
-  .finflow-landing .ff-sheet :where(th, td) {
+  .nummo-landing .ff-sheet :where(th, td) {
     padding-inline: 8px;
   }
 }
 @media (min-width: 640px) {
-  .finflow-landing .ff-feature-list {
+  .nummo-landing .ff-feature-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 32px;
   }
-  .finflow-landing .ff-download-card {
+  .nummo-landing .ff-download-card {
     padding: 36px;
   }
-  .finflow-landing .ff-download-primary {
+  .nummo-landing .ff-download-primary {
     width: auto;
   }
-  .finflow-landing .ff-download-terminal {
+  .nummo-landing .ff-download-terminal {
     padding: 26px;
   }
 }
 @media (min-width: 900px) {
-  .finflow-landing .ff-projection-feature {
+  .nummo-landing .ff-projection-feature {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
     gap: 40px;
   }
-  .finflow-landing .ff-projection {
+  .nummo-landing .ff-projection {
     margin-top: 0;
     padding: 22px;
   }
-  .finflow-landing .ff-sheets {
+  .nummo-landing .ff-sheets {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 56px;
   }
-  .finflow-landing .ff-download-grid {
+  .nummo-landing .ff-download-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 24px;
   }
 }
 @media (min-width: 1025px) {
-  .finflow-landing .ff-feature-list {
+  .nummo-landing .ff-feature-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 36px 40px;
     margin-top: 56px;
   }
-  .finflow-landing .ff-sheets {
+  .nummo-landing .ff-sheets {
     gap: 88px;
   }
 }
 
 /* v3: spend-today card, assistant conversation, net worth and calculators. */
-.finflow-landing .ff-spend-today {
+.nummo-landing .ff-spend-today {
   padding: 16px;
   border-radius: 14px;
   background: var(--ff-surface);
 }
-.finflow-landing .ff-spend-today > div {
+.nummo-landing .ff-spend-today > div {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 2px 12px;
 }
-.finflow-landing .ff-spend-today span {
+.nummo-landing .ff-spend-today span {
   font-size: 13px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-spend-today strong {
+.nummo-landing .ff-spend-today strong {
   font-size: 26px;
   font-weight: 550;
   letter-spacing: -0.03em;
   line-height: 1.25;
 }
-.finflow-landing .ff-spend-today p {
+.nummo-landing .ff-spend-today p {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -2768,21 +2768,21 @@
   color: var(--ff-income);
 }
 
-.finflow-landing .ff-assistant .ff-ai-benefits li {
+.nummo-landing .ff-assistant .ff-ai-benefits li {
   font-size: 14px;
   line-height: 1.6;
 }
-.finflow-landing .ff-assistant .ff-ai-benefits svg {
+.nummo-landing .ff-assistant .ff-ai-benefits svg {
   margin-top: 3px;
 }
-.finflow-landing .ff-assistant-chat {
+.nummo-landing .ff-assistant-chat {
   min-width: 0;
 }
-.finflow-landing .ff-assistant-chat .ff-chat-heading > div {
+.nummo-landing .ff-assistant-chat .ff-chat-heading > div {
   flex: 1;
   min-width: 0;
 }
-.finflow-landing .ff-assistant-badge {
+.nummo-landing .ff-assistant-badge {
   padding: 3px 9px;
   border: 1px solid var(--ff-border);
   border-radius: 999px;
@@ -2790,39 +2790,39 @@
   font-weight: 600;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-assistant-chat .ff-prompt-options {
+.nummo-landing .ff-assistant-chat .ff-prompt-options {
   margin-top: 16px;
 }
-.finflow-landing .ff-assistant-chat .ff-prompt-options button {
+.nummo-landing .ff-assistant-chat .ff-prompt-options button {
   font-size: 13px;
   text-align: left;
 }
-.finflow-landing .ff-assistant-thread {
+.nummo-landing .ff-assistant-thread {
   margin-top: 4px;
 }
-.finflow-landing .ff-assistant-thread .ff-chat-message {
+.nummo-landing .ff-assistant-thread .ff-chat-message {
   font-size: 14px;
   line-height: 1.6;
 }
-.finflow-landing .ff-assistant-thread .ff-chat-outgoing {
+.nummo-landing .ff-assistant-thread .ff-chat-outgoing {
   margin-left: auto;
   width: fit-content;
   max-width: calc(100% - 16px);
 }
-.finflow-landing .ff-assistant-attachment {
+.nummo-landing .ff-assistant-attachment {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.finflow-landing .ff-assistant-attachment > svg {
+.nummo-landing .ff-assistant-attachment > svg {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-assistant-attachment small {
+.nummo-landing .ff-assistant-attachment small {
   display: block;
   font-size: 12px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-assistant-tool {
+.nummo-landing .ff-assistant-tool {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -2831,18 +2831,18 @@
   line-height: 1.5;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-assistant-tool > svg {
+.nummo-landing .ff-assistant-tool > svg {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-assistant-thread .ff-assistant-answer {
+.nummo-landing .ff-assistant-thread .ff-assistant-answer {
   margin-top: 8px;
 }
-.finflow-landing .ff-assistant-answer p {
+.nummo-landing .ff-assistant-answer p {
   font-size: 14px;
   line-height: 1.65;
   color: var(--ff-text);
 }
-.finflow-landing .ff-assistant-answer ul {
+.nummo-landing .ff-assistant-answer ul {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -2850,7 +2850,7 @@
   padding: 0;
   margin: 10px 0 0;
 }
-.finflow-landing .ff-assistant-answer li {
+.nummo-landing .ff-assistant-answer li {
   padding: 3px 9px;
   border-radius: 7px;
   background: var(--ff-surface);
@@ -2859,7 +2859,7 @@
   color: var(--ff-muted);
 }
 /* Beats .ff-chat-incoming > span, which would stretch the pill to the bubble width. */
-.finflow-landing .ff-assistant-answer > .ff-assistant-verdict {
+.nummo-landing .ff-assistant-answer > .ff-assistant-verdict {
   display: flex;
   width: fit-content;
   margin-bottom: 6px;
@@ -2869,16 +2869,16 @@
   font-size: 12px;
   font-weight: 600;
 }
-.finflow-landing .ff-assistant-verdict.is-yes {
+.nummo-landing .ff-assistant-verdict.is-yes {
   color: var(--ff-income);
 }
-.finflow-landing .ff-assistant-verdict.is-careful {
+.nummo-landing .ff-assistant-verdict.is-careful {
   color: var(--ff-warning);
 }
-.finflow-landing .ff-assistant-verdict.is-no {
+.nummo-landing .ff-assistant-verdict.is-no {
   color: var(--ff-danger);
 }
-.finflow-landing .ff-assistant-proposal {
+.nummo-landing .ff-assistant-proposal {
   display: grid;
   gap: 2px;
   margin: 10px 0 0;
@@ -2887,7 +2887,7 @@
   border-radius: 12px;
   font-size: 13px;
 }
-.finflow-landing .ff-assistant-proposal-label {
+.nummo-landing .ff-assistant-proposal-label {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -2896,21 +2896,21 @@
   font-weight: 600;
   color: var(--ff-accent);
 }
-.finflow-landing .ff-assistant-proposal > strong {
+.nummo-landing .ff-assistant-proposal > strong {
   font-size: 14px;
   font-weight: 600;
 }
-.finflow-landing .ff-assistant-proposal > span:not(.ff-assistant-proposal-label) {
+.nummo-landing .ff-assistant-proposal > span:not(.ff-assistant-proposal-label) {
   color: var(--ff-muted);
 }
-.finflow-landing .ff-assistant-proposal-actions {
+.nummo-landing .ff-assistant-proposal-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 10px;
 }
-.finflow-landing .ff-assistant-proposal-actions button,
-.finflow-landing .ff-assistant-receipt {
+.nummo-landing .ff-assistant-proposal-actions button,
+.nummo-landing .ff-assistant-receipt {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2922,61 +2922,61 @@
   font-size: 13px;
   font-weight: 550;
 }
-.finflow-landing .ff-assistant-proposal-actions button:hover,
-.finflow-landing .ff-assistant-receipt:hover {
+.nummo-landing .ff-assistant-proposal-actions button:hover,
+.nummo-landing .ff-assistant-receipt:hover {
   border-color: var(--ff-accent);
 }
-.finflow-landing .ff-assistant-proposal-actions .is-primary {
+.nummo-landing .ff-assistant-proposal-actions .is-primary {
   border-color: var(--ff-accent);
   background: var(--ff-accent);
   color: var(--ff-accent-text);
 }
-.finflow-landing .ff-assistant-proposal-actions .is-primary:hover {
+.nummo-landing .ff-assistant-proposal-actions .is-primary:hover {
   background: var(--ff-accent-hover);
 }
-.finflow-landing .ff-assistant-proposal-result {
+.nummo-landing .ff-assistant-proposal-result {
   margin-top: 8px;
   font-size: 13px;
   line-height: 1.6;
   color: var(--ff-text);
 }
-.finflow-landing .ff-assistant-receipt {
+.nummo-landing .ff-assistant-receipt {
   width: 100%;
   margin-top: 16px;
   color: var(--ff-accent);
 }
-.finflow-landing .ff-assistant-receipt[aria-pressed="true"] {
+.nummo-landing .ff-assistant-receipt[aria-pressed="true"] {
   border-color: var(--ff-accent);
   background: var(--ff-tint);
 }
-.finflow-landing .ff-assistant-chat .ff-ai-chat-footer {
+.nummo-landing .ff-assistant-chat .ff-ai-chat-footer {
   margin-top: 16px;
   font-size: 12px;
 }
-.finflow-landing .ff-assistant-more {
+.nummo-landing .ff-assistant-more {
   display: grid;
   gap: 20px;
   list-style: none;
   padding: 0;
   margin: 32px 0 0;
 }
-.finflow-landing .ff-assistant-more li {
+.nummo-landing .ff-assistant-more li {
   display: flex;
   align-items: flex-start;
   gap: 14px;
 }
-.finflow-landing .ff-assistant-more .ff-feature-icon {
+.nummo-landing .ff-assistant-more .ff-feature-icon {
   flex-shrink: 0;
 }
-.finflow-landing .ff-assistant-more h3 {
+.nummo-landing .ff-assistant-more h3 {
   font-size: 17px;
 }
-.finflow-landing .ff-assistant-more p {
+.nummo-landing .ff-assistant-more p {
   margin-top: 6px;
   font-size: 13px;
 }
 
-.finflow-landing .ff-mobile-lan {
+.nummo-landing .ff-mobile-lan {
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -2985,20 +2985,20 @@
   border-radius: 14px;
   background: var(--ff-soft);
 }
-.finflow-landing .ff-mobile-lan > svg {
+.nummo-landing .ff-mobile-lan > svg {
   margin-top: 3px;
   color: var(--ff-accent);
 }
-.finflow-landing .ff-mobile-lan strong {
+.nummo-landing .ff-mobile-lan strong {
   font-size: 14px;
   font-weight: 600;
 }
-.finflow-landing .ff-mobile-lan p {
+.nummo-landing .ff-mobile-lan p {
   margin-top: 4px;
   font-size: 13px;
   line-height: 1.65;
 }
-.finflow-landing .ff-mobile-lan code {
+.nummo-landing .ff-mobile-lan code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
   padding: 1px 5px;
@@ -3008,71 +3008,71 @@
   overflow-wrap: anywhere;
 }
 
-.finflow-landing .ff-wealth {
+.nummo-landing .ff-wealth {
   display: grid;
   gap: 32px;
   align-items: center;
   border-top: 1px solid var(--ff-border);
 }
-.finflow-landing .ff-wealth-copy {
+.nummo-landing .ff-wealth-copy {
   min-width: 0;
 }
-.finflow-landing .ff-wealth-copy h2 {
+.nummo-landing .ff-wealth-copy h2 {
   margin-block: 15px 20px;
 }
-.finflow-landing .ff-wealth-copy > p {
+.nummo-landing .ff-wealth-copy > p {
   max-width: 480px;
 }
-.finflow-landing .ff-wealth-copy .ff-sheets-list {
+.nummo-landing .ff-wealth-copy .ff-sheets-list {
   margin-top: 24px;
 }
-.finflow-landing .ff-wealth-figure {
+.nummo-landing .ff-wealth-figure {
   margin: 0;
   min-width: 0;
 }
-.finflow-landing .ff-wealth-figure > .ff-fineprint {
+.nummo-landing .ff-wealth-figure > .ff-fineprint {
   margin-top: 10px;
 }
-.finflow-landing .ff-wealth-card {
+.nummo-landing .ff-wealth-card {
   padding: 20px 18px;
   border-radius: 24px;
   background: var(--ff-soft);
 }
-.finflow-landing .ff-wealth-head span,
-.finflow-landing .ff-wealth-head small {
+.nummo-landing .ff-wealth-head span,
+.nummo-landing .ff-wealth-head small {
   display: block;
   font-size: 13px;
 }
-.finflow-landing .ff-wealth-head span {
+.nummo-landing .ff-wealth-head span {
   color: var(--ff-muted);
 }
-.finflow-landing .ff-wealth-head strong {
+.nummo-landing .ff-wealth-head strong {
   display: block;
   font-size: 30px;
   font-weight: 550;
   letter-spacing: -0.035em;
   line-height: 1.25;
 }
-.finflow-landing .ff-wealth-chart {
+.nummo-landing .ff-wealth-chart {
   display: block;
   width: 100%;
   height: 96px;
   margin-top: 16px;
 }
-.finflow-landing .ff-wealth-chart rect {
+.nummo-landing .ff-wealth-chart rect {
   fill: var(--ff-band-light-green);
 }
-.finflow-landing .ff-wealth-chart rect.is-current {
+.nummo-landing .ff-wealth-chart rect.is-current {
   fill: var(--ff-accent);
 }
-.finflow-landing .ff-wealth-axis {
+.nummo-landing .ff-wealth-axis {
   display: flex;
   justify-content: space-between;
   margin-top: 6px;
   font-size: 11px;
   color: var(--ff-subtle);
 }
-.finflow-landing .ff-wealth-parts {
+.nummo-landing .ff-wealth-parts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
@@ -3080,32 +3080,32 @@
   padding-top: 14px;
   border-top: 1px solid var(--ff-border);
 }
-.finflow-landing .ff-wealth-parts dt {
+.nummo-landing .ff-wealth-parts dt {
   font-size: 12px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-wealth-parts dd {
+.nummo-landing .ff-wealth-parts dd {
   margin: 2px 0 0;
   font-size: 13px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-.finflow-landing .ff-wealth-debt {
+.nummo-landing .ff-wealth-debt {
   margin-top: 18px;
   padding: 16px;
   border-radius: 16px;
   background: var(--ff-surface);
 }
-.finflow-landing .ff-wealth-debt-head {
+.nummo-landing .ff-wealth-debt-head {
   display: grid;
   gap: 10px;
 }
-.finflow-landing .ff-wealth-debt-head strong {
+.nummo-landing .ff-wealth-debt-head strong {
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
 }
-.finflow-landing .ff-wealth-toggle {
+.nummo-landing .ff-wealth-toggle {
   display: flex;
   gap: 4px;
   padding: 3px;
@@ -3114,7 +3114,7 @@
   background: var(--ff-soft);
   min-width: 0;
 }
-.finflow-landing .ff-wealth-toggle button {
+.nummo-landing .ff-wealth-toggle button {
   flex: 1;
   min-height: 44px;
   padding: 6px 12px;
@@ -3123,26 +3123,26 @@
   font-weight: 550;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-wealth-toggle button[aria-pressed="true"] {
+.nummo-landing .ff-wealth-toggle button[aria-pressed="true"] {
   background: var(--ff-surface);
   color: var(--ff-accent);
   box-shadow: 0 1px 3px #0000001a;
 }
-.finflow-landing .ff-wealth-plan {
+.nummo-landing .ff-wealth-plan {
   margin-top: 12px;
 }
-.finflow-landing .ff-wealth-plan p {
+.nummo-landing .ff-wealth-plan p {
   font-size: 14px;
   line-height: 1.6;
   color: var(--ff-text);
 }
-.finflow-landing .ff-wealth-plan p > span {
+.nummo-landing .ff-wealth-plan p > span {
   color: var(--ff-muted);
 }
-.finflow-landing .ff-wealth-plan strong {
+.nummo-landing .ff-wealth-plan strong {
   font-weight: 600;
 }
-.finflow-landing .ff-wealth-plan ol {
+.nummo-landing .ff-wealth-plan ol {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -3151,7 +3151,7 @@
   padding: 0;
   margin: 10px 0 0;
 }
-.finflow-landing .ff-wealth-plan li {
+.nummo-landing .ff-wealth-plan li {
   counter-increment: payoff;
   padding: 3px 9px;
   border-radius: 7px;
@@ -3159,31 +3159,31 @@
   font-size: 12px;
   line-height: 1.5;
 }
-.finflow-landing .ff-wealth-plan li::before {
+.nummo-landing .ff-wealth-plan li::before {
   content: counter(payoff) ". ";
   color: var(--ff-accent);
   font-weight: 600;
 }
-.finflow-landing .ff-wealth-plan small {
+.nummo-landing .ff-wealth-plan small {
   display: block;
   margin-top: 10px;
   font-size: 12px;
   color: var(--ff-muted);
 }
-.finflow-landing .ff-calculators {
+.nummo-landing .ff-calculators {
   min-width: 0;
   padding-top: 8px;
 }
-.finflow-landing .ff-calculators h3 {
+.nummo-landing .ff-calculators h3 {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 17px;
 }
-.finflow-landing .ff-calculators h3 > svg {
+.nummo-landing .ff-calculators h3 > svg {
   color: var(--ff-accent);
 }
-.finflow-landing .ff-calculators ul {
+.nummo-landing .ff-calculators ul {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -3191,53 +3191,53 @@
   padding: 0;
   margin: 14px 0 0;
 }
-.finflow-landing .ff-calculators li {
+.nummo-landing .ff-calculators li {
   padding: 6px 12px;
   border: 1px solid var(--ff-border);
   border-radius: 999px;
   font-size: 13px;
   line-height: 1.5;
 }
-.finflow-landing .ff-calculators .ff-fineprint {
+.nummo-landing .ff-calculators .ff-fineprint {
   margin-top: 12px;
 }
 
 @media (min-width: 640px) {
-  .finflow-landing .ff-assistant-more {
+  .nummo-landing .ff-assistant-more {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 32px;
   }
-  .finflow-landing .ff-wealth-card {
+  .nummo-landing .ff-wealth-card {
     padding: 26px;
   }
-  .finflow-landing .ff-wealth-debt-head {
+  .nummo-landing .ff-wealth-debt-head {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
   }
-  .finflow-landing .ff-wealth-toggle button {
+  .nummo-landing .ff-wealth-toggle button {
     flex: none;
   }
-  .finflow-landing .ff-assistant-receipt {
+  .nummo-landing .ff-assistant-receipt {
     width: auto;
   }
-  .finflow-landing .ff-assistant-proposal {
+  .nummo-landing .ff-assistant-proposal {
     margin-right: 16px;
   }
 }
 @media (min-width: 900px) {
-  .finflow-landing .ff-wealth {
+  .nummo-landing .ff-wealth {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 40px 56px;
   }
-  .finflow-landing .ff-calculators {
+  .nummo-landing .ff-calculators {
     grid-column: 1 / -1;
   }
 }
 @media (min-width: 1025px) {
-  .finflow-landing .ff-wealth {
+  .nummo-landing .ff-wealth {
     column-gap: 88px;
   }
-  .finflow-landing .ff-assistant-more {
+  .nummo-landing .ff-assistant-more {
     margin-top: 40px;
     padding-inline: 50px;
   }

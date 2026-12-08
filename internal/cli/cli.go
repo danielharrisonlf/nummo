@@ -16,16 +16,16 @@ import (
 	"syscall"
 	"time"
 
-	"finflow/internal/client"
-	"finflow/internal/config"
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/httpapi"
-	"finflow/internal/mcp"
-	"finflow/internal/service"
-	"finflow/internal/spaces"
-	"finflow/internal/store"
-	"finflow/internal/webui"
+	"nummo/internal/client"
+	"nummo/internal/config"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/httpapi"
+	"nummo/internal/mcp"
+	"nummo/internal/service"
+	"nummo/internal/spaces"
+	"nummo/internal/store"
+	"nummo/internal/webui"
 
 	"github.com/spf13/cobra"
 )
@@ -33,15 +33,15 @@ import (
 type rootOpts struct {
 	apiURL string
 	token  string
-	// space é o espaço escolhido com --espaco (padrão: FINFLOW_SPACE ou pessoal).
+	// space é o espaço escolhido com --espaco (padrão: NUMMO_SPACE ou pessoal).
 	space string
 }
 
-// spaceSlug devolve o espaço escolhido (--espaco, senão FINFLOW_SPACE); vazio = pessoal.
+// spaceSlug devolve o espaço escolhido (--espaco, senão NUMMO_SPACE); vazio = pessoal.
 func (o *rootOpts) spaceSlug() string {
 	slug := strings.TrimSpace(o.space)
 	if slug == "" {
-		slug = strings.TrimSpace(os.Getenv("FINFLOW_SPACE"))
+		slug = config.Getenv("SPACE")
 	}
 	slug = strings.ToLower(slug)
 	if slug == domain.DefaultSpaceSlug {
@@ -97,16 +97,16 @@ func NewRootCmd() *cobra.Command {
 	opts := &rootOpts{}
 
 	root := &cobra.Command{
-		Use:           "finflow",
-		Short:         "FinFlow — controle financeiro pessoal (servidor, CLI e MCP em binário único)",
+		Use:           "nummo",
+		Short:         "Nummo — controle financeiro pessoal (servidor, CLI e MCP em binário único)",
 		Version:       "0.1.0",
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
 	root.SetFlagErrorFunc(flagError)
-	root.PersistentFlags().StringVar(&opts.apiURL, "api", "", "URL da API remota (se omitido e sem FINFLOW_API_URL, acessa o banco local direto)")
-	root.PersistentFlags().StringVar(&opts.token, "token", "", "Token ou senha da API remota (padrão: FINFLOW_TOKEN ou FINFLOW_PASSWORD)")
-	root.PersistentFlags().StringVar(&opts.space, "espaco", "", "Espaço (slug) a usar, ex.: casa ou empresa (padrão: FINFLOW_SPACE ou pessoal)")
+	root.PersistentFlags().StringVar(&opts.apiURL, "api", "", "URL da API remota (se omitido e sem NUMMO_API_URL, acessa o banco local direto)")
+	root.PersistentFlags().StringVar(&opts.token, "token", "", "Token ou senha da API remota (padrão: NUMMO_TOKEN ou NUMMO_PASSWORD)")
+	root.PersistentFlags().StringVar(&opts.space, "espaco", "", "Espaço (slug) a usar, ex.: casa ou empresa (padrão: NUMMO_SPACE ou pessoal)")
 
 	root.AddCommand(
 		cmdServe(),
@@ -149,10 +149,10 @@ const shutdownTimeout = 10 * time.Second
 
 // logDatabase informa em stderr qual banco foi aberto (caminho absoluto no caso do SQLite).
 func logDatabase(w io.Writer, cmdName string, database *db.DB) {
-	fmt.Fprintf(w, "finflow %s: banco %s -> %s\n", cmdName, database.Dialect, database.Target)
+	fmt.Fprintf(w, "nummo %s: banco %s -> %s\n", cmdName, database.Dialect, database.Target)
 }
 
-// openBackend escolhe HTTP quando --api ou FINFLOW_API_URL está definido; senão abre o banco local direto.
+// openBackend escolhe HTTP quando --api ou NUMMO_API_URL está definido; senão abre o banco local direto.
 func openBackend(ctx context.Context, opts *rootOpts) (backend client.Backend, modeLabel string, cleanup func(), err error) {
 	return openBackendLogged(ctx, opts, nil, "")
 }
@@ -161,7 +161,7 @@ func openBackend(ctx context.Context, opts *rootOpts) (backend client.Backend, m
 func openBackendLogged(ctx context.Context, opts *rootOpts, logTo io.Writer, cmdName string) (backend client.Backend, modeLabel string, cleanup func(), err error) {
 	remote := strings.TrimSpace(opts.apiURL)
 	if remote == "" {
-		remote = strings.TrimSpace(os.Getenv("FINFLOW_API_URL"))
+		remote = config.Getenv("API_URL")
 	}
 	slug := opts.spaceSlug()
 	if remote != "" {
@@ -217,7 +217,7 @@ func (l *localData) services(ctx context.Context, slug string) (*service.Service
 	svcs, err := l.reg.Services(ctx, slug)
 	var appErr *service.AppError
 	if errors.As(err, &appErr) && appErr.Status == http.StatusNotFound {
-		return nil, fmt.Errorf("espaço %q não encontrado — veja `finflow espacos`", slug)
+		return nil, fmt.Errorf("espaço %q não encontrado — veja `nummo espacos`", slug)
 	}
 	return svcs, err
 }
@@ -255,7 +255,7 @@ func resolveAccount(ctx context.Context, b client.Backend, ref, label string) (d
 		return domain.Account{}, err
 	}
 	if len(accounts) == 0 {
-		return domain.Account{}, errors.New("nenhuma conta cadastrada — crie uma no app ou rode `finflow seed`")
+		return domain.Account{}, errors.New("nenhuma conta cadastrada — crie uma no app ou rode `nummo seed`")
 	}
 	if strings.TrimSpace(ref) == "" {
 		return accounts[0], nil
@@ -308,7 +308,7 @@ func cmdServe() *cobra.Command {
 			if port > 0 {
 				cfg.Port = port
 			}
-			// Só esta máquina por padrão; --lan (ou FINFLOW_LAN=1) abre para a rede local e exige senha.
+			// Só esta máquina por padrão; --lan (ou NUMMO_LAN=1) abre para a rede local e exige senha.
 			lan = lan || lanFromEnv()
 			if err := checkLAN(lan, cfg.Password); err != nil {
 				return err
@@ -363,7 +363,7 @@ func cmdServe() *cobra.Command {
 			}()
 
 			shownHost := displayHost(cfg.Host)
-			fmt.Fprintf(out, "FinFlow rodando em http://%s:%d (API: /api, banco: %s -> %s)\n", shownHost, cfg.Port, database.Dialect, database.Target)
+			fmt.Fprintf(out, "Nummo rodando em http://%s:%d (API: /api, banco: %s -> %s)\n", shownHost, cfg.Port, database.Dialect, database.Target)
 			if hasWeb {
 				fmt.Fprintf(out, "Interface web disponível em http://%s:%d\n", shownHost, cfg.Port)
 			} else {
@@ -378,7 +378,7 @@ func cmdServe() *cobra.Command {
 
 			select {
 			case sig := <-sigCh:
-				fmt.Fprintf(out, "\nEncerrando FinFlow (%v)...\n", sig)
+				fmt.Fprintf(out, "\nEncerrando Nummo (%v)...\n", sig)
 				shutCtx, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
 				defer cancel()
 				if err := httpSrv.Shutdown(shutCtx); err != nil {
@@ -396,7 +396,7 @@ func cmdServe() *cobra.Command {
 	}
 	cmd.Flags().IntVar(&port, "port", 0, "porta HTTP (padrão: API_PORT ou 3333)")
 	cmd.Flags().StringVar(&host, "host", "", "endereço de bind (padrão: API_HOST ou 127.0.0.1, só esta máquina)")
-	cmd.Flags().BoolVar(&lan, "lan", false, "escuta em 0.0.0.0 para abrir no celular pela rede local (exige FINFLOW_PASSWORD; também FINFLOW_LAN=1)")
+	cmd.Flags().BoolVar(&lan, "lan", false, "escuta em 0.0.0.0 para abrir no celular pela rede local (exige NUMMO_PASSWORD; também NUMMO_LAN=1)")
 	cmd.Flags().BoolVar(&autoSeed, "seed", false, "popula o banco com dados de exemplo se estiver vazio")
 	return cmd
 }
@@ -647,7 +647,7 @@ func cmdSimpleTx(opts *rootOpts, name string, txType domain.TransactionType, cat
 
 	cmd := &cobra.Command{
 		Use:   name + " <valor> <descricao...>",
-		Short: fmt.Sprintf("Lança uma %s (ex.: finflow %s 45,90 almoço --categoria alimentacao)", name, name),
+		Short: fmt.Sprintf("Lança uma %s (ex.: nummo %s 45,90 almoço --categoria alimentacao)", name, name),
 		Args:  cobra.MinimumNArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			out := cmd.OutOrStdout()
@@ -711,7 +711,7 @@ func cmdTransferir(opts *rootOpts) *cobra.Command {
 
 	cmd := &cobra.Command{
 		Use:   "transferir <valor>",
-		Short: "Transfere entre contas (ex.: finflow transferir 500 --de Nubank --para XP)",
+		Short: "Transfere entre contas (ex.: nummo transferir 500 --de Nubank --para XP)",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			out := cmd.OutOrStdout()
@@ -1055,7 +1055,7 @@ func cmdGuardar(opts *rootOpts) *cobra.Command {
 
 	cmd := &cobra.Command{
 		Use:   "guardar <valor>",
-		Short: "Aporta em uma meta (ex.: finflow guardar 200 --meta reserva)",
+		Short: "Aporta em uma meta (ex.: nummo guardar 200 --meta reserva)",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			out := cmd.OutOrStdout()
@@ -1134,7 +1134,7 @@ func cmdExportar(opts *rootOpts) *cobra.Command {
 			}
 			file := saida
 			if file == "" {
-				file = "finflow-extrato." + formato
+				file = "nummo-extrato." + formato
 			}
 			absFile, err := filepath.Abs(file)
 			if err != nil {
@@ -1179,12 +1179,12 @@ func cmdStatus(opts *rootOpts) *cobra.Command {
 				return err
 			}
 
-			fmt.Fprintln(out, cGreen("✔ FinFlow pronto ("+mode+")"))
+			fmt.Fprintln(out, cGreen("✔ Nummo pronto ("+mode+")"))
 			fmt.Fprintf(out, "  Saldo consolidado: %s\n", money(summary.TotalBalanceCents, false))
 			if auth.Required {
 				fmt.Fprintf(out, "  Autenticação: %s\n", cGreen("protegida por senha"))
 			} else {
-				fmt.Fprintf(out, "  Autenticação: %s\n", cDim("modo aberto (defina FINFLOW_PASSWORD para proteger)"))
+				fmt.Fprintf(out, "  Autenticação: %s\n", cDim("modo aberto (defina NUMMO_PASSWORD para proteger)"))
 			}
 			tgMsg := cDim("bot não configurado")
 			if tg.Configured {

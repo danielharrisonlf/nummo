@@ -4,17 +4,17 @@ import (
 	"encoding/json"
 	"testing"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/spaces"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/spaces"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 func TestSystemSeed(t *testing.T) {
-	t.Setenv("FINFLOW_PASSWORD", "")
+	t.Setenv("NUMMO_PASSWORD", "")
 	testutil.ForEachDialect(t, func(t *testing.T, database *db.DB) {
 		base := service.New(store.New(database), nil)
 		srv := httpapi.NewServer(base, httpapi.ServerOptions{})
@@ -33,7 +33,7 @@ func TestSystemSeed(t *testing.T) {
 }
 
 func TestSystemSeedRequiresEmptyDatabase(t *testing.T) {
-	t.Setenv("FINFLOW_PASSWORD", "")
+	t.Setenv("NUMMO_PASSWORD", "")
 	base := service.New(store.New(testutil.Open(t, db.DialectSQLite)), nil)
 	srv := httpapi.NewServer(base, httpapi.ServerOptions{})
 	// Qualquer dado do usuário (aqui só uma tag, sem contas) bloqueia o seed.
@@ -45,7 +45,7 @@ func TestSystemSeedRequiresEmptyDatabase(t *testing.T) {
 }
 
 func TestSystemSeedSpaceKinds(t *testing.T) {
-	t.Setenv("FINFLOW_PASSWORD", "")
+	t.Setenv("NUMMO_PASSWORD", "")
 	base := service.New(store.New(testutil.Open(t, db.DialectSQLite)), nil)
 	reg := spaces.New(base, spaces.Options{DataDir: t.TempDir()})
 	t.Cleanup(func() { _ = reg.Close() })
@@ -81,7 +81,7 @@ func TestSystemSeedSpaceKinds(t *testing.T) {
 }
 
 func TestSystemInfoBrowserRuntime(t *testing.T) {
-	t.Setenv("FINFLOW_PASSWORD", "")
+	t.Setenv("NUMMO_PASSWORD", "")
 	base := service.New(store.New(testutil.Open(t, db.DialectSQLite)), nil)
 	server := decodeBody[map[string]any](t, doReq(t, httpapi.NewServer(base, httpapi.ServerOptions{}), "GET", "/api/system/info", nil, nil))
 	if server["runtime"] != httpapi.RuntimeServer {

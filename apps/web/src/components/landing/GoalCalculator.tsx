@@ -101,7 +101,7 @@ export function GoalCalculator() {
           </div>
         </div>
         <a className="ff-text-link" href="#demonstracao">
-          Conheça o FinFlow
+          Conheça o Nummo
           <ArrowUpRight size={16} />
         </a>
         <p className="ff-fineprint">

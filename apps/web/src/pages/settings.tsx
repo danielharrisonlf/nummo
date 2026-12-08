@@ -1,5 +1,5 @@
-import type { Settings } from "@finflow/contracts";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { Settings } from "@nummo/contracts";
 import { Check, HardDrive, Settings as SettingsIcon } from "lucide-react";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -292,12 +292,12 @@ export function SettingsPage() {
               <div>
                 <h2 className="text-sm font-semibold text-app-text">Dados locais</h2>
                 <p className="mt-1 text-sm text-app-muted">
-                  Seus dados ficam num arquivo SQLite neste computador, gravado pelo próprio
-                  FinFlow. Nada é enviado para servidores externos. Para fazer backup, copie esse
-                  arquivo ou exporte a planilha anual em Planilhas.
+                  Seus dados ficam num arquivo SQLite neste computador, gravado pelo próprio Nummo.
+                  Nada é enviado para servidores externos. Para fazer backup, copie esse arquivo ou
+                  exporte a planilha anual em Planilhas.
                 </p>
                 <p className="mt-2 text-sm text-app-muted" data-testid="use-in-browser">
-                  Usar no navegador: o FinFlow também abre sem instalar, no celular ou em outro
+                  Usar no navegador: o Nummo também abre sem instalar, no celular ou em outro
                   computador, em{" "}
                   <a
                     href={HOSTED_APP_URL}
@@ -305,7 +305,7 @@ export function SettingsPage() {
                     rel="noopener noreferrer"
                     className="font-medium text-income underline-offset-4 hover:underline"
                   >
-                    finflow-landing-umber.vercel.app/app
+                    nummo-app.vercel.app/app
                   </a>
                   . Lá os dados ficam no navegador; para levá-los, use o backup (.db) deste arquivo.
                 </p>

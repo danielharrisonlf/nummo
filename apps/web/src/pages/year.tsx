@@ -1,4 +1,4 @@
-import type { YearOverview } from "@finflow/contracts";
+import type { YearOverview } from "@nummo/contracts";
 import { CalendarRange } from "lucide-react";
 import { useState } from "react";
 import { Card } from "../components/ui/card";

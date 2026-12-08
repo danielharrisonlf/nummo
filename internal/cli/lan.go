@@ -2,8 +2,9 @@ package cli
 
 import (
 	"errors"
-	"os"
 	"strings"
+
+	"nummo/internal/config"
 )
 
 // Version é a versão do binário (preenchida pelo main a partir de -X main.version) e aparece em
@@ -16,13 +17,13 @@ const (
 	lanBind       = "0.0.0.0"
 )
 
-// errLANWithoutPassword impede expor o FinFlow na rede sem senha.
-var errLANWithoutPassword = errors.New("o modo rede local (--lan ou FINFLOW_LAN=1) exige uma senha: defina FINFLOW_PASSWORD " +
+// errLANWithoutPassword impede expor o Nummo na rede sem senha.
+var errLANWithoutPassword = errors.New("o modo rede local (--lan ou NUMMO_LAN=1) exige uma senha: defina NUMMO_PASSWORD " +
 	"(no .env ou no ambiente) antes de iniciar — sem ela, qualquer aparelho conectado à sua rede veria e alteraria seus dados")
 
-// lanFromEnv lê FINFLOW_LAN (1, true, yes, sim ou on).
+// lanFromEnv lê NUMMO_LAN (1, true, yes, sim ou on).
 func lanFromEnv() bool {
-	switch strings.ToLower(strings.TrimSpace(os.Getenv("FINFLOW_LAN"))) {
+	switch strings.ToLower(config.Getenv("LAN")) {
 	case "1", "true", "yes", "sim", "on":
 		return true
 	}
@@ -43,7 +44,7 @@ func resolveBindHost(flagHost, envHost string, lan bool) string {
 	return localhostBind
 }
 
-// checkLAN recusa o modo rede local sem FINFLOW_PASSWORD.
+// checkLAN recusa o modo rede local sem NUMMO_PASSWORD.
 func checkLAN(lan bool, password string) error {
 	if lan && strings.TrimSpace(password) == "" {
 		return errLANWithoutPassword

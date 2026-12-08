@@ -1,4 +1,4 @@
-import type { BalanceBand, SpendType } from "@finflow/contracts";
+import type { BalanceBand, SpendType } from "@nummo/contracts";
 
 /** Faixas de saldo projetado (método da planilha diária). Cores em styles.css. */
 export const BAND_META: Record<BalanceBand, { label: string; color: string }> = {

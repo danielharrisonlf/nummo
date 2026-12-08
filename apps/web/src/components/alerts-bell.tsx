@@ -1,4 +1,4 @@
-import type { Alert, AlertSeverity } from "@finflow/contracts";
+import type { Alert, AlertSeverity } from "@nummo/contracts";
 import {
   AlertOctagon,
   AlertTriangle,

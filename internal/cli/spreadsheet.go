@@ -7,9 +7,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"finflow/internal/client"
-	"finflow/internal/domain"
-	"finflow/internal/service"
+	"nummo/internal/client"
+	"nummo/internal/domain"
+	"nummo/internal/service"
 )
 
 // ───────────────────────── importar ─────────────────────────
@@ -132,7 +132,7 @@ func exportYearWorkbook(cmd *cobra.Command, b client.Backend, ano int, saida str
 		if year != nil {
 			y = *year
 		}
-		file = fmt.Sprintf("finflow-planilha-%d.xlsx", y)
+		file = fmt.Sprintf("nummo-planilha-%d.xlsx", y)
 	}
 	absFile, err := filepath.Abs(file)
 	if err != nil {

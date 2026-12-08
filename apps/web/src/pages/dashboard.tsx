@@ -1,4 +1,4 @@
-import type { CashflowPoint, CategorySlice } from "@finflow/contracts";
+import type { CashflowPoint, CategorySlice } from "@nummo/contracts";
 import { ArrowDownRight, ArrowUpRight, CalendarClock, CreditCard, Lightbulb } from "lucide-react";
 import { NetWorthChart, PaceChart, SpendTodayTile } from "../components/dashboard-charts";
 import {

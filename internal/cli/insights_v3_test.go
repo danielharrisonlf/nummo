@@ -6,11 +6,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	"finflow/internal/db"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 func TestLocalInsightsV3(t *testing.T) {
@@ -30,7 +30,7 @@ func TestLocalInsightsV3(t *testing.T) {
 
 func TestRemoteInsightsV3(t *testing.T) {
 	isolateEnv(t)
-	t.Setenv("FINFLOW_DB_PATH", filepath.Join(t.TempDir(), "nao-usar.db"))
+	t.Setenv("NUMMO_DB_PATH", filepath.Join(t.TempDir(), "nao-usar.db"))
 	database := testutil.Open(t, db.DialectSQLite)
 	st := store.New(database)
 	if _, err := store.Seed(context.Background(), st); err != nil {
@@ -38,7 +38,7 @@ func TestRemoteInsightsV3(t *testing.T) {
 	}
 	srv := httptest.NewServer(httpapi.NewServer(service.New(st, nil), httpapi.ServerOptions{}))
 	t.Cleanup(srv.Close)
-	t.Setenv("FINFLOW_API_URL", srv.URL)
+	t.Setenv("NUMMO_API_URL", srv.URL)
 
 	mustRun(t, "assinaturas")
 	mustRun(t, "alertas")

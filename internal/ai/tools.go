@@ -13,8 +13,8 @@ import (
 	"github.com/anthropics/anthropic-sdk-go/v2"
 	"github.com/google/uuid"
 
-	"finflow/internal/domain"
-	"finflow/internal/service"
+	"nummo/internal/domain"
+	"nummo/internal/service"
 )
 
 // Tipos de proposta (evento SSE `proposal`).

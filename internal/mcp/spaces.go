@@ -4,12 +4,12 @@ import (
 	"context"
 	"encoding/json"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // ───────────────────────── Tools: divisão (Casa) e empresa (v3 fase 2) ─────────────────────────
-// Operam no espaço do servidor MCP (`finflow mcp --espaco <slug>` / FINFLOW_SPACE ou o cabeçalho
-// X-FinFlow-Space no MCP via HTTP).
+// Operam no espaço do servidor MCP (`nummo mcp --espaco <slug>` / NUMMO_SPACE ou o cabeçalho
+// X-Nummo-Space no MCP via HTTP).
 
 func spacesTools() []toolDef {
 	return []toolDef{

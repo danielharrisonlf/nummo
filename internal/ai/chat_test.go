@@ -9,11 +9,11 @@ import (
 
 	"github.com/anthropics/anthropic-sdk-go/v2"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 const testKey = "sk-ant-test-0000000000000000000000"

@@ -1,14 +1,14 @@
 import type * as Client from "../src/runtime/client";
 
 // No build do servidor (binário), `src/runtime/client` é trocado por este módulo (vite-plugin.ts):
-// o app usa a API do FinFlow local e não carrega o worker nem o SQLite do navegador, que de outro
+// o app usa a API do Nummo local e não carrega o worker nem o SQLite do navegador, que de outro
 // modo entrariam no binário como arquivos sem uso. Os tipos seguem o cliente real, então uma
 // mudança de assinatura lá quebra o typecheck aqui.
 
 export type { RuntimeInfo } from "../src/runtime/client";
 
 const unavailable = () =>
-  Promise.reject(new Error("o runtime do navegador não existe no FinFlow instalado"));
+  Promise.reject(new Error("o runtime do navegador não existe no Nummo instalado"));
 
 export const isBrowserRuntime: typeof Client.isBrowserRuntime = false;
 export const startRuntime: typeof Client.startRuntime = unavailable;

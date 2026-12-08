@@ -6,11 +6,15 @@ import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { build } from "vite";
 
-// Publish the approved portable landing at / and FinFlow in the browser at /app/
+// Publish the approved portable landing at / and Nummo in the browser at /app/
 // (docs/browser-runtime-contract.md §5). The app is the `pnpm build:browser` output.
 const web = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const workspace = resolve(web, "../..");
+// Repositório irmão com o vínculo do projeto na Vercel: o nome "finflow-landing" (antes FinFlow) é o
+// do projeto já publicado e continua valendo.
 const publicRepo = resolve(workspace, "../finflow-landing");
+// Endereço público (canonical, og:url e o manifest do pacote). Troque só aqui ao mudar o domínio.
+const PUBLIC_URL = "https://nummo-app.vercel.app/";
 const stage = join(web, "test-results/vercel-landing");
 const source = join(web, "src/components/landing");
 const browserApp = join(web, "dist-browser");
@@ -42,9 +46,16 @@ for (const name of await readdir(source)) {
 for (const name of ["geist-latin.woff2", "OFL.txt"]) {
   await copyFile(join(web, "public/fonts", name), join(stage, "public/fonts", name));
 }
-for (const name of ["robots.txt", "sitemap.xml"]) {
-  await copyFile(join(publicRepo, "public", name), join(stage, "public", name));
-}
+// robots.txt e sitemap.xml saem do PUBLIC_URL (o repositório irmão ainda aponta para o domínio antigo).
+const today = new Date().toISOString().slice(0, 10);
+await writeFile(
+  join(stage, "public", "robots.txt"),
+  `User-agent: *\nAllow: /\nSitemap: ${PUBLIC_URL}sitemap.xml\n`,
+);
+await writeFile(
+  join(stage, "public", "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${PUBLIC_URL}</loc><lastmod>${today}</lastmod></url><url><loc>${PUBLIC_URL}app/</loc><lastmod>${today}</lastmod></url></urlset>\n`,
+);
 let html = await readFile(join(web, "index.html"), "utf8");
 html = html
   .replace(/\s*<link\b(?=[^>]*(?:fonts\.googleapis\.com|fonts\.gstatic\.com))[^>]*>/g, "")
@@ -55,20 +66,20 @@ html = html
     "",
   )
   .replace(
-    "<title>FinFlow</title>",
-    "<title>FinFlow — finanças pessoais de código aberto, no seu computador</title>",
+    "<title>Nummo</title>",
+    "<title>Nummo — finanças pessoais de código aberto, no seu computador</title>",
   )
   .replace(
     "</head>",
-    `<link rel="canonical" href="https://finflow-landing-umber.vercel.app/" />
-    <meta property="og:url" content="https://finflow-landing-umber.vercel.app/" />
+    `<link rel="canonical" href="${PUBLIC_URL}" />
+    <meta property="og:url" content="${PUBLIC_URL}" />
     <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>`,
   );
 await writeFile(join(stage, "index.html"), html);
 await writeFile(
   join(stage, "package.json"),
-  JSON.stringify({ name: "finflow-public-landing", private: true, type: "module" }, null, 2),
+  JSON.stringify({ name: "nummo-public-landing", private: true, type: "module" }, null, 2),
 );
 await writeFile(
   join(stage, "src/main.tsx"),
@@ -127,7 +138,7 @@ await writeFile(
           headers: { "Cache-Control": "public, max-age=31536000, immutable" },
           continue: true,
         },
-        // FinFlow in the browser. index.html, sw.js and the SPA routes always revalidate, so a
+        // Nummo in the browser. index.html, sw.js and the SPA routes always revalidate, so a
         // deploy reaches open apps through the service worker update prompt.
         { src: "/app", status: 308, headers: { Location: "/app/" } },
         { src: "/app/(.*)", headers: { "Cache-Control": "no-cache" }, continue: true },
@@ -176,7 +187,7 @@ await writeFile(
       source: "apps/web/src/components/landing",
       sourceHashes,
       project: project.projectName,
-      productionUrl: "https://finflow-landing-umber.vercel.app/",
+      productionUrl: PUBLIC_URL,
       app: { path: "/app/", source: "apps/web/dist-browser", serviceWorker: swVersion ?? null },
     },
     null,

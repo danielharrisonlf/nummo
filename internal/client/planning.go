@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // PlanningBackend reúne insights (visão geral, projeção, ano, compromissos) e recorrências.

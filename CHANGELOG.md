@@ -1,8 +1,30 @@
 # Changelog
 
-Todas as mudanças relevantes do FinFlow. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/) com a convenção pré-1.0 descrita em [.claude/skills/finflow-release](.claude/skills/finflow-release/SKILL.md): antes da 1.0.0, quebra sobe o MINOR e funcionalidade compatível sobe o PATCH. Os pacotes de cada versão ficam em [Releases](https://github.com/danielharrisonlf/finflow/releases).
+Nummo — antes chamado FinFlow.
+
+Todas as mudanças relevantes do Nummo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e os números seguem o formato do [SemVer](https://semver.org/lang/pt-BR/) com a política descrita em [.claude/skills/nummo-release](.claude/skills/nummo-release/SKILL.md): toda release sobe o PATCH (0.6.1 → 0.6.2 → 0.6.3…) e uma mudança incompatível só sai depois de ganhar um caminho compatível (migração, alias ou fallback). As entradas até a 0.6.1 usam o nome da época (FinFlow). Os pacotes de cada versão ficam em [Releases](https://github.com/danielharrisonlf/nummo/releases).
 
 ## [Não lançado]
+
+## [0.6.2] — 2026-12-08
+
+Compatível com a 0.6.1: dados, configurações e links antigos continuam funcionando.
+
+### Alterações
+
+- **FinFlow agora se chama Nummo**: interface, landing (marca "nummo." e ícone "N"), títulos, PWA, README, CLI (`nummo`), mensagens do Telegram, servidor MCP (`"nummo"` no `initialize`) e o prompt do assistente. Repositório em `github.com/danielharrisonlf/nummo` (os endereços antigos redirecionam).
+- Binário `nummo`/`nummo.exe` e pacotes `nummo-<sistema>-<arquitetura>.zip|.tar.gz`; cada release também publica as cópias com o nome antigo `finflow-*` (mesmos bytes, no `checksums.txt`), para links antigos continuarem funcionando.
+- Variáveis de ambiente `NUMMO_*` (`NUMMO_DB_PATH`, `NUMMO_TZ`, `NUMMO_PASSWORD`, `NUMMO_API_URL`…); cada `FINFLOW_*` antiga continua valendo quando a nova não está definida (também no Docker Compose e nos instaladores).
+- Cabeçalho do espaço `X-Nummo-Space`; o antigo `X-FinFlow-Space` continua aceito (e liberado no CORS).
+- Pasta de dados padrão `<pasta de configuração>/nummo/nummo.db`: sem caminho explícito, a primeira execução (duplo clique, `serve`, CLI local ou MCP) move a pasta `finflow` e renomeia `finflow.db` (com `-wal` e `-shm`). Se os arquivos estiverem em uso, usa o local antigo nessa execução e avisa; nada é apagado. O log do duplo clique vira `nummo-desktop.log`.
+- Instaladores: o comando `finflow` (ou o `finflow.exe` da instalação antiga) passa a abrir o Nummo, mantendo atalhos e configurações de MCP.
+- Política de versões: toda release sobe o PATCH, como no PC Remote; MINOR/MAJOR só a pedido explícito. A skill virou `.claude/skills/nummo-release`.
+- Docker: serviço `app`, volume `finflow_data` e banco `/data/finflow.db` mantêm os nomes (dados preservados); imagem local `nummo:local`, contêiner `nummo`. O serviço opcional `db` mantém usuário/banco `finflow` e o volume `finflow_pgdata`.
+- Navegador (`/app/`): os dados continuam no mesmo lugar do OPFS e as preferências salvas (tema, espaço ativo, privacidade, histórico do assistente) são mantidas.
+
+### Correções
+
+- `LEIA-ME.txt` do Windows: o caminho do log do duplo clique saía com caracteres de controle no lugar das barras.
 
 ## [0.6.1] — 2026-12-05
 
@@ -118,10 +140,11 @@ Primeira versão distribuída como binário único, gratuito e de código aberto
 
 - API NestJS, CLI Node e servidor MCP em Node substituídos pelo binário Go.
 
-[Não lançado]: https://github.com/danielharrisonlf/finflow/compare/v0.6.1...HEAD
-[0.6.1]: https://github.com/danielharrisonlf/finflow/releases/tag/v0.6.1
-[0.6.0]: https://github.com/danielharrisonlf/finflow/releases/tag/v0.6.0
-[0.5.0]: https://github.com/danielharrisonlf/finflow/releases/tag/v0.5.0
-[0.4.0]: https://github.com/danielharrisonlf/finflow/releases/tag/v0.4.0
-[0.3.0]: https://github.com/danielharrisonlf/finflow/releases/tag/v0.3.0
-[0.2.0]: https://github.com/danielharrisonlf/finflow/releases/tag/v0.2.0
+[Não lançado]: https://github.com/danielharrisonlf/nummo/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/danielharrisonlf/nummo/releases/tag/v0.6.2
+[0.6.1]: https://github.com/danielharrisonlf/nummo/releases/tag/v0.6.1
+[0.6.0]: https://github.com/danielharrisonlf/nummo/releases/tag/v0.6.0
+[0.5.0]: https://github.com/danielharrisonlf/nummo/releases/tag/v0.5.0
+[0.4.0]: https://github.com/danielharrisonlf/nummo/releases/tag/v0.4.0
+[0.3.0]: https://github.com/danielharrisonlf/nummo/releases/tag/v0.3.0
+[0.2.0]: https://github.com/danielharrisonlf/nummo/releases/tag/v0.2.0

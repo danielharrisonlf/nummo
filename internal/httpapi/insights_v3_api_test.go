@@ -10,12 +10,12 @@ import (
 	"strings"
 	"testing"
 
-	"finflow/internal/db"
-	"finflow/internal/domain"
-	"finflow/internal/httpapi"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/db"
+	"nummo/internal/domain"
+	"nummo/internal/httpapi"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 type staticResolver map[string]string
@@ -32,7 +32,7 @@ func TestInsightsV3API(t *testing.T) {
 }
 
 func runInsightsV3API(t *testing.T, database *db.DB) {
-	t.Setenv("FINFLOW_PASSWORD", "")
+	t.Setenv("NUMMO_PASSWORD", "")
 	t.Setenv("TELEGRAM_BOT_TOKEN", "")
 	svcs := service.New(store.New(database), nil)
 	srv := httpapi.NewServer(svcs, httpapi.ServerOptions{})

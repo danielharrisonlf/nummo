@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // ───────────────────────── Prévia de link de desejo (SSRF-safe) ─────────────────────────
@@ -21,7 +21,7 @@ const (
 	linkPreviewTimeout      = 5 * time.Second
 	linkPreviewMaxBytes     = 1 << 20 // 1 MiB
 	linkPreviewMaxRedirects = 3
-	linkPreviewUserAgent    = "Mozilla/5.0 (compatible; FinFlowLinkPreview/1.0)"
+	linkPreviewUserAgent    = "Mozilla/5.0 (compatible; NummoLinkPreview/1.0)"
 )
 
 // errBlockedAddress indica destino proibido (loopback, rede privada, link-local...).

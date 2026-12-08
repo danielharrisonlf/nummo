@@ -1,5 +1,5 @@
-import type { Budget } from "@finflow/contracts";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { Budget } from "@nummo/contracts";
 import { ChartPie, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";

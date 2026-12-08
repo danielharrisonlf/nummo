@@ -79,7 +79,7 @@ func TestDateUtilCases(t *testing.T) {
 // withClock fixa o relógio e o fuso de negócio durante o teste.
 func withClock(t *testing.T, tz string, now time.Time) {
 	t.Helper()
-	t.Setenv("FINFLOW_TZ", tz)
+	t.Setenv("NUMMO_TZ", tz)
 	locOnce = sync.Once{}
 	loc = nil
 	nowFunc = func() time.Time { return now }
@@ -115,14 +115,14 @@ func TestBusinessTimezone(t *testing.T) {
 			inMonth: "2026-11-01", notInMonth: "2026-10-31",
 		},
 		{
-			name:  "FINFLOW_TZ=UTC sobrescreve o padrão",
+			name:  "NUMMO_TZ=UTC sobrescreve o padrão",
 			tz:    "UTC",
 			now:   time.Date(2026, 12, 1, 2, 0, 0, 0, time.UTC),
 			today: "2026-12-01", month: 12, yr: 2026,
 			inMonth: "2026-12-31", notInMonth: "2026-11-30",
 		},
 		{
-			name:  "FINFLOW_TZ inválido cai no padrão",
+			name:  "NUMMO_TZ inválido cai no padrão",
 			tz:    "Nada/Existe",
 			now:   time.Date(2026, 11, 28, 1, 30, 0, 0, time.UTC),
 			today: "2026-11-27", month: 11, yr: 2026,

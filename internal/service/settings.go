@@ -4,8 +4,8 @@ import (
 	"context"
 	"encoding/json"
 
-	"finflow/internal/domain"
-	"finflow/internal/store"
+	"nummo/internal/domain"
+	"nummo/internal/store"
 )
 
 // ───────────────────────── Settings ─────────────────────────

@@ -1,4 +1,4 @@
-import type { NetWorthPoint, Pace, SpendToday } from "@finflow/contracts";
+import type { NetWorthPoint, Pace, SpendToday } from "@nummo/contracts";
 import { Wallet } from "lucide-react";
 import { cn } from "../lib/cn";
 import { formatAxisBRL, formatBRL, formatMonthShort, formatSignedBRL } from "../lib/format";

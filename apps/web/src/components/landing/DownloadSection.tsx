@@ -87,9 +87,9 @@ export function DownloadSection({ appHref }: { appHref: string }) {
   const primary = platformById(detection.platform);
   const others = platforms.filter((p) => p.id !== primary.id);
   const openStep: Record<Platform["os"], string> = {
-    windows: "Extraia o .zip e dê dois cliques em finflow.exe.",
-    darwin: "Extraia o arquivo e rode ./finflow no Terminal.",
-    linux: "Extraia o arquivo e rode ./finflow no terminal.",
+    windows: "Extraia o .zip e dê dois cliques em nummo.exe.",
+    darwin: "Extraia o arquivo e rode ./nummo no Terminal.",
+    linux: "Extraia o arquivo e rode ./nummo no terminal.",
   };
   const steps = [
     {
@@ -98,7 +98,7 @@ export function DownloadSection({ appHref }: { appHref: string }) {
       text: `Um único arquivo para ${primary.label}, sem instalador.`,
     },
     { icon: FolderOpen, title: "Abra", text: openStep[primary.os] },
-    { icon: Globe, title: "Use", text: "O navegador abre em localhost:3333 com o FinFlow pronto." },
+    { icon: Globe, title: "Use", text: "O navegador abre em localhost:3333 com o Nummo pronto." },
   ];
 
   return (
@@ -116,7 +116,7 @@ export function DownloadSection({ appHref }: { appHref: string }) {
         </a>
       </div>
       <Tabs.Root defaultValue="executavel" className="ff-download-tabs">
-        <Tabs.List className="ff-download-tablist" aria-label="Como rodar o FinFlow">
+        <Tabs.List className="ff-download-tablist" aria-label="Como rodar o Nummo">
           <Tabs.Trigger value="executavel">
             <Download size={16} aria-hidden="true" />
             Executável
@@ -138,7 +138,7 @@ export function DownloadSection({ appHref }: { appHref: string }) {
               </span>
               {detection.mobile && (
                 <p className="ff-download-mobile">
-                  No celular, use o FinFlow no navegador, pelo link acima. O programa é para o
+                  No celular, use o Nummo no navegador, pelo link acima. O programa é para o
                   computador: abra esta página nele para baixar, ou escolha o sistema abaixo.
                 </p>
               )}
@@ -197,8 +197,8 @@ export function DownloadSection({ appHref }: { appHref: string }) {
             <div className="ff-download-terminal">
               <h3>Clone e rode com um comando</h3>
               <p>
-                O <code>pnpm start</code> confere os requisitos, compila o que mudou e abre o
-                FinFlow no navegador, com o banco num arquivo seu.
+                O <code>pnpm start</code> confere os requisitos, compila o que mudou e abre o Nummo
+                no navegador, com o banco num arquivo seu.
               </p>
               <InstallCommand label="Terminal" command={sourceCommands.clone} />
               <InstallCommand label="Com dados de exemplo" command={sourceCommands.seed} />
@@ -228,7 +228,7 @@ export function DownloadSection({ appHref }: { appHref: string }) {
             <div className="ff-download-terminal">
               <h3>Sem Go nem Node na máquina</h3>
               <p>
-                Sobe o FinFlow em localhost:3333, com o banco num volume do Docker e acesso só por
+                Sobe o Nummo em localhost:3333, com o banco num volume do Docker e acesso só por
                 este computador.
               </p>
               <InstallCommand label="Docker Compose" command={sourceCommands.docker} />

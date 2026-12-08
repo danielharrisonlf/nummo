@@ -1,10 +1,12 @@
-# FinFlow
+# Nummo
+
+> Nummo — antes chamado FinFlow. Quem já usava não precisa fazer nada: os dados, as variáveis `FINFLOW_*`, os links de download antigos e o app no navegador continuam funcionando (veja [Vindo do FinFlow](#vindo-do-finflow)).
 
 Controle financeiro pessoal **gratuito, de código aberto (MIT) e local**: contas, cartões com faturas e parcelas, projeção do saldo dia a dia, compromissos, limite mensal, metas e reserva de emergência, desejos, investimentos, dívidas, patrimônio e importação/exportação de planilhas. Roda no seu computador, com **os seus dados num arquivo SQLite seu** e um **assistente opcional** que usa a sua chave da API do Claude (sem chave, ele fica desligado e todo o resto funciona). Sem conta e sem nuvem.
 
 ## Rodar no seu computador
 
-Três caminhos, o mesmo FinFlow (API, interface web, CLI e MCP num binário só):
+Três caminhos, o mesmo Nummo (API, interface web, CLI e MCP num binário só):
 
 | Caminho | Para quem | Precisa de |
 | --- | --- | --- |
@@ -18,79 +20,79 @@ Baixe o arquivo do seu sistema (sempre a versão mais recente):
 
 | Sistema | Download |
 | --- | --- |
-| Windows (64 bits) | [finflow-windows-amd64.zip](https://github.com/danielharrisonlf/finflow/releases/latest/download/finflow-windows-amd64.zip) |
-| Windows (ARM) | [finflow-windows-arm64.zip](https://github.com/danielharrisonlf/finflow/releases/latest/download/finflow-windows-arm64.zip) |
-| macOS (Apple Silicon, M1 ou mais novo) | [finflow-darwin-arm64.tar.gz](https://github.com/danielharrisonlf/finflow/releases/latest/download/finflow-darwin-arm64.tar.gz) |
-| macOS (Intel) | [finflow-darwin-amd64.tar.gz](https://github.com/danielharrisonlf/finflow/releases/latest/download/finflow-darwin-amd64.tar.gz) |
-| Linux (x64) | [finflow-linux-amd64.tar.gz](https://github.com/danielharrisonlf/finflow/releases/latest/download/finflow-linux-amd64.tar.gz) |
-| Linux (ARM64) | [finflow-linux-arm64.tar.gz](https://github.com/danielharrisonlf/finflow/releases/latest/download/finflow-linux-arm64.tar.gz) |
+| Windows (64 bits) | [nummo-windows-amd64.zip](https://github.com/danielharrisonlf/nummo/releases/latest/download/nummo-windows-amd64.zip) |
+| Windows (ARM) | [nummo-windows-arm64.zip](https://github.com/danielharrisonlf/nummo/releases/latest/download/nummo-windows-arm64.zip) |
+| macOS (Apple Silicon, M1 ou mais novo) | [nummo-darwin-arm64.tar.gz](https://github.com/danielharrisonlf/nummo/releases/latest/download/nummo-darwin-arm64.tar.gz) |
+| macOS (Intel) | [nummo-darwin-amd64.tar.gz](https://github.com/danielharrisonlf/nummo/releases/latest/download/nummo-darwin-amd64.tar.gz) |
+| Linux (x64) | [nummo-linux-amd64.tar.gz](https://github.com/danielharrisonlf/nummo/releases/latest/download/nummo-linux-amd64.tar.gz) |
+| Linux (ARM64) | [nummo-linux-arm64.tar.gz](https://github.com/danielharrisonlf/nummo/releases/latest/download/nummo-linux-arm64.tar.gz) |
 
-Os hashes SHA-256 estão em [`checksums.txt`](https://github.com/danielharrisonlf/finflow/releases/latest/download/checksums.txt). Todas as versões ficam em [Releases](https://github.com/danielharrisonlf/finflow/releases).
+Os hashes SHA-256 estão em [`checksums.txt`](https://github.com/danielharrisonlf/nummo/releases/latest/download/checksums.txt). Todas as versões ficam em [Releases](https://github.com/danielharrisonlf/nummo/releases).
 
 #### Instalar pelo terminal
 
 macOS e Linux (instala em `~/.local/bin`):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/danielharrisonlf/finflow/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/danielharrisonlf/nummo/main/scripts/install.sh | sh
 ```
 
-Windows, no PowerShell (instala em `%LOCALAPPDATA%\FinFlow` e adiciona ao PATH do usuário):
+Windows, no PowerShell (instala em `%LOCALAPPDATA%\Nummo` e adiciona ao PATH do usuário):
 
 ```powershell
-irm https://raw.githubusercontent.com/danielharrisonlf/finflow/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/danielharrisonlf/nummo/main/scripts/install.ps1 | iex
 ```
 
-Os dois scripts conferem o SHA-256 e aceitam `FINFLOW_VERSION=v0.2.0` para fixar uma versão e `FINFLOW_INSTALL_DIR` para outro destino. No Windows, `FINFLOW_NO_PATH=1` não altera o PATH.
+Os dois scripts conferem o SHA-256 e aceitam `NUMMO_VERSION=v0.2.0` para fixar uma versão e `NUMMO_INSTALL_DIR` para outro destino. No Windows, `NUMMO_NO_PATH=1` não altera o PATH.
 
 #### Primeira execução
 
-- **Windows**: extraia o `.zip` e dê dois cliques em `finflow.exe`. O servidor sobe e o navegador abre http://localhost:3333. Se aparecer “O Windows protegeu o computador”, clique em **Mais informações → Executar assim mesmo** (o binário ainda não é assinado).
-- **macOS**: extraia, libere o binário baixado com `xattr -d com.apple.quarantine finflow` e rode `./finflow`.
-- **Linux**: extraia e rode `./finflow`.
+- **Windows**: extraia o `.zip` e dê dois cliques em `nummo.exe`. O servidor sobe e o navegador abre http://localhost:3333. Se aparecer “O Windows protegeu o computador”, clique em **Mais informações → Executar assim mesmo** (o binário ainda não é assinado).
+- **macOS**: extraia, libere o binário baixado com `xattr -d com.apple.quarantine nummo` e rode `./nummo`.
+- **Linux**: extraia e rode `./nummo`.
 
-Sem argumentos, o `finflow` inicia o servidor e abre o navegador (`FINFLOW_NO_BROWSER=1` desativa a abertura). Se a porta 3333 estiver ocupada por outro programa, ele usa a próxima livre e mostra o endereço; se já houver um FinFlow rodando, só abre o navegador. Para conhecer o app com dados de exemplo:
+Sem argumentos, o `nummo` inicia o servidor e abre o navegador (`NUMMO_NO_BROWSER=1` desativa a abertura). Se a porta 3333 estiver ocupada por outro programa, ele usa a próxima livre e mostra o endereço; se já houver um Nummo rodando, só abre o navegador. Para conhecer o app com dados de exemplo:
 
 ```bash
-finflow serve --seed      # cria contas, cartões e 3 meses de lançamentos se o banco estiver vazio
+nummo serve --seed      # cria contas, cartões e 3 meses de lançamentos se o banco estiver vazio
 ```
 
-Para parar, feche a janela do FinFlow ou pressione `Ctrl+C` no terminal. `finflow version` mostra a versão instalada.
+Para parar, feche a janela do Nummo ou pressione `Ctrl+C` no terminal. `nummo version` mostra a versão instalada.
 
 ### Código-fonte (`pnpm start`)
 
 Requisitos: [Go 1.26+](https://go.dev/dl/), [Node 22.12+](https://nodejs.org/pt/download) e pnpm pelo Corepack (`corepack enable`; no Node 25+, `npm install -g corepack` antes).
 
 ```bash
-git clone https://github.com/danielharrisonlf/finflow
-cd finflow
+git clone https://github.com/danielharrisonlf/nummo
+cd nummo
 pnpm install
 pnpm start
 ```
 
-O `pnpm start` ([`scripts/start.mjs`](scripts/start.mjs)) confere os requisitos com mensagens e links de instalação, roda `pnpm install` se faltar `node_modules`, compila o web (embutido no binário via `go:embed`) e o Go **só quando os fontes mudaram**, e abre o FinFlow como no duplo clique: porta livre a partir da 3333 e navegador aberto. O binário fica em `./finflow` (`finflow.exe` no Windows).
+O `pnpm start` ([`scripts/start.mjs`](scripts/start.mjs)) confere os requisitos com mensagens e links de instalação, roda `pnpm install` se faltar `node_modules`, compila o web (embutido no binário via `go:embed`) e o Go **só quando os fontes mudaram**, e abre o Nummo como no duplo clique: porta livre a partir da 3333 e navegador aberto. O binário fica em `./nummo` (`nummo.exe` no Windows).
 
 | Comando | O que roda |
 | --- | --- |
-| `pnpm start` | `finflow` (modo duplo clique) |
-| `pnpm start -- --seed` | `finflow seed` (dados de exemplo, só se o banco estiver vazio) e depois `finflow` |
-| `pnpm start -- --port 4000 --lan` | outras flags vão para `finflow serve` (sem escolher porta nem abrir o navegador) |
-| `pnpm start -- resumo` | um comando vira `finflow resumo` (qualquer comando da [CLI](#cli)) |
+| `pnpm start` | `nummo` (modo duplo clique) |
+| `pnpm start -- --seed` | `nummo seed` (dados de exemplo, só se o banco estiver vazio) e depois `nummo` |
+| `pnpm start -- --port 4000 --lan` | outras flags vão para `nummo serve` (sem escolher porta nem abrir o navegador) |
+| `pnpm start -- resumo` | um comando vira `nummo resumo` (qualquer comando da [CLI](#cli)) |
 
-Variáveis úteis: `FINFLOW_DB_PATH` (arquivo do banco; por padrão o mesmo do executável), `API_PORT`, `FINFLOW_NO_BROWSER=1`, `FINFLOW_REBUILD=1` (recompila tudo) e `ANTHROPIC_API_KEY` (assistente opcional). O `.env` é opcional (`cp .env.example .env`). Para desenvolver com hot-reload, veja [Desenvolvimento](#desenvolvimento) e o [CONTRIBUTING.md](CONTRIBUTING.md); `pnpm build` só compila (web + binário) e `pnpm release` gera os pacotes das 6 plataformas ([docs/release.md](docs/release.md)).
+Variáveis úteis: `NUMMO_DB_PATH` (arquivo do banco; por padrão o mesmo do executável), `API_PORT`, `NUMMO_NO_BROWSER=1`, `NUMMO_REBUILD=1` (recompila tudo) e `ANTHROPIC_API_KEY` (assistente opcional). O `.env` é opcional (`cp .env.example .env`). Para desenvolver com hot-reload, veja [Desenvolvimento](#desenvolvimento) e o [CONTRIBUTING.md](CONTRIBUTING.md); `pnpm build` só compila (web + binário) e `pnpm release` gera os pacotes das 6 plataformas ([docs/release.md](docs/release.md)).
 
 ### Docker
 
 Sem Go nem Node na máquina, com o [`Dockerfile`](Dockerfile) multi-stage (Node → Go → Alpine, usuário não-root, ~50 MB):
 
 ```bash
-git clone https://github.com/danielharrisonlf/finflow
-cd finflow
-docker compose up -d                  # FinFlow em http://localhost:3333
+git clone https://github.com/danielharrisonlf/nummo
+cd nummo
+docker compose up -d                  # Nummo em http://localhost:3333
 ```
 
-- **Dados**: o banco fica em `/data/finflow.db`, no volume `finflow_data`. `docker compose down` preserva o volume (`down -v` apaga). Backup: `docker compose cp app:/data/finflow.db ./finflow-backup.db` (com o app parado ou num momento sem uso).
-- **Porta e rede**: publicada só em `127.0.0.1:3333`. Mude com `FINFLOW_PORT=4000`; para abrir na rede de casa use `FINFLOW_BIND=0.0.0.0` **e** defina `FINFLOW_PASSWORD` (passa a exigir login).
+- **Dados**: o banco fica em `/data/finflow.db`, no volume `finflow_data` (os dois mantêm o nome de antes do Nummo, para quem atualiza continuar com os mesmos dados). `docker compose down` preserva o volume (`down -v` apaga). Backup: `docker compose cp app:/data/finflow.db ./nummo-backup.db` (com o app parado ou num momento sem uso).
+- **Porta e rede**: publicada só em `127.0.0.1:3333`. Mude com `NUMMO_PORT=4000`; para abrir na rede de casa use `NUMMO_BIND=0.0.0.0` **e** defina `NUMMO_PASSWORD` (passa a exigir login).
 - **Assistente** (opcional): passe a chave da API do Claude no ambiente (`ANTHROPIC_API_KEY=sk-ant-... docker compose up -d` ou num `.env` ao lado do `docker-compose.yaml`) ou salve-a em **Configurações → Assistente (IA)**. Sem chave, o recurso fica desativado.
 - **Saúde**: healthcheck em `/api/health` (`docker compose ps` mostra `healthy`).
 - **PostgreSQL** continua opcional: `docker compose --profile postgres up -d db`.
@@ -101,26 +103,37 @@ Num único arquivo SQLite, na pasta de configuração do usuário (no Docker, no
 
 | Sistema | Arquivo |
 | --- | --- |
-| Windows | `%AppData%\finflow\finflow.db` |
-| macOS | `~/Library/Application Support/finflow/finflow.db` |
-| Linux | `~/.config/finflow/finflow.db` |
+| Windows | `%AppData%\nummo\nummo.db` |
+| macOS | `~/Library/Application Support/nummo/nummo.db` |
+| Linux | `~/.config/nummo/nummo.db` |
 
-Para fazer backup, copie o arquivo com o FinFlow fechado. Para usar outro local, defina `FINFLOW_DB_PATH` (veja a tabela completa em [Onde fica o banco SQLite](#onde-fica-o-banco-sqlite)). `serve` e `mcp` mostram no terminal o caminho do banco em uso.
+Para fazer backup, copie o arquivo com o Nummo fechado. Para usar outro local, defina `NUMMO_DB_PATH` (veja a tabela completa em [Onde fica o banco SQLite](#onde-fica-o-banco-sqlite)). `serve` e `mcp` mostram no terminal o caminho do banco em uso.
+
+### Vindo do FinFlow
+
+O Nummo antes se chamava FinFlow (até a 0.6.1). Ao atualizar:
+
+- **Dados**: sem `NUMMO_DB_PATH`/`FINFLOW_DB_PATH` nem `DATABASE_URL`, a primeira execução move a pasta `finflow` para `nummo` e renomeia `finflow.db` (com `-wal` e `-shm`) para `nummo.db`, na mesma pasta de configuração. Feche o FinFlow antes: se os arquivos estiverem em uso (comum no Windows), o Nummo usa a pasta antiga nessa execução, avisa no terminal e tenta de novo na próxima. Nada é apagado. Um caminho explícito no `.env` continua valendo como está.
+- **Variáveis**: os nomes novos são `NUMMO_*`; cada `FINFLOW_*` antiga ainda vale quando a nova correspondente não está definida.
+- **Executável e MCP**: os instaladores fazem o comando `finflow` (ou o `finflow.exe` da instalação antiga) abrir o Nummo, então atalhos e configurações de MCP antigas continuam funcionando. Os pacotes `finflow-<sistema>-<arquitetura>` seguem publicados em cada release, com o mesmo conteúdo dos `nummo-*`.
+- **API**: o cabeçalho do espaço passou a ser `X-Nummo-Space`; o antigo `X-FinFlow-Space` continua aceito.
+- **Docker**: o volume `finflow_data` e o arquivo `/data/finflow.db` mantêm o nome; `git pull` e `docker compose up -d --build` na mesma pasta seguem usando os mesmos dados.
+- **Navegador**: os dados do app em `/app/` continuam no mesmo lugar (OPFS) e as preferências salvas (tema, espaço ativo, privacidade, histórico do assistente) são mantidas.
 
 ## Experimentar no navegador
 
-Abra **https://finflow-landing-umber.vercel.app/app/** no computador ou no celular. É o FinFlow completo, sem cadastro e sem baixar nada; para ter um ícone e abrir em tela cheia, use **Instalar app** (Chrome/Edge) ou **Adicionar à Tela de Início** (Safari).
+Abra **https://nummo-app.vercel.app/app/** no computador ou no celular. É o Nummo completo, sem cadastro e sem baixar nada; para ter um ícone e abrir em tela cheia, use **Instalar app** (Chrome/Edge) ou **Adicionar à Tela de Início** (Safari).
 
-- **Onde ficam os dados**: no próprio navegador, no aparelho em que você usa (armazenamento do site, OPFS). Nada vai para um servidor: a API do FinFlow roda dentro da página, compilada para WebAssembly, com o mesmo banco SQLite do programa. A única exceção são as perguntas ao assistente, que vão direto do navegador para a API do Claude com a sua chave.
+- **Onde ficam os dados**: no próprio navegador, no aparelho em que você usa (armazenamento do site, OPFS). Nada vai para um servidor: a API do Nummo roda dentro da página, compilada para WebAssembly, com o mesmo banco SQLite do programa. A única exceção são as perguntas ao assistente, que vão direto do navegador para a API do Claude com a sua chave.
 - **Primeira vez**: escolha **Começar do zero**, **Explorar com dados de exemplo** ou **Restaurar um backup (.db)**.
-- **Backup**: em **Configurações → Dados neste navegador**, faça um `.db` por espaço ou um `.zip` com todos. Limpar os dados de sites do navegador apaga o FinFlow, então mantenha um backup recente. A mesma tela pede **armazenamento persistente** (o navegador deixa de apagar os dados sozinho quando falta espaço).
-- **Levar para o app instalado e vice-versa**: o formato do banco é o mesmo. Um backup `.db` do navegador abre no programa (substitua o `finflow.db`, veja [Onde ficam os seus dados](#onde-ficam-os-seus-dados)); em **Trazer dados do app instalado**, escolha o `finflow.db` do computador para usar no navegador.
-- **Uma aba por vez**: o banco aceita uma conexão. Se o FinFlow já estiver aberto em outra aba, a nova mostra **Usar aqui**.
+- **Backup**: em **Configurações → Dados neste navegador**, faça um `.db` por espaço ou um `.zip` com todos. Limpar os dados de sites do navegador apaga o Nummo, então mantenha um backup recente. A mesma tela pede **armazenamento persistente** (o navegador deixa de apagar os dados sozinho quando falta espaço).
+- **Levar para o app instalado e vice-versa**: o formato do banco é o mesmo. Um backup `.db` do navegador abre no programa (substitua o `nummo.db`, veja [Onde ficam os seus dados](#onde-ficam-os-seus-dados)); em **Trazer dados do app instalado**, escolha o `nummo.db` do computador para usar no navegador.
+- **Uma aba por vez**: o banco aceita uma conexão. Se o Nummo já estiver aberto em outra aba, a nova mostra **Usar aqui**.
 - **Offline**: depois do primeiro carregamento, o app abre sem internet (service worker). Quando sai uma versão nova, aparece **Nova versão disponível — Recarregar**.
 - **O que fica só no programa instalado**: rede local com QR code, MCP (stdio/HTTP), bot do Telegram e prévia de links em Desejos (o navegador bloqueia ler outros sites).
 - **Navegadores**: Chrome, Edge, Firefox e Safari atuais. Em janela anônima/privada o navegador pode não guardar os dados; nesse caso o app avisa.
 
-## O que o FinFlow faz
+## O que o Nummo faz
 
 - **Contas e cartões**: saldos, transferências, faturas com fechamento e vencimento, compras parceladas e a composição de cada fatura (parcelas, assinaturas, compras avulsas). Despesa e receita de mesmo valor entre contas suas viram transferência com um clique.
 - **Projeção do saldo dia a dia** com faixas de cor (do folgado ao muito negativo), menor saldo nos próximos 30 dias e quanto dá para guardar até a próxima entrada.
@@ -142,44 +155,44 @@ Abra **https://finflow-landing-umber.vercel.app/app/** no computador ou no celul
 - **Planilhas**: importa a planilha diária (Entrada · Saída · Diário · Saldo), Excel/CSV e extrato OFX; exporta uma pasta `.xlsx` anual com fórmulas vivas, saldo diário colorido e aba Economia.
 - **Busca e privacidade**: paleta de comandos (Ctrl+K / ⌘K) e modo que oculta os valores na tela.
 - **No celular, sem nuvem**: modo rede local e app instalável (PWA). Veja [No celular](#no-celular-rede-local--app).
-- **Assistente “Pergunte ao FinFlow”** (opcional) com a sua chave da API do Claude; lê foto ou PDF de comprovante. Sem chave, fica desligado e fora do menu. Também no terminal: `finflow perguntar`. Veja [Assistente](#assistente-pergunte-ao-finflow).
+- **Assistente “Pergunte ao Nummo”** (opcional) com a sua chave da API do Claude; lê foto ou PDF de comprovante. Sem chave, fica desligado e fora do menu. Também no terminal: `nummo perguntar`. Veja [Assistente](#assistente-pergunte-ao-nummo).
 - **CLI, servidor MCP** (stdio e HTTP), **API pessoal** e **bot do Telegram**, no mesmo binário.
 
 ### No celular (rede local + app)
 
-O FinFlow continua rodando no computador; o celular só acessa pela rede de casa. Nada passa por servidor externo.
+O Nummo continua rodando no computador; o celular só acessa pela rede de casa. Nada passa por servidor externo.
 
 1. Defina uma senha (obrigatória no modo rede local) e inicie com `--lan`:
 
    ```bash
-   FINFLOW_PASSWORD='uma senha forte' finflow serve --lan    # ou FINFLOW_LAN=1
+   NUMMO_PASSWORD='uma senha forte' nummo serve --lan    # ou NUMMO_LAN=1
    ```
 
-   No Windows (PowerShell): `$env:FINFLOW_PASSWORD = 'uma senha forte'; finflow serve --lan`. Sem `FINFLOW_PASSWORD`, o `--lan` se recusa a iniciar.
+   No Windows (PowerShell): `$env:NUMMO_PASSWORD = 'uma senha forte'; nummo serve --lan`. Sem `NUMMO_PASSWORD`, o `--lan` se recusa a iniciar.
 2. O terminal e **Configurações → API e MCP** mostram os endereços da rede (`http://192.168.x.x:3333`) e um QR code. Abra no celular conectado ao mesmo Wi-Fi e entre com a senha.
-3. Instale como app: no Android (Chrome), menu **⋮ → Instalar app**; no iPhone (Safari), **Compartilhar → Adicionar à Tela de Início**. O app guarda só a interface; os dados continuam no computador, que precisa estar ligado com o FinFlow aberto.
+3. Instale como app: no Android (Chrome), menu **⋮ → Instalar app**; no iPhone (Safari), **Compartilhar → Adicionar à Tela de Início**. O app guarda só a interface; os dados continuam no computador, que precisa estar ligado com o Nummo aberto.
 
 Sem `--lan`, o servidor escuta só em `127.0.0.1` (acessível apenas no próprio computador).
 
-### Assistente (Pergunte ao FinFlow)
+### Assistente (Pergunte ao Nummo)
 
 O assistente é **opcional**. Ele responde perguntas como “Posso fazer uma viagem?” consultando sua projeção, limites, compromissos e metas, e lê a foto (ou o PDF) de um comprovante para preencher um lançamento. Ele usa a API do Claude, da Anthropic, com **a sua própria chave**:
 
-- defina `ANTHROPIC_API_KEY` antes de iniciar o FinFlow (`ANTHROPIC_API_KEY=sk-ant-... finflow serve`; também valem `ANTHROPIC_AUTH_TOKEN` e o perfil do `ant auth login`), ou
+- defina `ANTHROPIC_API_KEY` antes de iniciar o Nummo (`ANTHROPIC_API_KEY=sk-ant-... nummo serve`; também valem `ANTHROPIC_AUTH_TOKEN` e o perfil do `ant auth login`), ou
 - cole a chave em **Configurações → Assistente (IA)**. Ela fica no seu banco local e nunca é devolvida à interface. A chave do ambiente tem precedência e não pode ser removida pela interface.
 
 Crie a chave em [console.anthropic.com](https://console.anthropic.com/).
 
 **Sem chave, o recurso fica desativado**: o item “Assistente” não aparece no menu nem na busca (⌘K/Ctrl K), não há anexo de comprovante, e todo o resto funciona, inclusive o simulador “Posso comprar?” (Projeção e Desejos) e as calculadoras. O único lugar para ativar é **Configurações → Assistente (IA)**.
 
-**Custo**: o FinFlow é gratuito; o uso da API é cobrado pela Anthropic na sua conta, conforme o volume de perguntas.
+**Custo**: o Nummo é gratuito; o uso da API é cobrado pela Anthropic na sua conta, conforme o volume de perguntas.
 
 #### Pelo terminal
 
 ```bash
-finflow perguntar "Posso comprar um celular de R$ 2.000 em 10x?"
-finflow perguntar "Lança 45,90 de mercado hoje no Nubank" --confirmar
-finflow --api http://192.168.0.10:3333 perguntar "Onde estou gastando mais?"
+nummo perguntar "Posso comprar um celular de R$ 2.000 em 10x?"
+nummo perguntar "Lança 45,90 de mercado hoje no Nubank" --confirmar
+nummo --api http://192.168.0.10:3333 perguntar "Onde estou gastando mais?"
 ```
 
 A resposta chega em streaming, com as consultas do assistente em cinza. Propostas de escrita são listadas e só gravadas com `--confirmar` ou respondendo `s` à pergunta no terminal; em scripts (entrada que não é terminal), nada é gravado sem `--confirmar`. Sem chave, o comando avisa que o assistente está desativado e como ativar, e sai com código diferente de 0.
@@ -196,7 +209,7 @@ API: `GET /api/ai/status` (`{ configured, source: "ENV" | "SETTINGS" | null, mod
 
 | Camada | Tecnologia |
 | --- | --- |
-| Binário único (`cmd/finflow`) | Go 1.26 (`net/http`, Cobra), API REST + Web embutida + CLI + MCP (stdio e HTTP) + assistente (API do Claude) |
+| Binário único (`cmd/nummo`) | Go 1.26 (`net/http`, Cobra), API REST + Web embutida + CLI + MCP (stdio e HTTP) + assistente (API do Claude) |
 | Banco de dados (`internal/db`) | **SQLite** embutido (`modernc.org/sqlite`, pure Go, zero CGO/Docker) por padrão; **PostgreSQL** opcional (`pgx/v5`) via `DATABASE_URL` |
 | Planilhas (`internal/spreadsheet`) | `excelize/v2` para `.xlsx`; leitores de CSV e OFX |
 | Web (`apps/web`) | React 19, Vite 8, Tailwind v4, Radix UI, TanStack Query, React Hook Form |
@@ -218,30 +231,30 @@ A landing pública fica em `/inicio` (fonte em `apps/web/src/components/landing/
 docker compose --profile postgres up -d db
 ```
 
-E defina `DATABASE_URL="postgresql://finflow:finflow@localhost:5435/finflow?schema=public"` no `.env`. O schema é aplicado automaticamente no boot. O parâmetro `schema` (formato do Prisma) é traduzido para `search_path`, e a sessão roda sempre em UTC.
+E defina `DATABASE_URL="postgresql://finflow:finflow@localhost:5435/finflow?schema=public"` no `.env` (usuário e banco mantêm o nome de antes do Nummo, o mesmo do volume `finflow_pgdata`). O schema é aplicado automaticamente no boot. O parâmetro `schema` (formato do Prisma) é traduzido para `search_path`, e a sessão roda sempre em UTC.
 
 ### Onde fica o banco SQLite
 
-| `FINFLOW_DB_PATH` | Arquivo usado |
+| `NUMMO_DB_PATH` | Arquivo usado |
 |---|---|
 | caminho absoluto | o próprio caminho |
-| relativo, definido no `.env` | relativo à pasta do `.env` (o `.env.example` usa `finflow.db` → raiz do projeto) |
+| relativo, definido no `.env` | relativo à pasta do `.env` (o `.env.example` usa `nummo.db` → raiz do projeto) |
 | relativo, definido no ambiente | relativo ao diretório atual |
-| não definido | `os.UserConfigDir()/finflow/finflow.db` (`%AppData%\finflow` no Windows, `~/Library/Application Support/finflow` no macOS, `~/.config/finflow` no Linux) |
+| não definido | `os.UserConfigDir()/nummo/nummo.db` (`%AppData%\nummo` no Windows, `~/Library/Application Support/nummo` no macOS, `~/.config/nummo` no Linux) |
 
-Assim, `finflow mcp` iniciado por um host MCP em outro diretório não cria um banco vazio por engano.
+Assim, `nummo mcp` iniciado por um host MCP em outro diretório não cria um banco vazio por engano. `FINFLOW_DB_PATH` (nome antigo) vale quando `NUMMO_DB_PATH` não está definida; sem nenhuma das duas, a pasta antiga `finflow` é migrada para `nummo` (veja [Vindo do FinFlow](#vindo-do-finflow)).
 
 ### Fuso horário
 
-"Hoje" e o mês corrente seguem `America/Sao_Paulo` por padrão (sobrescreva com `FINFLOW_TZ`, por exemplo `FINFLOW_TZ=UTC`). As datas gravadas continuam `YYYY-MM-DD`, e os timestamps internos ficam em UTC.
+"Hoje" e o mês corrente seguem `America/Sao_Paulo` por padrão (sobrescreva com `NUMMO_TZ`, por exemplo `NUMMO_TZ=UTC`). As datas gravadas continuam `YYYY-MM-DD`, e os timestamps internos ficam em UTC.
 
-### FinFlow no navegador (build e testes)
+### Nummo no navegador (build e testes)
 
-O app em `/app/` é o mesmo frontend com `VITE_FINFLOW_RUNTIME=browser`: `api.ts`, `ai.ts` e os downloads usam `runtimeFetch` (`apps/web/src/runtime/client.ts`), que fala com um worker onde roda `cmd/finflow-wasm` (Go → WebAssembly) sobre `@sqlite.org/sqlite-wasm`. Contrato em [docs/browser-runtime-contract.md](docs/browser-runtime-contract.md).
+O app em `/app/` é o mesmo frontend com `VITE_NUMMO_RUNTIME=browser`: `api.ts`, `ai.ts` e os downloads usam `runtimeFetch` (`apps/web/src/runtime/client.ts`), que fala com um worker onde roda `cmd/nummo-wasm` (Go → WebAssembly) sobre `@sqlite.org/sqlite-wasm`. Contrato em [docs/browser-runtime-contract.md](docs/browser-runtime-contract.md).
 
 ```bash
 pnpm build:browser               # build:wasm + vite build --mode browser → apps/web/dist-browser (base /app/)
-pnpm --filter @finflow/web preview:browser   # http://localhost:5274/app/
+pnpm --filter @nummo/web preview:browser   # http://localhost:5274/app/
 pnpm test:e2e:browser            # Playwright contra o dist-browser: primeira vez, exemplo, lançamento, xlsx, backup/restaurar, outra aba, offline
 ```
 
@@ -257,7 +270,7 @@ go test ./...             # unidade + integração (store, service, API, CLI, MC
 
 # A mesma suíte também em PostgreSQL (cada teste usa um schema descartável):
 docker compose --profile test up -d db_test
-FINFLOW_TEST_DATABASE_URL="postgres://finflow:finflow@localhost:5434/finflow_test?sslmode=disable" go test ./...
+NUMMO_TEST_DATABASE_URL="postgres://nummo:nummo@localhost:5434/nummo_test?sslmode=disable" go test ./...
 ```
 
 O CI roda tudo isso com `-race` e um serviço PostgreSQL, além de `go mod tidy -diff`.
@@ -272,7 +285,7 @@ pnpm release              # pacotes das 6 plataformas em dist/release/
 
 ### Regras de domínio
 
-- Dinheiro trafega sempre em **centavos inteiros**. Datas de domínio são `YYYY-MM-DD`; "hoje" segue `FINFLOW_TZ` (padrão `America/Sao_Paulo`).
+- Dinheiro trafega sempre em **centavos inteiros**. Datas de domínio são `YYYY-MM-DD`; "hoje" segue `NUMMO_TZ` (padrão `America/Sao_Paulo`).
 - **Saldo da conta** = saldo inicial + soma das transações confirmadas. Pendentes não afetam o saldo.
 - **Transferência** cria duas pernas com o mesmo `transferGroupId` numa transação de banco. Excluir uma perna exclui o par.
 - **Compra no cartão**: entra na fatura cujo fechamento é posterior à data da compra; no dia do fechamento já cai na próxima. Uma compra em N parcelas cria N lançamentos, um em cada fatura, e o resto da divisão vai para as primeiras parcelas.
@@ -309,7 +322,7 @@ Além de contas, cartões, faturas, transações, categorias, orçamentos e meta
 | Casa (divisão) | `GET/POST /api/members`, `PATCH/DELETE /api/members/{id}`, `GET /api/members/balances?month&year`, `POST /api/members/settle` |
 | Empresa | `GET /api/business/metrics?month&year`, `GET /api/business/dre?year` |
 
-**Espaços** ([docs/product-v3-spaces-contract.md](docs/product-v3-spaces-contract.md)): cada espaço é um SQLite separado em `<pasta do banco>/spaces/<slug>.db`, listado em `<pasta do banco>/spaces.json`; o banco atual é o espaço `pessoal`. O cabeçalho `X-FinFlow-Space: <slug>` escolhe o espaço em qualquer rota `/api/*` (ausente = `pessoal`, inexistente = 404; em links com `?token=` vale `?space=<slug>`). Apagar um espaço move o arquivo para `spaces/trash/`. Com PostgreSQL (`DATABASE_URL`) há só o espaço `pessoal` e criar outro responde 501.
+**Espaços** ([docs/product-v3-spaces-contract.md](docs/product-v3-spaces-contract.md)): cada espaço é um SQLite separado em `<pasta do banco>/spaces/<slug>.db`, listado em `<pasta do banco>/spaces.json`; o banco atual é o espaço `pessoal`. O cabeçalho `X-Nummo-Space: <slug>` escolhe o espaço em qualquer rota `/api/*` (ausente = `pessoal`, inexistente = 404; em links com `?token=` vale `?space=<slug>`). Apagar um espaço move o arquivo para `spaces/trash/`. Com PostgreSQL (`DATABASE_URL`) há só o espaço `pessoal` e criar outro responde 501.
 
 - **CSV**: separador `;`, vírgula decimal e BOM UTF-8, para abrir direto no Excel em português.
 - **OFX 1.02**: aceito por planilhas e apps financeiros.
@@ -317,92 +330,92 @@ Além de contas, cartões, faturas, transações, categorias, orçamentos e meta
 
 ### CLI
 
-A CLI acessa o banco local **diretamente** (sem precisar manter o servidor aberto). Para apontar para uma API remota, use `--api <url>` (ou `FINFLOW_API_URL`) e `--token <token>` (ou `FINFLOW_TOKEN` / `FINFLOW_PASSWORD`).
+A CLI acessa o banco local **diretamente** (sem precisar manter o servidor aberto). Para apontar para uma API remota, use `--api <url>` (ou `NUMMO_API_URL`) e `--token <token>` (ou `NUMMO_TOKEN` / `NUMMO_PASSWORD`).
 
 ```bash
-finflow                    # sem argumentos: inicia o servidor e abre o navegador
-finflow --help
-finflow version
-finflow serve [--port 3333] [--seed]
-finflow seed
-finflow saldo
-finflow resumo --mes 10 --ano 2026
-finflow extrato --busca mercado
-finflow despesa 45,90 almoço --categoria alimentação
-finflow receita 3200 freelance --conta nubank
-finflow transferir 500 --de nubank --para xp
-finflow compra 3500 notebook --cartao ultravioleta --parcelas 10
-finflow cartoes
-finflow faturas ultravioleta --pagar 11/2026 --conta nubank
-finflow orcamentos
-finflow metas
-finflow guardar 200 --meta reserva
-finflow exportar --formato ofx --saida extrato.ofx
-finflow exportar --formato xlsx --ano 2026
-finflow importar planilha.xlsx --conta nubank [--simular]
-finflow projecao [--dias 30]
-finflow fixas
-finflow insights [--mes 11 --ano 2026]
-finflow assinaturas                        # assinaturas detectadas no histórico
-finflow alertas                            # alertas e dicas do momento
-finflow posso 2400 celular --parcelas 10 --cartao ultravioleta   # cabe na projeção?
-finflow perguntar "Onde estou gastando mais?"   # assistente no terminal (API do Claude, com a sua chave)
-finflow investimentos                      # posições, rentabilidade e alocação
-finflow dividas                            # dívidas e estratégia de quitação
-finflow patrimonio                         # evolução do patrimônio mês a mês
-finflow serve --lan                        # acesso pela rede local (exige FINFLOW_PASSWORD)
-finflow status
-finflow espacos                            # espaços (pessoal, casa, empresa)
-finflow espacos criar Casa --tipo casa     # novo espaço (casa, empresa ou pessoal)
-finflow espacos visao                      # visão unificada de todos os espaços
-finflow seed --espaco casa                 # demo da casa (cria o espaço "casa" se faltar); --espaco empresa idem
-finflow --espaco casa divisao              # quem pagou, a parte de cada um e acertos sugeridos
-finflow --espaco casa divisao acertar Ana Bruno 120,00 [--de-conta X --para-conta Y]
-finflow --espaco empresa empresa           # MRR, ARR, churn, queima e runway
-finflow --espaco empresa empresa dre       # DRE anual
+nummo                    # sem argumentos: inicia o servidor e abre o navegador
+nummo --help
+nummo version
+nummo serve [--port 3333] [--seed]
+nummo seed
+nummo saldo
+nummo resumo --mes 10 --ano 2026
+nummo extrato --busca mercado
+nummo despesa 45,90 almoço --categoria alimentação
+nummo receita 3200 freelance --conta nubank
+nummo transferir 500 --de nubank --para xp
+nummo compra 3500 notebook --cartao ultravioleta --parcelas 10
+nummo cartoes
+nummo faturas ultravioleta --pagar 11/2026 --conta nubank
+nummo orcamentos
+nummo metas
+nummo guardar 200 --meta reserva
+nummo exportar --formato ofx --saida extrato.ofx
+nummo exportar --formato xlsx --ano 2026
+nummo importar planilha.xlsx --conta nubank [--simular]
+nummo projecao [--dias 30]
+nummo fixas
+nummo insights [--mes 11 --ano 2026]
+nummo assinaturas                        # assinaturas detectadas no histórico
+nummo alertas                            # alertas e dicas do momento
+nummo posso 2400 celular --parcelas 10 --cartao ultravioleta   # cabe na projeção?
+nummo perguntar "Onde estou gastando mais?"   # assistente no terminal (API do Claude, com a sua chave)
+nummo investimentos                      # posições, rentabilidade e alocação
+nummo dividas                            # dívidas e estratégia de quitação
+nummo patrimonio                         # evolução do patrimônio mês a mês
+nummo serve --lan                        # acesso pela rede local (exige NUMMO_PASSWORD)
+nummo status
+nummo espacos                            # espaços (pessoal, casa, empresa)
+nummo espacos criar Casa --tipo casa     # novo espaço (casa, empresa ou pessoal)
+nummo espacos visao                      # visão unificada de todos os espaços
+nummo seed --espaco casa                 # demo da casa (cria o espaço "casa" se faltar); --espaco empresa idem
+nummo --espaco casa divisao              # quem pagou, a parte de cada um e acertos sugeridos
+nummo --espaco casa divisao acertar Ana Bruno 120,00 [--de-conta X --para-conta Y]
+nummo --espaco empresa empresa           # MRR, ARR, churn, queima e runway
+nummo --espaco empresa empresa dre       # DRE anual
 ```
 
-A flag global `--espaco <slug>` (ou `FINFLOW_SPACE`) vale para todos os comandos, inclusive `finflow mcp`.
+A flag global `--espaco <slug>` (ou `NUMMO_SPACE`) vale para todos os comandos, inclusive `nummo mcp`.
 
 Contas, cartões, categorias e metas aceitam nome parcial sem diferenciar maiúsculas.
 
 ### Autenticação
 
-Por padrão, em uso local sem `FINFLOW_PASSWORD`, a API roda em modo aberto e o `serve` escuta só em `127.0.0.1`. Para abrir na rede local, use `finflow serve --lan` (ou `FINFLOW_LAN=1`), que exige senha:
+Por padrão, em uso local sem `NUMMO_PASSWORD`, a API roda em modo aberto e o `serve` escuta só em `127.0.0.1`. Para abrir na rede local, use `nummo serve --lan` (ou `NUMMO_LAN=1`), que exige senha:
 
-1. Defina `FINFLOW_PASSWORD` no `.env` com uma senha forte (e opcionalmente `FINFLOW_AUTH_SECRET` e `FINFLOW_API_TOKEN`, um token fixo para scripts, MCP via HTTP e a API pessoal).
+1. Defina `NUMMO_PASSWORD` no `.env` com uma senha forte (e opcionalmente `NUMMO_AUTH_SECRET` e `NUMMO_API_TOKEN`, um token fixo para scripts, MCP via HTTP e a API pessoal).
 2. Na interface web, uma tela de login passa a ser exigida automaticamente e armazena um token de sessão assinado (HMAC-SHA256, válido por 30 dias).
-3. Na CLI e no MCP remotos, defina `FINFLOW_TOKEN` (ou `FINFLOW_PASSWORD`) ou passe `--token`.
+3. Na CLI e no MCP remotos, defina `NUMMO_TOKEN` (ou `NUMMO_PASSWORD`) ou passe `--token`.
 4. O webhook do Telegram (`/api/telegram/webhook`) continua acessível mediante validação do cabeçalho `x-telegram-bot-api-secret-token`.
 
 ### Servidor MCP
 
-O servidor MCP roda como subcomando do mesmo binário (`finflow mcp`) e funciona direto no SQLite local (ou apontando para `FINFLOW_API_URL`). Use o caminho do binário instalado:
+O servidor MCP roda como subcomando do mesmo binário (`nummo mcp`) e funciona direto no SQLite local (ou apontando para `NUMMO_API_URL`). Use o caminho do binário instalado:
 
 ```json
 {
   "mcpServers": {
-    "finflow": {
-      "command": "/caminho/para/finflow",
+    "nummo": {
+      "command": "/caminho/para/nummo",
       "args": ["mcp"]
     }
   }
 }
 ```
 
-No Windows, algo como `"C:/Users/<você>/AppData/Local/FinFlow/finflow.exe"` (destino do `install.ps1`); no macOS/Linux, `~/.local/bin/finflow` expandido para o caminho absoluto.
+No Windows, algo como `"C:/Users/<você>/AppData/Local/Nummo/nummo.exe"` (destino do `install.ps1`); no macOS/Linux, `~/.local/bin/nummo` expandido para o caminho absoluto.
 
 Tools de leitura: `get_summary`, `get_cashflow`, `get_category_spending`, `get_upcoming_bills`, `list_accounts`, `list_cards`, `list_card_invoices`, `list_transactions`, `list_categories`, `list_budgets`, `list_goals`, `get_insights`, `get_projection`, `get_year_overview`, `list_recurring`, `list_tags`, `get_subscriptions`, `get_alerts`, `can_afford`, `get_cashflow_basis`, `list_investments`, `get_investment_summary`, `list_loans`, `get_debt_strategy`, `get_net_worth_history`, `list_members`, `get_member_balances`, `get_business_metrics`, `get_business_dre`. Escrita: `create_expense`, `create_income`, `create_card_expense`, `transfer`, `pay_invoice`, `set_budget`, `contribute_goal`, `create_recurring`, `export_transactions`. Os valores são em centavos.
 
 #### MCP via HTTP
 
-Com o `serve` rodando, as mesmas tools ficam em `POST /api/mcp` (Streamable HTTP, JSON-RPC 2.0), protegido pelo mesmo Bearer da API. Use como token o `FINFLOW_API_TOKEN` (recomendado) ou a `FINFLOW_PASSWORD`; em modo aberto, sem senha, o cabeçalho é dispensado. No Claude Code:
+Com o `serve` rodando, as mesmas tools ficam em `POST /api/mcp` (Streamable HTTP, JSON-RPC 2.0), protegido pelo mesmo Bearer da API. Use como token o `NUMMO_API_TOKEN` (recomendado) ou a `NUMMO_PASSWORD`; em modo aberto, sem senha, o cabeçalho é dispensado. No Claude Code:
 
 ```bash
-claude mcp add --transport http finflow http://localhost:3333/api/mcp --header "Authorization: Bearer <token>"
+claude mcp add --transport http nummo http://localhost:3333/api/mcp --header "Authorization: Bearer <token>"
 ```
 
-Para outro espaço, acrescente `--header "X-FinFlow-Space: <slug>"` (no stdio, `"args": ["mcp", "--espaco", "<slug>"]`). Outros clientes MCP com transporte HTTP usam a mesma URL e cabeçalho. **Configurações → API e MCP** mostra os trechos prontos (stdio e HTTP) e a URL da API. O mesmo token dá acesso à **API pessoal** (`/api/*`, resumo abaixo) para scripts e automações.
+Para outro espaço, acrescente `--header "X-Nummo-Space: <slug>"` (no stdio, `"args": ["mcp", "--espaco", "<slug>"]`). Outros clientes MCP com transporte HTTP usam a mesma URL e cabeçalho. **Configurações → API e MCP** mostra os trechos prontos (stdio e HTTP) e a URL da API. O mesmo token dá acesso à **API pessoal** (`/api/*`, resumo abaixo) para scripts e automações.
 
 ### Bot do Telegram
 
@@ -419,7 +432,7 @@ Comandos: `/saldo`, `/resumo`, `/extrato`, `/ajuda`. Para lançar uma despesa r�
 ### Estrutura
 
 ```text
-cmd/finflow/          entrypoint do binário único (modo duplo clique, version, serve, seed, mcp, CLI)
+cmd/nummo/          entrypoint do binário único (modo duplo clique, version, serve, seed, mcp, CLI)
 internal/
   config/             carregamento de .env e variáveis de ambiente
   domain/             contratos JSON, datas e fuso, centavos, faturas, orçamentos, metas, insights, CSV/OFX

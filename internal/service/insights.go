@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"sort"
 
-	"finflow/internal/domain"
-	"finflow/internal/store"
+	"nummo/internal/domain"
+	"nummo/internal/store"
 )
 
 // ───────────────────────── Insights ─────────────────────────

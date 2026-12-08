@@ -8,13 +8,13 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"os"
 	"strconv"
 	"strings"
 	"time"
 
-	"finflow/internal/domain"
-	"finflow/internal/service"
+	"nummo/internal/config"
+	"nummo/internal/domain"
+	"nummo/internal/service"
 )
 
 // Backend unifica acesso local (in-process no banco) e remoto (HTTP REST) para CLI e MCP.
@@ -136,21 +136,21 @@ func (e *APIError) Error() string {
 type HTTPClient struct {
 	baseURL string
 	token   string
-	// space vai no cabeçalho X-FinFlow-Space (vazio = espaço pessoal).
+	// space vai no cabeçalho X-Nummo-Space (vazio = espaço pessoal).
 	space string
 	http  *http.Client
 }
 
 func NewHTTPClient(baseURL, token string) *HTTPClient {
 	if baseURL == "" {
-		baseURL = strings.TrimSpace(os.Getenv("FINFLOW_API_URL"))
+		baseURL = config.Getenv("API_URL")
 	}
 	if baseURL == "" {
 		baseURL = "http://localhost:3333"
 	}
 	if token == "" {
-		for _, k := range []string{"FINFLOW_TOKEN", "FINFLOW_API_TOKEN", "FINFLOW_PASSWORD"} {
-			if v := strings.TrimSpace(os.Getenv(k)); v != "" {
+		for _, k := range []string{"TOKEN", "API_TOKEN", "PASSWORD"} {
+			if v := config.Getenv(k); v != "" {
 				token = v
 				break
 			}
@@ -186,7 +186,7 @@ func (c *HTTPClient) doRaw(ctx context.Context, method, path, contentType string
 		req.Header.Set("Authorization", "Bearer "+c.token)
 	}
 	if c.space != "" {
-		req.Header.Set("X-FinFlow-Space", c.space)
+		req.Header.Set("X-Nummo-Space", c.space)
 	}
 	resp, err := c.http.Do(req)
 	if err != nil {

@@ -1,4 +1,4 @@
-import type { Space, SpaceKind } from "@finflow/contracts";
+import type { Space, SpaceKind } from "@nummo/contracts";
 import { useEffect } from "react";
 import { useSpaces } from "./queries";
 import {

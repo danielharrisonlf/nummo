@@ -12,11 +12,11 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"finflow/internal/ai"
-	"finflow/internal/db"
-	"finflow/internal/service"
-	"finflow/internal/store"
-	"finflow/internal/testutil"
+	"nummo/internal/ai"
+	"nummo/internal/db"
+	"nummo/internal/service"
+	"nummo/internal/store"
+	"nummo/internal/testutil"
 )
 
 // fakeMessagesAPI devolve, a cada chamada, a próxima resposta roteirizada (SSE ou JSON). Nenhum teste
@@ -60,7 +60,7 @@ func textTurnSSE(text string) string {
 
 func newAITestServer(t *testing.T, apiURL string) *Server {
 	t.Helper()
-	t.Setenv("FINFLOW_PASSWORD", "")
+	t.Setenv("NUMMO_PASSWORD", "")
 	prev := newAIService
 	zero := 0
 	newAIService = func(svcs *service.Services) *ai.Service {

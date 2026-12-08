@@ -1,14 +1,17 @@
-// Gera os binários de release do FinFlow para 6 plataformas em dist/release/.
+// Gera os binários de release do Nummo para 6 plataformas em dist/release/.
 //
 //   node scripts/release.mjs [versão] [--skip-web]
 //
 // - compila o web uma vez (pnpm build:web → internal/webui/dist, embutido via go:embed);
 // - cross-compila com CGO_ENABLED=0 (SQLite é pure Go) e -trimpath -ldflags "-s -w -X main.version=<v>";
-// - empacota cada binário com um LEIA-ME.txt em finflow-<os>-<arch>.zip (Windows) ou .tar.gz;
-// - escreve checksums.txt (sha256), no formato do `sha256sum -c`.
+// - empacota cada binário com um LEIA-ME.txt em nummo-<os>-<arch>.zip (Windows) ou .tar.gz;
+// - grava uma cópia idêntica de cada pacote com o nome legado finflow-<os>-<arch>.* (antes FinFlow),
+//   para links antigos como .../releases/latest/download/finflow-windows-amd64.zip continuarem
+//   baixando a versão atual;
+// - escreve checksums.txt (sha256) de todos, no formato do `sha256sum -c`.
 //
 // Os nomes dos arquivos não levam versão, para que
-// https://github.com/danielharrisonlf/finflow/releases/latest/download/finflow-windows-amd64.zip
+// https://github.com/danielharrisonlf/nummo/releases/latest/download/nummo-windows-amd64.zip
 // sempre aponte para a última release. Os arquivos são escritos em Node puro (sem zip/tar externos).
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -47,7 +50,9 @@ function run(cmd, cmdArgs, env = {}) {
 
 function resolveVersion(explicit) {
   if (explicit) return explicit;
-  if (process.env.FINFLOW_VERSION) return process.env.FINFLOW_VERSION;
+  // FINFLOW_VERSION: nome legado (antes FinFlow), aceito quando NUMMO_VERSION não está definida.
+  const fromEnv = process.env.NUMMO_VERSION || process.env.FINFLOW_VERSION;
+  if (fromEnv) return fromEnv;
   if (process.env.GITHUB_REF_TYPE === "tag" && process.env.GITHUB_REF_NAME) {
     return process.env.GITHUB_REF_NAME;
   }
@@ -65,33 +70,37 @@ function resolveVersion(explicit) {
 // ───────────────────────── LEIA-ME ─────────────────────────
 
 const dataDir = {
-  windows: "%AppData%\\finflow\\finflow.db",
-  darwin: "~/Library/Application Support/finflow/finflow.db",
-  linux: "~/.config/finflow/finflow.db",
+  windows: "%AppData%\\nummo\\nummo.db",
+  darwin: "~/Library/Application Support/nummo/nummo.db",
+  linux: "~/.config/nummo/nummo.db",
 };
 
 function readme(os) {
-  const bin = os === "windows" ? "finflow.exe" : "./finflow";
+  const bin = os === "windows" ? "nummo.exe" : "./nummo";
   const start =
     os === "windows"
       ? [
-          "1. Extraia este .zip numa pasta (por exemplo, Documentos\\FinFlow).",
-          "2. Dê dois cliques em finflow.exe. Uma janela preta abre e o navegador",
+          "1. Extraia este .zip numa pasta (por exemplo, Documentos\\Nummo).",
+          "2. Dê dois cliques em nummo.exe. Uma janela preta abre e o navegador",
           "   vai para http://localhost:3333 (se essa porta estiver ocupada por outro",
-          "   programa, o FinFlow usa a próxima livre e mostra o endereço na janela).",
-          "   Não rode o finflow.exe de dentro do .zip: extraia antes.",
+          "   programa, o Nummo usa a próxima livre e mostra o endereço na janela).",
+          "   Não rode o nummo.exe de dentro do .zip: extraia antes.",
           '   Se o Windows mostrar "O Windows protegeu o computador", clique em',
           '   "Mais informações" > "Executar assim mesmo" (o binário não é assinado).',
         ]
       : [
           "1. Extraia o arquivo e abra um terminal na pasta.",
           os === "darwin"
-            ? "2. Libere o binário baixado (não é assinado pela Apple):\n     xattr -d com.apple.quarantine finflow"
-            : "2. Garanta a permissão de execução:\n     chmod +x finflow",
-          "3. Rode ./finflow — o servidor sobe e o navegador abre http://localhost:3333.",
+            ? "2. Libere o binário baixado (não é assinado pela Apple):\n     xattr -d com.apple.quarantine nummo"
+            : "2. Garanta a permissão de execução:\n     chmod +x nummo",
+          "3. Rode ./nummo — o servidor sobe e o navegador abre http://localhost:3333.",
         ];
   const lines = [
-    `FinFlow ${version} — controle financeiro pessoal, gratuito e de código aberto`,
+    `Nummo ${version} — controle financeiro pessoal, gratuito e de código aberto`,
+    "",
+    "O Nummo antes se chamava FinFlow. Quem já usava não precisa fazer nada: na primeira",
+    "execução, os dados da pasta finflow (finflow.db) passam para a pasta nummo (nummo.db).",
+    "Feche o FinFlow antigo antes de abrir o Nummo. As variáveis FINFLOW_* continuam valendo.",
     "",
     "COMO USAR",
     ...start,
@@ -103,31 +112,31 @@ function readme(os) {
     "ONDE FICAM OS SEUS DADOS",
     "Num arquivo SQLite no seu computador. Nada vai para a nuvem:",
     `     ${dataDir[os]}`,
-    "Para fazer backup, copie esse arquivo com o FinFlow fechado.",
-    "Outro local: defina a variável FINFLOW_DB_PATH (caminho do arquivo .db), por exemplo",
-    `num arquivo .env ao lado do ${os === "windows" ? "finflow.exe" : "finflow"} com a linha FINFLOW_DB_PATH=finflow.db`,
+    "Para fazer backup, copie esse arquivo com o Nummo fechado.",
+    "Outro local: defina a variável NUMMO_DB_PATH (caminho do arquivo .db), por exemplo",
+    `num arquivo .env ao lado do ${os === "windows" ? "nummo.exe" : "nummo"} com a linha NUMMO_DB_PATH=nummo.db`,
     "(o banco fica na mesma pasta do programa).",
     "",
     "SE NÃO ABRIR",
-    "Se der erro ao iniciar, o FinFlow mostra uma mensagem e grava os detalhes em",
+    "Se der erro ao iniciar, o Nummo mostra uma mensagem e grava os detalhes em",
     os === "windows"
-      ? "     %AppData%\finflow\finflow-desktop.log"
+      ? "     %AppData%\\nummo\\nummo-desktop.log"
       : os === "darwin"
-        ? "     ~/Library/Application Support/finflow/finflow-desktop.log"
-        : "     ~/.config/finflow/finflow-desktop.log",
-    "Prefere não instalar nada? Use no navegador: https://finflow-landing-umber.vercel.app/app/",
+        ? "     ~/Library/Application Support/nummo/nummo-desktop.log"
+        : "     ~/.config/nummo/nummo-desktop.log",
+    "Prefere não instalar nada? Use no navegador: https://nummo-app.vercel.app/app/",
     "",
     "COMO PARAR",
     os === "windows"
-      ? "Feche a janela preta do FinFlow ou pressione Ctrl+C dentro dela."
-      : "Pressione Ctrl+C no terminal onde o FinFlow está rodando.",
+      ? "Feche a janela preta do Nummo ou pressione Ctrl+C dentro dela."
+      : "Pressione Ctrl+C no terminal onde o Nummo está rodando.",
     "",
     "OUTROS COMANDOS",
     `     ${bin} --help        lista todos os comandos (saldo, resumo, extrato...)`,
     `     ${bin} serve --port 4000   usa outra porta`,
     `     ${bin} version       mostra a versão instalada`,
     "",
-    "Código-fonte, novidades e ajuda: https://github.com/danielharrisonlf/finflow",
+    "Código-fonte, novidades e ajuda: https://github.com/danielharrisonlf/nummo",
     "",
   ];
   const text = lines.join("\n");
@@ -221,7 +230,7 @@ function tarGz(entries) {
 
 // ───────────────────────── build ─────────────────────────
 
-console.log(`▶ FinFlow ${version}: release para ${targets.length} plataformas`);
+console.log(`▶ Nummo ${version}: release para ${targets.length} plataformas`);
 if (skipWeb) {
   if (!existsSync(path.join(root, "internal/webui/dist/index.html"))) {
     console.error("--skip-web exige internal/webui/dist/index.html (rode `pnpm build:web`).");
@@ -237,8 +246,10 @@ const buildDir = path.join(outDir, ".build");
 mkdirSync(buildDir, { recursive: true });
 
 const checksums = [];
+const addChecksum = (name, data) =>
+  checksums.push(`${createHash("sha256").update(data).digest("hex")}  ${name}`);
 for (const [os, arch] of targets) {
-  const binName = os === "windows" ? "finflow.exe" : "finflow";
+  const binName = os === "windows" ? "nummo.exe" : "nummo";
   const binPath = path.join(buildDir, `${os}-${arch}`, binName);
   console.log(`▶ go build ${os}/${arch}`);
   run(
@@ -250,7 +261,7 @@ for (const [os, arch] of targets) {
       `-s -w -X main.version=${version}`,
       "-o",
       binPath,
-      "./cmd/finflow",
+      "./cmd/nummo",
     ],
     { CGO_ENABLED: "0", GOOS: os, GOARCH: arch },
   );
@@ -258,11 +269,16 @@ for (const [os, arch] of targets) {
     { name: binName, data: readFileSync(binPath), mode: 0o755 },
     { name: "LEIA-ME.txt", data: Buffer.from(readme(os), "utf8"), mode: 0o644 },
   ];
-  const archiveName = `finflow-${os}-${arch}.${os === "windows" ? "zip" : "tar.gz"}`;
+  const ext = os === "windows" ? "zip" : "tar.gz";
+  const archiveName = `nummo-${os}-${arch}.${ext}`;
   const archive = os === "windows" ? zip(entries) : tarGz(entries);
   writeFileSync(path.join(outDir, archiveName), archive);
-  checksums.push(`${createHash("sha256").update(archive).digest("hex")}  ${archiveName}`);
-  console.log(`✔ ${archiveName} (${(archive.length / 1024 / 1024).toFixed(1)} MB)`);
+  addChecksum(archiveName, archive);
+  // Cópia com o nome legado (antes FinFlow), mesmos bytes: links antigos continuam funcionando.
+  const legacyName = `finflow-${os}-${arch}.${ext}`;
+  writeFileSync(path.join(outDir, legacyName), archive);
+  addChecksum(legacyName, archive);
+  console.log(`✔ ${archiveName} + ${legacyName} (${(archive.length / 1024 / 1024).toFixed(1)} MB)`);
 }
 rmSync(buildDir, { recursive: true, force: true });
 writeFileSync(path.join(outDir, "checksums.txt"), `${checksums.join("\n")}\n`);

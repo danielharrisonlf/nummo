@@ -5,12 +5,12 @@ import (
 	"net/http"
 	"strconv"
 
-	"finflow/internal/domain"
-	"finflow/internal/spaces"
+	"nummo/internal/domain"
+	"nummo/internal/spaces"
 )
 
 // SpacesBackend reúne a divisão de despesas (Casa) e as métricas da empresa (v3 fase 2 §4–§5),
-// sempre no espaço escolhido (--espaco / FINFLOW_SPACE).
+// sempre no espaço escolhido (--espaco / NUMMO_SPACE).
 type SpacesBackend interface {
 	Members(ctx context.Context) ([]domain.Member, error)
 	CreateMember(ctx context.Context, in domain.CreateMemberInput) (domain.Member, error)
@@ -108,7 +108,7 @@ func (c *HTTPClient) SpacesOverview(ctx context.Context) (domain.SpacesOverview,
 }
 
 // WithSpace faz todas as chamadas seguintes irem para o espaço informado (cabeçalho
-// X-FinFlow-Space; vazio = pessoal).
+// X-Nummo-Space; vazio = pessoal).
 func (c *HTTPClient) WithSpace(slug string) *HTTPClient {
 	c.space = slug
 	return c

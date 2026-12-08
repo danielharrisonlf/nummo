@@ -3,7 +3,7 @@ package httpapi
 import (
 	"net/http"
 
-	"finflow/internal/domain"
+	"nummo/internal/domain"
 )
 
 // registerSpacesRoutes registra as rotas da v3 fase 2: espaços e visão unificada (não dependem do

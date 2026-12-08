@@ -1,11 +1,5 @@
-import type {
-  Account,
-  AccountType,
-  CardBrand,
-  Card as CardModel,
-  Invoice,
-} from "@finflow/contracts";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { Account, AccountType, CardBrand, Card as CardModel, Invoice } from "@nummo/contracts";
 import { ChevronDown, Landmark, Plus, Wallet } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
